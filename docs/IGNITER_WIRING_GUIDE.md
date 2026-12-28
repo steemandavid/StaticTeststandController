@@ -1,3 +1,5 @@
+> **SUPERSEDED (2026-12-28).** Firing is now done by the ESP32 Rocket Launch Controller and this project is a data logger only. See [FSD v3.0](../StaticTeststandController_FSD_v3.0.md).
+
 # Igniter Firing Circuit - Wiring Guide
 
 This guide explains step-by-step how to connect each component of the igniter firing circuit.

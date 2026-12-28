@@ -7,6 +7,9 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Changed
+- **FSD v3.0: project becomes a data logger** - Firing moves to the ESP32 Rocket Launch Controller; v2.0 specs and igniter documents marked as superseded. No firmware change yet.
+
 ### Fixed
 - **Button LED GPIO Configuration** - Fixed button LED (GPIO 17) not being configured as output
   - Added gpio_config() call to button_led_init()
