@@ -1,0 +1,137 @@
+(footprint "Toggle_ST-0-102-C03"
+	(version 20260206)
+	(generator "pcbnew")
+	(generator_version "10.0")
+	(layer "F.Cu")
+	(descr "Right angle sub-miniature toggle switch, YUEN FUNG ST-0-102-C03-N003-RS")
+	(property "Reference" ""
+		(at 0 5.15 0)
+		(layer "F.SilkS")
+		(uuid "913ab4a5-1b18-486f-b061-5278ec49a6b5")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Value" ""
+		(at 0 11.3 0)
+		(layer "F.Fab")
+		(uuid "3d0fdbc6-e523-4ecd-9f00-0ad3f2475411")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Datasheet" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "2ad7f53a-84c5-46e4-bdac-60004fcd5ac0")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(property "Description" ""
+		(at 0 0 0)
+		(layer "F.Fab")
+		(hide yes)
+		(uuid "957bb8e0-e9cb-4701-8842-d6d505381ee8")
+		(effects
+			(font
+				(size 1.27 1.27)
+			)
+		)
+	)
+	(attr through_hole)
+	(duplicate_pad_numbers_are_jumpers no)
+	(fp_rect
+		(start -4.15 0)
+		(end 4.15 10.3)
+		(stroke
+			(width 0.12)
+			(type default)
+		)
+		(fill no)
+		(layer "F.SilkS")
+		(uuid "1d3e8fb7-10df-4ec2-a57f-091d66844b83")
+	)
+	(fp_rect
+		(start -4.15 0)
+		(end 4.15 10.3)
+		(stroke
+			(width 0.05)
+			(type default)
+		)
+		(fill no)
+		(layer "F.CrtYd")
+		(uuid "217893de-fb74-4b16-b8fa-6ca90e67d38e")
+	)
+	(fp_rect
+		(start -4.15 0)
+		(end 4.15 10.3)
+		(stroke
+			(width 0.1)
+			(type default)
+		)
+		(fill no)
+		(layer "F.Fab")
+		(uuid "b9ad2a93-73b0-4261-bf3b-114de94cb42b")
+	)
+	(pad "" thru_hole circle
+		(at -2.54 4)
+		(size 1.9 1.9)
+		(drill 1.1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "b17eefcf-def8-41c9-8356-9831a1f7bc1b")
+	)
+	(pad "" thru_hole circle
+		(at 2.54 4)
+		(size 1.9 1.9)
+		(drill 1.1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "e6f1e7d5-5f96-4536-a72f-cc02840c66d0")
+	)
+	(pad "1" thru_hole rect
+		(at 2.54 9.08)
+		(size 1.9 1.9)
+		(drill 1.1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(thermal_bridge_angle 45)
+		(uuid "7599f267-eb41-41cb-8007-d2f3911da07a")
+	)
+	(pad "2" thru_hole circle
+		(at 0 9.08)
+		(size 1.9 1.9)
+		(drill 1.1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "78c9701c-0888-480e-b06a-87b8d08a77e1")
+	)
+	(pad "3" thru_hole circle
+		(at -2.54 9.08)
+		(size 1.9 1.9)
+		(drill 1.1)
+		(layers "*.Cu" "*.Mask")
+		(remove_unused_layers no)
+		(uuid "b7074f60-48e6-4b5d-854f-35149d3cbfc3")
+	)
+	(embedded_fonts no)
+	(model "${KIPRJMOD}/models/Toggle_ST-0-102-C03.wrl"
+		(offset
+			(xyz 0 0 0)
+		)
+		(scale
+			(xyz 1 1 1)
+		)
+		(rotate
+			(xyz 0 0 0)
+		)
+	)
+)

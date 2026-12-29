@@ -373,6 +373,10 @@
       },
       {
         "netclass": "Power",
+        "pattern": "Net-(SW1-B)"
+      },
+      {
+        "netclass": "Power",
         "pattern": "Net-(Q2-D)"
       },
       {

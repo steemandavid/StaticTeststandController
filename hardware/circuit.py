@@ -1,5 +1,5 @@
 # The circuit. Executed by generate_schematic.py. Units of 2.54 mm; A3 = 165 x 117.
-DATE, REV = '2026-12-29', 'H'
+DATE, REV = '2026-12-29', 'I'
 
 # ================================================================= POWER
 frame('POWER', 4, 4, 80, 41)
@@ -9,12 +9,13 @@ gnd_at(j.pins['1'], 1)
 text('+', 6, 10.3, 2, True); text('-', 6, 11.6, 2, True)
 flag(10, 13, 270); dot(10, 13)
 fu = place('Device:Polyfuse', 'F1', '2A 16V', 14, 11, rot=90, fp='Fuse:Fuse_1812_4532Metric', note='Resettable fuse')
-sw = place('Switch:SW_SPST', 'SW1', 'ON/OFF (panel)', 20, 11, rpos=(0, -2), vpos=(0, 1.2), just=None, fp='Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical', note='Panel switch on 2-pin connector')
+sw = place('Switch:SW_SPDT', 'SW1', 'ON/OFF', 20, 12, rpos=(0, -3), vpos=(0, 2), just=None, fp='logger:Toggle_ST-0-102-C03', note='Toggle switch on the PCB, right angle, 3 A: YUEN FUNG ST-0-102-C03-N003-RS, LCSC C1788489')
+assert sw.pins['2'] == (18, 12) and sw.pins['1'] == (22, 11), sw.pins; nc(sw.pins['3'])
 wire(j.pins['2'], min(fu.pins.values()))
-fr = max(fu.pins.values()); wire(fr, sw.pins['1']); 
+fr = max(fu.pins.values()); wire(fr, (18, 11)); wire((18, 11), sw.pins['2'])
 q2 = place('Transistor_FET:Q_PMOS_GSD', 'Q2', 'AO3407A', 25, 12, rot=90, rpos=(0, -3), vpos=(0, -2.1), just=None, fp='Package_TO_SOT_SMD:SOT-23', note='Reverse polarity protection')
 assert q2.pins['3'] == (23, 11) and q2.pins['2'] == (27, 11) and q2.pins['1'] == (25, 14), q2.pins
-wire(sw.pins['2'], q2.pins['3']); wire(q2.pins['2'], (45.5, 11))
+wire(sw.pins['1'], q2.pins['3']); wire(q2.pins['2'], (45.5, 11))
 d1 = place('Device:D_Zener', 'D1', '12V', 29, 12.5, rot=270, rpos=(.9, -.4), vpos=(.9, .5), just='left', fp='Diode_SMD:D_SOD-123', note='BZT52C12, gate protection')
 wire((29, 11), d1.pins['1']); dot(29, 11); wire(d1.pins['2'], (25, 14)); dot(25, 14)
 r28 = place(R_, 'R28', '100k', 25, 15.5, fp=R08); gnd_at(r28.pins['2'], .5)
