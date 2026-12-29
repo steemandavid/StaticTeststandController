@@ -1,5 +1,5 @@
 # The circuit. Executed by generate_schematic.py. Units of 2.54 mm; A3 = 165 x 117.
-DATE, REV = '2026-12-29', 'E'
+DATE, REV = '2026-12-29', 'H'
 
 # ================================================================= POWER
 frame('POWER', 4, 4, 80, 41)
@@ -29,7 +29,7 @@ gl('VBAT_SENSE', 55, 15)
 text('12.6 V = 2.93 V at the ESP32', 46.5, 10.3)
 
 # 5 V digital
-m = place('logger:Buck_5V_Module', 'U1', 'LM2596HVS module, set 5.0 V', 16, 25, rpos=(-4.4, -2.6), vpos=(-4.4, 2.9), just='left', note='HW-732 step-down module with voltage and current potentiometers, ca. 48 x 24 mm')
+m = place('logger:Buck_5V_Module', 'U1', 'LM2596HVS module, set 5.0 V', 16, 25, rpos=(-4.4, -2.6), vpos=(-4.4, 2.9), just='left', fp='logger:LM2596HVS_HW732', note='HW-732 step-down module with voltage and current potentiometers, ca. 48 x 24 mm')
 wire(m.pins['1'], (8, 24.0 + 1)) if m.pins['1'][1] == 25 else wire(m.pins['1'], (8, m.pins['1'][1]))
 pwr('+BATT', 8, m.pins['1'][1]); gnd_at(m.pins['2'], 1.5)
 y5 = m.pins['3'][1]; wire(m.pins['3'], (32, y5)); pwr('+5V', 30, y5); dot(30, y5); gnd_at(m.pins['4'], 1.5)
@@ -37,7 +37,7 @@ c3 = place(CP, 'C3', '220u 10V', 25, y5 + 3, fp=CE); wire((25, y5), c3.pins['1']
 c4 = place(C_, 'C4', '100n', 32, y5 + 3, fp=C08); wire((32, y5), c4.pins['1']); gnd_at(c4.pins['2'], .5)
 
 # 24 V loop supply with current limit
-m = place('logger:Boost_24V_Module', 'U2', 'BUCKBOOST02, set 24 V', 16, 35, rpos=(-4.4, -2.6), vpos=(-4.4, 2.9), just='left', note='Joy-IT SBC-BuckBoost02 step-up/step-down module, 48 x 26 mm, EN jumper fitted')
+m = place('logger:Boost_24V_Module', 'U2', 'BUCKBOOST02, set 24 V', 16, 35, rpos=(-4.4, -2.6), vpos=(-4.4, 2.9), just='left', fp='logger:BuckBoost02', note='Joy-IT SBC-BuckBoost02 step-up/step-down module, 48 x 26 mm, EN jumper fitted')
 pwr('+BATT', 8, m.pins['1'][1]); wire(m.pins['1'], (8, m.pins['1'][1])); gnd_at(m.pins['2'], 1.5); gnd_at(m.pins['4'], 1.5)
 y = m.pins['3'][1]
 u = place('Regulator_Linear:LM317L_SOT-89', 'U3', 'LM317L', 33, y, rpos=(-1.5, -3), vpos=(-1.5, -2.1), just='left', fp='Package_TO_SOT_SMD:SOT-89-3', note='Current limiter, 27 mA')
@@ -117,9 +117,9 @@ text('4 mA = 0.48 V, 20 mA = 2.40 V\n(ADC limit with buffer: 3 V)', 62, 83)
 
 # ================================================================= ESP32
 frame('ESP32-S3 DEV BOARD', 82, 4, 123, 34)
-m = place('logger:ESP32-S3-DevKitC-1U_N16R8', 'U6', 'ESP32-S3 N16R8, external antenna', 103, 19, rpos=(-6, -12.7), vpos=(-6, 12.1), just='left', note='2x 22-pin female header; check the row distance')
+m = place('logger:ESP32-S3-DevKitC-1U_N16R8', 'U6', 'ESP32-S3 N16R8, external antenna', 103, 19, rpos=(-6, -12.7), vpos=(-6, 12.1), just='left', fp='logger:ESP32-S3_44pin', note='2x 22-pin female header; rows 25.4 mm apart')
 left = {4: 'TRIG', 5: 'ARM', 6: 'IGN', 7: 'RTC_1HZ', 8: 'ADC_MOSI', 9: 'ADC_SCLK', 10: 'ADC_MISO', 11: 'ADC_CS', 12: 'I2C_SDA', 15: 'I2C_SCL', 16: 'SD_CS', 17: 'SD_MOSI', 18: 'SD_CLK', 19: 'SD_MISO', 20: 'ADC_RST'}
-right = {26: 'VBAT_SENSE', 27: 'LAMP', 28: 'BW4', 29: 'BW3', 30: 'BW2', 31: 'BW1', 39: 'BUZZER', 40: 'ADC_DRDY'}
+right = {26: 'VBAT_SENSE', 28: 'BW4', 29: 'BW3', 30: 'BW2', 31: 'BW1', 38: 'RGB', 39: 'BUZZER', 40: 'ADC_DRDY'}
 for n in range(1, 45):
     x, y = m.pins[str(n)]
     if n in left:
@@ -136,7 +136,7 @@ x, y = m.pins['44']; wire((x, y), (x + 2, y), (x + 2, y + .5)); pwr('GND', x + 2
 
 # ================================================================= ADC
 frame('ADS1256 ADC MODULE', 82, 36, 123, 60)
-m = place('logger:ADS1256_Module', 'U7', 'ADS1256 module', 101, 46, rpos=(-4.4, -5.7), vpos=(-4.4, 5.9), just='left', note='1x8 and 2x8 female headers')
+m = place('logger:ADS1256_Module', 'U7', 'ADS1256 module', 101, 46, rpos=(-4.4, -5.7), vpos=(-4.4, 5.9), just='left', fp='logger:ADS1256_Module', note='1x8 and 2x8 female headers')
 p = m.pins
 wire(p['1'], (92, p['1'][1])); pwr('+5VA', 92, p['1'][1])
 wire(p['2'], (86, p['2'][1]), (86, p['2'][1] + .5)); pwr('GND', 86, p['2'][1] + .5)
@@ -159,7 +159,7 @@ pullup('R10', 'ADC_CS', 92, 57); pullup('R11', 'ADC_RST', 105, 57); pullup('R12'
 
 # ================================================================= SD + RTC
 frame('SD CARD AND CLOCK', 82, 62, 123, 91.5)
-m = place('logger:MicroSD_Module', 'U8', 'microSD module (3.3 V)', 95, 69, rpos=(-3.4, -4.8), vpos=(-3.4, 4.1), just='left', note='Bare 6-pin module, right-angle side header')
+m = place('logger:MicroSD_Module', 'U8', 'microSD module (3.3 V)', 95, 69, rpos=(-3.4, -4.8), vpos=(-3.4, 4.1), just='left', fp='logger:MicroSD_Module', note='Bare 6-pin module, pins on the underside, card slot up')
 p = m.pins
 wire(p['1'], (86, p['1'][1])); pwr('+3V3', 86, p['1'][1]); wire(p['6'], (84, p['6'][1]), (84, p['6'][1] + .5)); pwr('GND', 84, p['6'][1] + .5)
 for n, s in (('2', 'SD_CS'), ('3', 'SD_MOSI'), ('4', 'SD_CLK'), ('5', 'SD_MISO')):
@@ -179,17 +179,17 @@ c24 = place(C_, 'C24', '100n', 94, yb + 1.5, fp=C08); wire(bt.pins['1'], (94, yb
 gnd_at(bt.pins['2'], .5); gnd_at(c24.pins['2'], .5); wire((94, yb), (94, yb - 1), (93, yb - 1)); dot(94, yb); gl('VBAT_RTC', 93, yb - 1, 'l'); flag(87, yb)
 c23 = place(C_, 'C23', '100n', 100, yb + 1.5, fp=C08); pwr('+3V3', 100, yb); gnd_at(c23.pins['2'], .5)
 pullup('R29', 'I2C_SDA', 109, 84.5, '4k7'); pullup('R30', 'I2C_SCL', 120, 84.5, '4k7'); pullup('R31', 'RTC_1HZ', 109, 89)
-ld = place('Device:LED', 'D15', 'RED 1 Hz', 88, 89, rpos=(0, -2.1), vpos=(0, -1.3), just=None, rot=180, fp='LED_SMD:LED_0805_2012Metric', note='Blinks with the clock')
+ld = place('Device:LED', 'D15', 'RED 1 Hz', 88, 89, rpos=(0, -2.1), vpos=(0, -1.3), just=None, rot=180, fp='LED_THT:LED_D3.0mm_Horizontal_O1.27mm_Z2.0mm', note='3 mm red LED, bent, looks through the front panel. Blinks with the clock')
 r32 = place(R_, 'R32', '1k', 93, 89, rot=90, fp=R08); a, b = sorted(r32.pins.values())
 wire((85, 89), ld.pins['2']); pwr('+3V3', 85, 89); wire(ld.pins['1'], a); wire(b, (95, 89)); gl('RTC_1HZ', 95, 89)
 
 # ================================================================= RLC
 frame('LAUNCH CONTROLLER (isolated)', 125, 4, 159, 60)
-for ref, nm, y in (('J5', 'DIN SOCKET (panel)', 12),):
-    j = place('Connector:Screw_Terminal_01x03', ref, nm, 130, y, mirror=True, rpos=(1, -2.5), vpos=(4, -2.5), just='right', fp=term(3), note='To panel DIN-5 socket')
-    for n, s in (('1', 'RLC_TRIG+'), ('2', 'RLC_COM'), ('3', 'RLC_ARM+')):
-        a = j.pins[n]; wire(a, (a[0] + 2, a[1])); gl(s, a[0] + 2, a[1])
-text('5-pin DIN 180, female, on the box:\n1 = TRIG+, 2 = COM-, 3 = ARM+\n\nOwn cable from the RLC base, with its\nown 470R per line in the base.', 143, 9.5)
+j = place('logger:DIN5_Socket', 'J5', 'RLC (DIN 5-pin 180)', 131, 13, rpos=(-3, -4.7), vpos=(-1.2, -4.7), just='left', fp='logger:DIN5_SDS-50J', note='Same Sky SDS-50J: female DIN socket on the PCB, for the male plug on the RLC cable')
+for n, s in (('1', 'RLC_TRIG+'), ('2', 'RLC_COM'), ('3', 'RLC_ARM+')):
+    a = j.pins[n]; wire(a, (a[0] + 1, a[1])); gl(s, a[0] + 1, a[1])
+for n in ('4', '5', 'SH'): nc(j.pins[n])
+text('Male DIN plug of the RLC\ncable goes straight in.\n1 = TRIG+, 2 = COM-,\n3 = ARM+. The 470R per\nline sits in the RLC base.', 144, 10)
 
 
 def opto(ref, dref, rref, cref, y, plus, minus, out, rv, zener=None):
@@ -207,7 +207,7 @@ def opto(ref, dref, rref, cref, y, plus, minus, out, rv, zener=None):
 opto('U10', 'D6', 'R13', 'C16', 29, 'RLC_TRIG+', 'RLC_COM', 'TRIG', '47k')
 opto('U11', 'D7', 'R14', 'C17', 40, 'RLC_ARM+', 'RLC_COM', 'ARM', '47k')
 opto('U12', 'D8', 'R15', 'C18', 51, 'IGN_LED+', 'IGN_TAP-', 'IGN', '10k')
-text('RLC_COM and IGN_TAP must never be connected to GND.\nKeep 5 mm clearance on the PCB.', 126, 56)
+text('RLC_COM and IGN_TAP must never be connected to GND.\nKeep 4 mm clearance on the PCB.', 126, 56)
 
 # ================================================================= BREAK WIRES
 frame('BREAK WIRES', 125, 62, 159, 97)
@@ -223,7 +223,7 @@ for i in range(4):
     wire(an, (an[0], an[1] + .5)); pwr('GND', an[0], an[1] + .5); wire(k, (k[0], k[1] - .5)); pwr('+3V3', k[0], k[1] - .5)
 
 # ================================================================= BUZZER, LAMP
-frame('BUZZER AND EXTERNAL LAMP', 4, 92, 48, 110.5)
+frame('BUZZER, STATUS LED', 4, 92, 48, 110.5)
 bz = place('Device:Buzzer', 'BZ1', '5 V active', 26, 99, rpos=(2, -.5), vpos=(2, .5), just='left', fp='Buzzer_Beeper:Buzzer_12x9.5RM7.6')
 q1 = place('Transistor_BJT:Q_NPN_BEC', 'Q1', 'MMBT3904', 20, 105, rpos=(2.2, -.5), vpos=(2.2, .5), just='left', fp='Package_TO_SOT_SMD:SOT-23')
 r24 = place(R_, 'R24', '1k', 14, 105, rot=90, fp=R08); lo, hi = sorted(r24.pins.values()); gl('BUZZER', 12, 105, 'l'); wire((12, 105), lo); wire(hi, q1.pins['1'])
@@ -232,9 +232,10 @@ wire(co, (co[0], bm[1])); wire((co[0], bm[1]), bm); gnd_at(q1.pins['2'], .5)
 wire(bp, (co[0], bp[1])); wire((co[0], bp[1]), (16, bp[1])); pwr('+5V', co[0], bp[1]) ; dot(co[0], bp[1])
 d = place('Diode:1N4148W', 'D13', '1N4148W', 16, 99.5, rot=270, rpos=(-1, 0), vpos=(-1, .5), just='right', show_value=False, fp='Diode_SMD:D_SOD-123')
 wire((16, bp[1]), d.pins['1']); wire(d.pins['2'], (16, bm[1] + 1.5), (co[0], bm[1] + 1.5)) if d.pins['2'][1] != bm[1] + 1.5 else wire(d.pins['2'], (co[0], bm[1] + 1.5)); dot(co[0], bm[1] + 1.5)
-r25 = place(R_, 'R25', '330R', 39, 99, rot=90, fp=R08); lo, hi = sorted(r25.pins.values()); gl('LAMP', 37, 99, 'l'); wire((37, 99), lo)
-j = place('Connector_Generic:Conn_01x02', 'J11', 'LAMP', 44, 99, rpos=(0, -1.6), vpos=(0, 2.4), just=None, fp='Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical', note='Optional external LED'); wire(hi, j.pins['1']); gnd_at(j.pins['2'], 1)
-text('Optional external\nready LED', 37, 104)
+m = place('logger:RGB_LED_4020', 'D16', 'XL-4020RGBC-2812B', 40, 106.5, rpos=(-3, -2.4), vpos=(-9.5, 2.3), just='left', fp='LED_SMD:LED_Xinglight_XL-4020RGBC-2812B_4x2mm_P0.85mm', note='Status LED at the front edge, LCSC C3647024')
+p = m.pins; y = p['4'][1]
+r33 = place(R_, 'R33', '330R', 32, y, rot=90, fp=R08); lo, hi = sorted(r33.pins.values()); gl('RGB', 30, y, 'l'); wire((30, y), lo); wire(hi, p['4']); nc(p['2'])
+c25 = place(C_, 'C25', '100n', 46.5, p['3'][1] + 1.5, fp=C08, rpos=(-3.4, .6), vpos=(-3.4, 1.4)); wire(p['3'], c25.pins['1']); pwr('+5V', 45, p['3'][1]); dot(45, p['3'][1]); gnd_at(c25.pins['2'], .5); gnd_at(p['1'], .5)
 
 # ================================================================= IGNITER TAP
 frame('IGNITER TAP', 50, 92, 114, 110.5)

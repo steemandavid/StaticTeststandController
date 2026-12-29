@@ -2,7 +2,7 @@
 	(version "E")
 	(design
 		(source "/home/john/claudecode/projects/StaticTeststandController/hardware/logger/logger.kicad_sch")
-		(date "2026-12-29T19:10:57")
+		(date "2026-12-29T21:22:06")
 		(tool "Eeschema 10.0.9-10.0.9~ubuntu24.04.1")
 		(sheet
 			(number "1")
@@ -11,7 +11,7 @@
 			(title_block
 				(title "Static Test Stand Data Logger")
 				(company "David Steeman")
-				(rev "E")
+				(rev "H")
 				(date "2026-12-29")
 				(source "logger.kicad_sch")
 				(comment
@@ -143,7 +143,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "950b7dc8-2520-5c82-8118-13f07b749c51")
+			(tstamps "ff94c49a-5e85-5dd9-a64f-09855f7955c6")
 			(units
 				(unit
 					(name "A")
@@ -1007,7 +1007,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "cca30f2c-ea14-50ac-894b-56026994c239")
+			(tstamps "d483d072-96a4-5abe-b9c8-406840265a5d")
 			(units
 				(unit
 					(name "A")
@@ -1061,7 +1061,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "c825eaf3-5e5f-57d0-8e68-88f9d8096c9c")
+			(tstamps "836ced7f-e9f1-51a1-bad0-bfd57a78abd9")
 			(units
 				(unit
 					(name "A")
@@ -1115,7 +1115,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "6c41b1b7-f814-548c-9363-2a01a3c8454f")
+			(tstamps "1a89fb27-c021-56e9-a80a-9c022ae10652")
 			(units
 				(unit
 					(name "A")
@@ -1169,7 +1169,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "f2a821f1-c2ed-5b18-bc2e-6dba4cbdc208")
+			(tstamps "4a5b2b5e-5526-54bf-93c3-6edd4a433ee9")
 			(units
 				(unit
 					(name "A")
@@ -1223,7 +1223,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "5a90ebff-d133-52bd-b7d7-00f74848b49e")
+			(tstamps "1229f0a8-9a7d-558f-950f-c9de52507669")
 			(units
 				(unit
 					(name "A")
@@ -1277,7 +1277,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "60a690c8-5fa5-5f92-9100-45ef1c47d106")
+			(tstamps "831955bf-7880-5acf-9fb9-0e4e2b9c6126")
 			(units
 				(unit
 					(name "A")
@@ -1331,7 +1331,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "5c774227-50fa-531f-a60c-cdd45d0c95ad")
+			(tstamps "0c2e1148-3d27-5979-b775-07da893ef7da")
 			(units
 				(unit
 					(name "A")
@@ -1440,6 +1440,60 @@
 				(tstamps "/")
 			)
 			(tstamps "19d6a4cc-12cb-58a5-a1af-6d985cfb4552")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C25")
+			(value "100n")
+			(footprint "Capacitor_SMD:C_0805_2012Metric")
+			(fields
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0805_2012Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "Sheetname")
+				(value "logger")
+			)
+			(property
+				(name "Sheetfile")
+				(value "logger.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "9de7f951-2a8f-5fb4-9fe4-0f580ef55758")
 			(units
 				(unit
 					(name "A")
@@ -1772,7 +1826,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "6766e4c1-1b0f-5db9-a3bd-ee47e17fe751")
+			(tstamps "b0c20836-ec68-5b0b-a8e4-6c77fdb8a524")
 			(units
 				(unit
 					(name "A")
@@ -1826,7 +1880,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "0f297942-0aca-5344-9e61-fd92b28eb3f5")
+			(tstamps "81f6736a-3664-5e81-8801-b3176753a6b6")
 			(units
 				(unit
 					(name "A")
@@ -1880,7 +1934,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "cfa819b4-a3d2-55ef-8ae9-0e8a44dd3b57")
+			(tstamps "b4dde126-124b-55f3-9262-e423911ad8ce")
 			(units
 				(unit
 					(name "A")
@@ -1934,7 +1988,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "23973e8d-d4e2-5ac2-91be-4a75be4120ef")
+			(tstamps "1f028a75-60b6-593c-bf52-6bf4c78cc106")
 			(units
 				(unit
 					(name "A")
@@ -1991,7 +2045,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "d4ad32ae-381a-5bdf-a597-852c44205fd7")
+			(tstamps "38c24b38-a510-52f9-b276-95459f8905b1")
 			(units
 				(unit
 					(name "A")
@@ -2048,7 +2102,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "f5b3cf05-d1b5-5516-9d09-6536556cec59")
+			(tstamps "47261901-9a01-554e-b768-46524737195f")
 			(units
 				(unit
 					(name "A")
@@ -2105,7 +2159,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "517c0400-29b3-5e17-bf62-5059bf058ca1")
+			(tstamps "85644bfa-1aa0-5152-b1be-c0938c632a01")
 			(units
 				(unit
 					(name "A")
@@ -2162,7 +2216,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "be70ca92-098a-55b5-a274-8bee1e895341")
+			(tstamps "69cc4bcd-d1ae-53bd-8f48-156dfe9259ee")
 			(units
 				(unit
 					(name "A")
@@ -2216,7 +2270,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "15975e0b-b4f7-576a-99ce-911e72534099")
+			(tstamps "cedc08ca-5902-5304-9291-185b3ed5a313")
 			(units
 				(unit
 					(name "A")
@@ -2234,16 +2288,16 @@
 		(comp
 			(ref "D15")
 			(value "RED 1 Hz")
-			(footprint "LED_SMD:LED_0805_2012Metric")
-			(description "Blinks with the clock")
+			(footprint "LED_THT:LED_D3.0mm_Horizontal_O1.27mm_Z2.0mm")
+			(description "3 mm red LED, bent, looks through the front panel. Blinks with the clock")
 			(fields
 				(field
-					(name "Footprint") "LED_SMD:LED_0805_2012Metric")
+					(name "Footprint") "LED_THT:LED_D3.0mm_Horizontal_O1.27mm_Z2.0mm")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Blinks with the clock")
+					(name "Description") "3 mm red LED, bent, looks through the front panel. Blinks with the clock")
 			)
 			(libsource
 				(lib "Device")
@@ -2280,6 +2334,58 @@
 						)
 						(pin
 							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "D16")
+			(value "XL-4020RGBC-2812B")
+			(footprint "LED_SMD:LED_Xinglight_XL-4020RGBC-2812B_4x2mm_P0.85mm")
+			(description "Status LED at the front edge, LCSC C3647024")
+			(fields
+				(field
+					(name "Footprint") "LED_SMD:LED_Xinglight_XL-4020RGBC-2812B_4x2mm_P0.85mm")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Status LED at the front edge, LCSC C3647024")
+			)
+			(libsource
+				(lib "logger")
+				(part "RGB_LED_4020")
+				(description "Addressable RGB LED, light leaves sideways, XL-4020RGBC-2812B")
+			)
+			(property
+				(name "Sheetname")
+				(value "logger")
+			)
+			(property
+				(name "Sheetfile")
+				(value "logger.kicad_sch")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "5a4054d3-0be0-59a5-bcca-6b20b0c8defd")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "2")
+						)
+						(pin
+							(num "3")
+						)
+						(pin
+							(num "1")
 						)
 					)
 				)
@@ -2578,22 +2684,22 @@
 		)
 		(comp
 			(ref "J5")
-			(value "DIN SOCKET (panel)")
-			(footprint "Connector_Phoenix_MSTB:PhoenixContact_MSTBA_2,5_3-G-5,08_1x03_P5.08mm_Horizontal")
-			(description "To panel DIN-5 socket")
+			(value "RLC (DIN 5-pin 180)")
+			(footprint "logger:DIN5_SDS-50J")
+			(description "Same Sky SDS-50J: female DIN socket on the PCB, for the male plug on the RLC cable")
 			(fields
 				(field
-					(name "Footprint") "Connector_Phoenix_MSTB:PhoenixContact_MSTBA_2,5_3-G-5,08_1x03_P5.08mm_Horizontal")
+					(name "Footprint") "logger:DIN5_SDS-50J")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "To panel DIN-5 socket")
+					(name "Description") "Same Sky SDS-50J: female DIN socket on the PCB, for the male plug on the RLC cable")
 			)
 			(libsource
-				(lib "Connector")
-				(part "Screw_Terminal_01x03")
-				(description "Generic screw terminal, single row, 01x03, script generated (kicad-library-utils/schlib/autogen/connector/)")
+				(lib "logger")
+				(part "DIN5_Socket")
+				(description "5-pin DIN socket 180 degrees, female, right angle, on the PCB")
 			)
 			(property
 				(name "Sheetname")
@@ -2602,14 +2708,6 @@
 			(property
 				(name "Sheetfile")
 				(value "logger.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "screw terminal")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "TerminalBlock*:*")
 			)
 			(sheetpath
 				(names "/")
@@ -2628,6 +2726,15 @@
 						)
 						(pin
 							(num "3")
+						)
+						(pin
+							(num "4")
+						)
+						(pin
+							(num "5")
+						)
+						(pin
+							(num "SH")
 						)
 					)
 				)
@@ -2672,7 +2779,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "92034915-6c27-5bfe-ae19-671b7411672f")
+			(tstamps "2fc725e1-2711-583b-9c11-2f1369589b1c")
 			(units
 				(unit
 					(name "A")
@@ -2726,7 +2833,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "53b07b8a-0bbd-5ce4-84d6-60671bb03e90")
+			(tstamps "4ad69958-51af-553a-a3de-0419fb7355ee")
 			(units
 				(unit
 					(name "A")
@@ -2780,7 +2887,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "0ec9f09c-7628-5dfa-9a72-906be77610ed")
+			(tstamps "e4fcd9ef-fa48-5118-a07f-c91e4b540d34")
 			(units
 				(unit
 					(name "A")
@@ -2834,61 +2941,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "9fcac37d-03db-5397-b9ea-6ac9bf447cb1")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "J11")
-			(value "LAMP")
-			(footprint "Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical")
-			(description "Optional external LED")
-			(fields
-				(field
-					(name "Footprint") "Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description") "Optional external LED")
-			)
-			(libsource
-				(lib "Connector_Generic")
-				(part "Conn_01x02")
-				(description "Generic connector, single row, 01x02, script generated (kicad-library-utils/schlib/autogen/connector/)")
-			)
-			(property
-				(name "Sheetname")
-				(value "logger")
-			)
-			(property
-				(name "Sheetfile")
-				(value "logger.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "connector")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "Connector*:*_1x??_*")
-			)
-			(sheetpath
-				(names "/")
-				(tstamps "/")
-			)
-			(tstamps "23b5fecb-4e87-56f2-a45c-6d23e21a1971")
+			(tstamps "470d7315-ade0-53cd-b6fb-719ff24c1002")
 			(units
 				(unit
 					(name "A")
@@ -2942,7 +2995,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "c2e7293d-bf6e-5fea-9afc-ed27f1ae3f68")
+			(tstamps "c923c9fb-3085-54f4-9bf0-ac7716b5c650")
 			(units
 				(unit
 					(name "A")
@@ -2992,7 +3045,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "c23dd3c1-e54a-5ac0-983c-1f58a111728f")
+			(tstamps "6cd3e77d-61a4-5da0-a44a-029e49a0b015")
 			(units
 				(unit
 					(name "A")
@@ -3750,7 +3803,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "c7c0bb38-9b3d-5935-b344-5afeb1e88ff8")
+			(tstamps "61f4eac0-4234-54b8-af27-1186581f483a")
 			(units
 				(unit
 					(name "A")
@@ -3804,7 +3857,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "679cd8a9-a62e-50cc-ad03-a46d7969a5e0")
+			(tstamps "ade8ad9e-aad9-5977-b99e-93bd7b6c35d3")
 			(units
 				(unit
 					(name "A")
@@ -3858,7 +3911,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "769edcf8-7f90-5c8f-b50c-2efa3ccdac47")
+			(tstamps "2eabaf4f-9c8d-5961-9f5d-4053535f747a")
 			(units
 				(unit
 					(name "A")
@@ -3912,7 +3965,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "2fc725e1-2711-583b-9c11-2f1369589b1c")
+			(tstamps "deb30b86-62e8-581f-bcab-674115c82525")
 			(units
 				(unit
 					(name "A")
@@ -3966,7 +4019,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "deb30b86-62e8-581f-bcab-674115c82525")
+			(tstamps "a6983e33-4462-53bb-92d0-58b84637bb58")
 			(units
 				(unit
 					(name "A")
@@ -4020,7 +4073,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "4ad69958-51af-553a-a3de-0419fb7355ee")
+			(tstamps "1e3a88a5-8363-5a8b-85fa-5857e5f5eab1")
 			(units
 				(unit
 					(name "A")
@@ -4074,7 +4127,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "1e3a88a5-8363-5a8b-85fa-5857e5f5eab1")
+			(tstamps "28a71d2b-2513-55f9-a224-ff02be421c59")
 			(units
 				(unit
 					(name "A")
@@ -4128,7 +4181,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "e4fcd9ef-fa48-5118-a07f-c91e4b540d34")
+			(tstamps "66b38986-32d4-5480-8694-d2b78081a6d3")
 			(units
 				(unit
 					(name "A")
@@ -4182,7 +4235,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "66b38986-32d4-5480-8694-d2b78081a6d3")
+			(tstamps "925eb09d-ca56-52bf-a8cd-9e137fe3c52b")
 			(units
 				(unit
 					(name "A")
@@ -4236,7 +4289,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "470d7315-ade0-53cd-b6fb-719ff24c1002")
+			(tstamps "07b6d1c5-b360-520a-a48d-843eade03beb")
 			(units
 				(unit
 					(name "A")
@@ -4290,7 +4343,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "07b6d1c5-b360-520a-a48d-843eade03beb")
+			(tstamps "34a94595-3e78-50da-837d-d5c831077370")
 			(units
 				(unit
 					(name "A")
@@ -4344,61 +4397,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "c28431a7-b8a2-5c47-be48-4ab2ee303fbe")
-			(units
-				(unit
-					(name "A")
-					(pins
-						(pin
-							(num "1")
-						)
-						(pin
-							(num "2")
-						)
-					)
-				)
-			)
-		)
-		(comp
-			(ref "R25")
-			(value "330R")
-			(footprint "Resistor_SMD:R_0805_2012Metric")
-			(fields
-				(field
-					(name "Footprint") "Resistor_SMD:R_0805_2012Metric")
-				(field
-					(name "Datasheet")
-				)
-				(field
-					(name "Description")
-				)
-			)
-			(libsource
-				(lib "Device")
-				(part "R")
-				(description "Resistor")
-			)
-			(property
-				(name "Sheetname")
-				(value "logger")
-			)
-			(property
-				(name "Sheetfile")
-				(value "logger.kicad_sch")
-			)
-			(property
-				(name "ki_keywords")
-				(value "R res resistor")
-			)
-			(property
-				(name "ki_fp_filters")
-				(value "R_*")
-			)
-			(sheetpath
-				(names "/")
-				(tstamps "/")
-			)
-			(tstamps "69cc4bcd-d1ae-53bd-8f48-156dfe9259ee")
+			(tstamps "8dee77ff-4262-51b3-9301-cdb0ca506546")
 			(units
 				(unit
 					(name "A")
@@ -4684,6 +4683,60 @@
 			)
 		)
 		(comp
+			(ref "R33")
+			(value "330R")
+			(footprint "Resistor_SMD:R_0805_2012Metric")
+			(fields
+				(field
+					(name "Footprint") "Resistor_SMD:R_0805_2012Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "Sheetname")
+				(value "logger")
+			)
+			(property
+				(name "Sheetfile")
+				(value "logger.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "e6624cbf-faf2-55aa-ba39-03eb69ac76f6")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
 			(ref "SW1")
 			(value "ON/OFF (panel)")
 			(footprint "Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical")
@@ -4736,11 +4789,11 @@
 		(comp
 			(ref "U1")
 			(value "LM2596HVS module, set 5.0 V")
+			(footprint "logger:LM2596HVS_HW732")
 			(description "HW-732 step-down module with voltage and current potentiometers, ca. 48 x 24 mm")
 			(fields
 				(field
-					(name "Footprint")
-				)
+					(name "Footprint") "logger:LM2596HVS_HW732")
 				(field
 					(name "Datasheet")
 				)
@@ -4788,11 +4841,11 @@
 		(comp
 			(ref "U2")
 			(value "BUCKBOOST02, set 24 V")
+			(footprint "logger:BuckBoost02")
 			(description "Joy-IT SBC-BuckBoost02 step-up/step-down module, 48 x 26 mm, EN jumper fitted")
 			(fields
 				(field
-					(name "Footprint")
-				)
+					(name "Footprint") "logger:BuckBoost02")
 				(field
 					(name "Datasheet")
 				)
@@ -5011,16 +5064,16 @@
 		(comp
 			(ref "U6")
 			(value "ESP32-S3 N16R8, external antenna")
-			(description "2x 22-pin female header; check the row distance")
+			(footprint "logger:ESP32-S3_44pin")
+			(description "2x 22-pin female header; rows 25.4 mm apart")
 			(fields
 				(field
-					(name "Footprint")
-				)
+					(name "Footprint") "logger:ESP32-S3_44pin")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "2x 22-pin female header; check the row distance")
+					(name "Description") "2x 22-pin female header; rows 25.4 mm apart")
 			)
 			(libsource
 				(lib "logger")
@@ -5183,11 +5236,11 @@
 		(comp
 			(ref "U7")
 			(value "ADS1256 module")
+			(footprint "logger:ADS1256_Module")
 			(description "1x8 and 2x8 female headers")
 			(fields
 				(field
-					(name "Footprint")
-				)
+					(name "Footprint") "logger:ADS1256_Module")
 				(field
 					(name "Datasheet")
 				)
@@ -5274,16 +5327,16 @@
 		(comp
 			(ref "U8")
 			(value "microSD module (3.3 V)")
-			(description "Bare 6-pin module, right-angle side header")
+			(footprint "logger:MicroSD_Module")
+			(description "Bare 6-pin module, pins on the underside, card slot up")
 			(fields
 				(field
-					(name "Footprint")
-				)
+					(name "Footprint") "logger:MicroSD_Module")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Bare 6-pin module, right-angle side header")
+					(name "Description") "Bare 6-pin module, pins on the underside, card slot up")
 			)
 			(libsource
 				(lib "logger")
@@ -5440,7 +5493,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "38f93126-5e8e-5f84-984e-446ffc02cfd0")
+			(tstamps "516c6fee-b3aa-5628-90ea-8ea5a13c7581")
 			(units
 				(unit
 					(name "A")
@@ -5500,7 +5553,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "5fecb8f2-53d7-5117-ac49-77050a1c69ca")
+			(tstamps "0d92f306-1b4f-50e4-be4c-467cd777898f")
 			(units
 				(unit
 					(name "A")
@@ -5560,7 +5613,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "f3cc9f87-f010-55a4-af27-8e05ffe136d7")
+			(tstamps "9d68cd96-7788-5c99-890d-a929c161427a")
 			(units
 				(unit
 					(name "A")
@@ -6665,6 +6718,57 @@
 		)
 		(libpart
 			(lib "logger")
+			(part "DIN5_Socket")
+			(description "5-pin DIN socket 180 degrees, female, right angle, on the PCB")
+			(fields
+				(field
+					(name "Reference") "J")
+				(field
+					(name "Value") "DIN5_Socket")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "5-pin DIN socket 180 degrees, female, right angle, on the PCB")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "TRIG+")
+					(type "passive")
+				)
+				(pin
+					(num "2")
+					(name "COM")
+					(type "passive")
+				)
+				(pin
+					(num "3")
+					(name "ARM+")
+					(type "passive")
+				)
+				(pin
+					(num "4")
+					(name "4")
+					(type "passive")
+				)
+				(pin
+					(num "5")
+					(name "5")
+					(type "passive")
+				)
+				(pin
+					(num "SH")
+					(name "SHELL")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "logger")
 			(part "ESP32-S3-DevKitC-1U_N16R8")
 			(description "ESP32-S3 dev board, 44 pins, WROOM-1U N16R8, external antenna")
 			(fields
@@ -6955,6 +7059,47 @@
 				)
 			)
 		)
+		(libpart
+			(lib "logger")
+			(part "RGB_LED_4020")
+			(description "Addressable RGB LED, light leaves sideways, XL-4020RGBC-2812B")
+			(fields
+				(field
+					(name "Reference") "D")
+				(field
+					(name "Value") "RGB_LED_4020")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Addressable RGB LED, light leaves sideways, XL-4020RGBC-2812B")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "GND")
+					(type "power_in")
+				)
+				(pin
+					(num "2")
+					(name "DO")
+					(type "output")
+				)
+				(pin
+					(num "3")
+					(name "VDD")
+					(type "power_in")
+				)
+				(pin
+					(num "4")
+					(name "DI")
+					(type "input")
+				)
+			)
+		)
 	)
 	(libraries
 		(library
@@ -7006,7 +7151,7 @@
 		(net
 			(code "1")
 			(name "+3V3")
-			(class "Default")
+			(class "Medium")
 			(node
 				(ref "C15")
 				(pin "1")
@@ -7140,11 +7285,16 @@
 		(net
 			(code "2")
 			(name "+5V")
-			(class "Default")
+			(class "Power")
 			(node
 				(ref "BZ1")
 				(pin "1")
 				(pinfunction "+_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C25")
+				(pin "1")
 				(pintype "passive")
 			)
 			(node
@@ -7164,6 +7314,12 @@
 				(pintype "passive")
 			)
 			(node
+				(ref "D16")
+				(pin "3")
+				(pinfunction "VDD_3")
+				(pintype "power_in")
+			)
+			(node
 				(ref "U1")
 				(pin "3")
 				(pinfunction "OUT+_3")
@@ -7179,7 +7335,7 @@
 		(net
 			(code "3")
 			(name "+5VA")
-			(class "Default")
+			(class "Medium")
 			(node
 				(ref "C7")
 				(pin "1")
@@ -7219,7 +7375,7 @@
 		(net
 			(code "4")
 			(name "+24V")
-			(class "Default")
+			(class "Medium")
 			(node
 				(ref "C5")
 				(pin "1")
@@ -7241,7 +7397,7 @@
 		(net
 			(code "5")
 			(name "+BATT")
-			(class "Default")
+			(class "Power")
 			(node
 				(ref "C1")
 				(pin "1")
@@ -7687,7 +7843,7 @@
 		(net
 			(code "22")
 			(name "EXC+")
-			(class "Default")
+			(class "Medium")
 			(node
 				(ref "C9")
 				(pin "1")
@@ -7802,6 +7958,11 @@
 				(pintype "passive")
 			)
 			(node
+				(ref "C25")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
 				(ref "C3")
 				(pin "2")
 				(pintype "passive")
@@ -7855,6 +8016,12 @@
 				(pintype "passive")
 			)
 			(node
+				(ref "D16")
+				(pin "1")
+				(pinfunction "GND_1")
+				(pintype "power_in")
+			)
+			(node
 				(ref "D2")
 				(pin "2")
 				(pinfunction "A_2")
@@ -7892,12 +8059,6 @@
 			)
 			(node
 				(ref "J10")
-				(pin "2")
-				(pinfunction "Pin_2_2")
-				(pintype "passive")
-			)
-			(node
-				(ref "J11")
 				(pin "2")
 				(pinfunction "Pin_2_2")
 				(pintype "passive")
@@ -8143,7 +8304,7 @@
 		(net
 			(code "27")
 			(name "IGN_LED+")
-			(class "Default")
+			(class "Isolated")
 			(node
 				(ref "D14")
 				(pin "2")
@@ -8165,7 +8326,7 @@
 		(net
 			(code "28")
 			(name "IGN_TAP+")
-			(class "Default")
+			(class "Isolated")
 			(node
 				(ref "D14")
 				(pin "1")
@@ -8182,7 +8343,7 @@
 		(net
 			(code "29")
 			(name "IGN_TAP-")
-			(class "Default")
+			(class "Isolated")
 			(node
 				(ref "D8")
 				(pin "2")
@@ -8203,24 +8364,8 @@
 		)
 		(net
 			(code "30")
-			(name "LAMP")
-			(class "Default")
-			(node
-				(ref "R25")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
-				(ref "U6")
-				(pin "27")
-				(pinfunction "GPIO2_27")
-				(pintype "bidirectional")
-			)
-		)
-		(net
-			(code "31")
 			(name "LOOP+")
-			(class "Default")
+			(class "Medium")
 			(node
 				(ref "J3")
 				(pin "1")
@@ -8240,9 +8385,9 @@
 			)
 		)
 		(net
-			(code "32")
+			(code "31")
 			(name "Net-(BZ1--)")
-			(class "Default")
+			(class "Medium")
 			(node
 				(ref "BZ1")
 				(pin "2")
@@ -8263,7 +8408,7 @@
 			)
 		)
 		(net
-			(code "33")
+			(code "32")
 			(name "Net-(D1-A)")
 			(class "Default")
 			(node
@@ -8285,7 +8430,7 @@
 			)
 		)
 		(net
-			(code "34")
+			(code "33")
 			(name "Net-(D15-K)")
 			(class "Default")
 			(node
@@ -8301,9 +8446,25 @@
 			)
 		)
 		(net
+			(code "34")
+			(name "Net-(D16-DI)")
+			(class "Default")
+			(node
+				(ref "D16")
+				(pin "4")
+				(pinfunction "DI_4")
+				(pintype "input")
+			)
+			(node
+				(ref "R33")
+				(pin "2")
+				(pintype "passive")
+			)
+		)
+		(net
 			(code "35")
 			(name "Net-(J1-Pin_2)")
-			(class "Default")
+			(class "Power")
 			(node
 				(ref "F1")
 				(pin "1")
@@ -8522,23 +8683,7 @@
 			)
 		)
 		(net
-			(code "47")
-			(name "Net-(J11-Pin_1)")
-			(class "Default")
-			(node
-				(ref "J11")
-				(pin "1")
-				(pinfunction "Pin_1_1")
-				(pintype "passive")
-			)
-			(node
-				(ref "R25")
-				(pin "2")
-				(pintype "passive")
-			)
-		)
-		(net
-			(code "50")
+			(code "49")
 			(name "Net-(Q1-B)")
 			(class "Default")
 			(node
@@ -8554,9 +8699,9 @@
 			)
 		)
 		(net
-			(code "51")
+			(code "50")
 			(name "Net-(Q2-D)")
-			(class "Default")
+			(class "Power")
 			(node
 				(ref "Q2")
 				(pin "3")
@@ -8571,9 +8716,9 @@
 			)
 		)
 		(net
-			(code "52")
+			(code "51")
 			(name "Net-(SW1-A)")
-			(class "Default")
+			(class "Power")
 			(node
 				(ref "F1")
 				(pin "2")
@@ -8587,9 +8732,9 @@
 			)
 		)
 		(net
-			(code "53")
+			(code "52")
 			(name "Net-(U3-VO)")
-			(class "Default")
+			(class "Medium")
 			(node
 				(ref "R3")
 				(pin "1")
@@ -8603,9 +8748,25 @@
 			)
 		)
 		(net
+			(code "53")
+			(name "RGB")
+			(class "Default")
+			(node
+				(ref "R33")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U6")
+				(pin "38")
+				(pinfunction "GPIO48_38")
+				(pintype "bidirectional")
+			)
+		)
+		(net
 			(code "54")
 			(name "RLC_ARM+")
-			(class "Default")
+			(class "Isolated")
 			(node
 				(ref "D7")
 				(pin "1")
@@ -8615,7 +8776,7 @@
 			(node
 				(ref "J5")
 				(pin "3")
-				(pinfunction "Pin_3_3")
+				(pinfunction "ARM+_3")
 				(pintype "passive")
 			)
 			(node
@@ -8627,7 +8788,7 @@
 		(net
 			(code "55")
 			(name "RLC_COM")
-			(class "Default")
+			(class "Isolated")
 			(node
 				(ref "D6")
 				(pin "2")
@@ -8643,7 +8804,7 @@
 			(node
 				(ref "J5")
 				(pin "2")
-				(pinfunction "Pin_2_2")
+				(pinfunction "COM_2")
 				(pintype "passive")
 			)
 			(node
@@ -8660,7 +8821,7 @@
 		(net
 			(code "56")
 			(name "RLC_TRIG+")
-			(class "Default")
+			(class "Isolated")
 			(node
 				(ref "D6")
 				(pin "1")
@@ -8670,7 +8831,7 @@
 			(node
 				(ref "J5")
 				(pin "1")
-				(pinfunction "Pin_1_1")
+				(pinfunction "TRIG+_1")
 				(pintype "passive")
 			)
 			(node
@@ -8855,6 +9016,50 @@
 		)
 		(net
 			(code "65")
+			(name "unconnected-(D16-DO-Pad2)")
+			(class "Default")
+			(node
+				(ref "D16")
+				(pin "2")
+				(pinfunction "DO_2")
+				(pintype "output+no_connect")
+			)
+		)
+		(net
+			(code "66")
+			(name "unconnected-(J5-Pad4)")
+			(class "Isolated")
+			(node
+				(ref "J5")
+				(pin "4")
+				(pinfunction "4_4")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "67")
+			(name "unconnected-(J5-Pad5)")
+			(class "Isolated")
+			(node
+				(ref "J5")
+				(pin "5")
+				(pinfunction "5_5")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "68")
+			(name "unconnected-(J5-SHELL-PadSH)")
+			(class "Isolated")
+			(node
+				(ref "J5")
+				(pin "SH")
+				(pinfunction "SHELL_SH")
+				(pintype "passive+no_connect")
+			)
+		)
+		(net
+			(code "69")
 			(name "unconnected-(U6-GPIO0-Pad36)")
 			(class "Default")
 			(node
@@ -8865,7 +9070,18 @@
 			)
 		)
 		(net
-			(code "66")
+			(code "70")
+			(name "unconnected-(U6-GPIO2-Pad27)")
+			(class "Default")
+			(node
+				(ref "U6")
+				(pin "27")
+				(pinfunction "GPIO2_27")
+				(pintype "bidirectional+no_connect")
+			)
+		)
+		(net
+			(code "71")
 			(name "unconnected-(U6-GPIO3-Pad13)")
 			(class "Default")
 			(node
@@ -8876,7 +9092,7 @@
 			)
 		)
 		(net
-			(code "67")
+			(code "72")
 			(name "unconnected-(U6-GPIO19-Pad42)")
 			(class "Default")
 			(node
@@ -8887,7 +9103,7 @@
 			)
 		)
 		(net
-			(code "68")
+			(code "73")
 			(name "unconnected-(U6-GPIO20-Pad41)")
 			(class "Default")
 			(node
@@ -8898,7 +9114,7 @@
 			)
 		)
 		(net
-			(code "69")
+			(code "74")
 			(name "unconnected-(U6-GPIO35-Pad35)")
 			(class "Default")
 			(node
@@ -8909,7 +9125,7 @@
 			)
 		)
 		(net
-			(code "70")
+			(code "75")
 			(name "unconnected-(U6-GPIO36-Pad34)")
 			(class "Default")
 			(node
@@ -8920,7 +9136,7 @@
 			)
 		)
 		(net
-			(code "71")
+			(code "76")
 			(name "unconnected-(U6-GPIO37-Pad33)")
 			(class "Default")
 			(node
@@ -8931,7 +9147,7 @@
 			)
 		)
 		(net
-			(code "72")
+			(code "77")
 			(name "unconnected-(U6-GPIO38-Pad32)")
 			(class "Default")
 			(node
@@ -8942,7 +9158,7 @@
 			)
 		)
 		(net
-			(code "73")
+			(code "78")
 			(name "unconnected-(U6-GPIO45-Pad37)")
 			(class "Default")
 			(node
@@ -8953,7 +9169,7 @@
 			)
 		)
 		(net
-			(code "74")
+			(code "79")
 			(name "unconnected-(U6-GPIO46-Pad14)")
 			(class "Default")
 			(node
@@ -8964,18 +9180,7 @@
 			)
 		)
 		(net
-			(code "75")
-			(name "unconnected-(U6-GPIO48-Pad38)")
-			(class "Default")
-			(node
-				(ref "U6")
-				(pin "38")
-				(pinfunction "GPIO48_38")
-				(pintype "bidirectional+no_connect")
-			)
-		)
-		(net
-			(code "76")
+			(code "80")
 			(name "unconnected-(U6-RST-Pad3)")
 			(class "Default")
 			(node
@@ -8986,7 +9191,7 @@
 			)
 		)
 		(net
-			(code "77")
+			(code "81")
 			(name "unconnected-(U6-RX{slash}44-Pad25)")
 			(class "Default")
 			(node
@@ -8997,7 +9202,7 @@
 			)
 		)
 		(net
-			(code "78")
+			(code "82")
 			(name "unconnected-(U6-TX{slash}43-Pad24)")
 			(class "Default")
 			(node
@@ -9008,7 +9213,7 @@
 			)
 		)
 		(net
-			(code "79")
+			(code "83")
 			(name "unconnected-(U9-32KHZ-Pad1)")
 			(class "Default")
 			(node
@@ -9019,7 +9224,7 @@
 			)
 		)
 		(net
-			(code "80")
+			(code "84")
 			(name "unconnected-(U9-~{RST}-Pad4)")
 			(class "Default")
 			(node
