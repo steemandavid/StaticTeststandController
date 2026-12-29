@@ -1,7 +1,7 @@
-# Static Test Stand Data Logger: Functional Specification v3.0
+# Static Test Stand Data Logger: Functional Specification v3.1
 
-**Date:** 2026-12-28
-**Status:** Approved by the owner on 2026-12-28
+**Date:** 2026-12-29
+**Status:** v3.0 approved by the owner on 2026-12-28; schematic revision E approved on 2026-12-29
 **Supersedes:** `StaticTeststandController_FSD_v2.0*.md`
 
 ## 1. Overview
@@ -12,7 +12,7 @@ The ESP32 Rocket Launch Controller (RLC) fires the motor. This project becomes a
 
 | Function | Unit |
 |---|---|
-| Arming, continuity check, siren, countdown, firing, abort | RLC remote + RLC base, **unchanged** |
+| Arming, continuity check, siren, countdown, firing, abort | RLC remote + RLC base, unchanged except for a second DIN cable (§2.1) |
 | Thrust, pressure, break wires, ignition time, logging, web page | Logger (this project) |
 
 ```
@@ -66,18 +66,17 @@ Reference: RLC FSD §5.4.12, §7.5 and §9.14.
 | 3 | ARM+ | 1 Hz pulses = base connected; 10 Hz = base armed |
 | 4, 5 | - | Not connected |
 
-- The RLC base already has 470 Ω in series with each line (about 4.5 mA). The logger adds a PC817 LED per line with a reverse protection diode, and no extra series resistor.
+- The logger gets its **own second cable** in the RLC base, with its own two 470 Ω resistors: from GPIO 39 (TRIG) and GPIO 41 (ARM), about 4.5 mA per line. The logger has a 5-pin DIN female panel socket. The logger adds a PC817 LED per line with a reverse protection diode, and no extra series resistor.
 - Logger side: 47 kΩ pull-up to 3.3 V. The signal is active LOW at the GPIO.
 - ARM decoding matches the camera rig: **armed** = three consecutive periods of 70-130 ms; **connected** = rising edges 0.7-1.3 s apart; **lost** = no edge for 2.5 s.
 - TRIG is accepted only while ARM decodes as armed.
-- **Camera rig at the same time (required):** a Y-cable connects both units to the one socket. This puts two LEDs in parallel and roughly halves the current in each (about 2 mA), possibly unevenly. The camera rig needs at least 0.33 mA through its 10 kΩ pull-up; the logger's 47 kΩ needs less. Use the same PC817 type in both units. T-04 must pass, with each unit also tested alone and powered off.
-- If T-04 fails, give each branch its own series resistor in place of the shared 470 Ω. That changes the RLC base and needs separate approval.
+- **Camera rig at the same time (required):** it keeps its existing socket and resistors. Because each unit has its own resistors, they do not share LED current, and one unit cannot load the other. Each GPIO then supplies about 9 mA. T-04 must pass, with each unit also tested alone and powered off.
 
 ### 2.2 Igniter tap (IGN)
 
 This gives the exact moment voltage reaches the igniter. It is connected across the igniter leads of the RLC channel in use.
 
-- In series: **510 Ω, 5.1 V zener (blocking), PC817 LED, 510 Ω**, one resistor in each leg, at the igniter-lead end of the tap. Reverse diode across the LED.
+- In series: **510 Ω, 5.1 V zener (blocking), PC817 LED, 510 Ω**, one resistor in each leg, in the cable at the igniter-lead end of the tap. The zener, the optocoupler and the reverse diode across the LED are on the logger board, with a 10 kΩ pull-up to 3.3 V.
 - **During the continuity check** the RLC puts at most 3.3 V on the igniter leads, through 3.3 kΩ. The tap needs more than 6 V to conduct, so it draws no meaningful current. The RLC reads the same with and without the tap: igniter present, absent or burned through.
 - **During the fire pulse** the channel relay disconnects the continuity circuit and puts battery voltage on the leads. LED current is about 4 mA at 10.5 V (minimum arming voltage) and 6 mA at 12.6 V, negligible next to the igniter current.
 - Arming alone does not trigger IGN, because the channel relay has not switched yet.
@@ -93,15 +92,18 @@ This gives the exact moment voltage reaches the igniter. It is connected across 
 | Part | Notes |
 |---|---|
 | ESP32-S3 N16R8 dev board with external antenna | Existing, already in use |
-| ADS1256 24-bit ADC module | Existing ("AS1256" in older documents) |
-| SD card module, SPI | FAT32 |
-| DS3231 RTC module with backup battery | New, replaces the DS1307. If the module pulls I2C up to 5 V, remove those pull-ups and use 3.3 V |
+| ADS1256 24-bit ADC module | Existing ("AS1256" in older documents). 5 V supply, 3.3 V logic from its own regulator. AN0-AN7 are the row at the board edge; the inner row is ACOM = AGND |
+| SD card module, SPI | Existing, bare 3.3 V board without regulator; FAT32 |
+| DS3231MZ+ clock chip and CR2032 holder | On the carrier board, 3.3 V. Its 1 Hz output drives a red LED and GPIO 7; the firmware must enable that output |
 | Buzzer | From the old REMOTE |
 | Status LED | WS2812 on the ESP32 board; keep it visible through the enclosure |
 | 3x PC817 | TRIG, ARM, IGN |
 | Load cell | Existing 40 kg cell, connected directly to the ADC (§3.2.1) |
 | Pressure transducer | Existing 0-160 bar, 4-20 mA (§3.2.2) |
-| Battery | 3S LiPo, separate from the RLC battery, with a buck converter to 5 V and a small boost converter to 24 V for the pressure loop |
+| Battery | 3S LiPo on XT30, separate from the RLC battery |
+| 5 V supply | Existing LM2596HVS module (HW-732), set to 5.0 V |
+| 24 V supply for the pressure loop | Joy-IT SBC-BuckBoost02 module, set to 24 V |
+| Carrier board | Own PCB that holds the modules and all other parts (§3.6) |
 
 The logger ground must not be connected to the RLC ground.
 
@@ -138,7 +140,7 @@ Single-point aluminium cell, 130 x 30 x 22 mm, 4x M6. Red = E+, black = E-, gree
 
 #### 3.2.2 Pressure transducer
 
-The input takes any 2-wire 4-20 mA transmitter: red to loop supply, black to the 120 Ω resistor. The loop supply is 24 V from a boost converter, current-limited to about 30 mA.
+The input takes any 2-wire 4-20 mA transmitter: red to loop supply, black to the 120 Ω resistor. The loop supply is 24 V from a buck-boost module, limited to 27 mA by an LM317L.
 
 **The existing transducer is used for now (D-2), with known limits.** It is a 0-160 bar, 4-20 mA type from AliExpress (Vadias Electronic Store, €29.99). In the I400 log of 20 September 2025 its output changes only once every **99 ms**, so it updates at 10 Hz. The main burn lasted 1.3 s, which gives about 13 points. It also reached the top of its range (§3.2.3). It shows the general shape of the pressure curve, but not short peaks or the exact maximum. Thrust is not affected.
 
@@ -199,7 +201,7 @@ Four digital inputs, wire to ground, 10 kΩ pull-up to 3.3 V, 1 kΩ series resis
 | 4 | TRIG in | 17 | ADC MISO |
 | 5 | ARM in | 18 | ADC CS |
 | 6 | IGN in | 21 | ADC DRDY |
-| 7 | Spare | 39-42 | Break wires 1-4 |
+| 7 | 1 Hz from the clock | 39-42 | Break wires 1-4 |
 | 8 | I2C SDA (RTC) | 47 | Buzzer |
 | 9 | I2C SCL (RTC) | 48 | Built-in WS2812 RGB LED |
 | 10 | SD CS | | |
@@ -209,6 +211,18 @@ Four digital inputs, wire to ground, 10 kΩ pull-up to 3.3 V, 1 kΩ series resis
 
 - The ADC and SD card use separate SPI buses, so a slow card cannot delay sampling.
 - Do not use: 3, 45, 46 (strapping), 19, 20 (USB), 26-37 (flash and PSRAM), 43, 44 (UART). GPIO 38 stays free because some boards have their RGB LED there; check which pin this board uses.
+
+### 3.6 Carrier board and power
+
+The schematic is `hardware/logger/logger.kicad_sch` (revision E). It is generated by `hardware/generate_schematic.py` and `hardware/circuit.py`. Module sizes are in `hardware/module_dimensions.md`.
+
+- One PCB holds the modules. JLCPCB fits the small SMD parts; connectors, headers, electrolytic capacitors and buzzer are soldered by hand.
+- Battery input: 2 A resettable fuse, panel switch, P-MOSFET against reversed polarity, and a surge suppressor.
+- The 5 V supply for the ADC (LM78M05) and the load cell excitation (L78L05) are separate linear regulators fed from the battery. They lose about 0.2 W but add no switching noise.
+- Set both power modules with a multimeter **before** connecting anything else. The BuckBoost02 needs its EN jumper fitted.
+- The current limit of the LM2596HVS module probably does not work here, because IN- and OUT- are both connected to ground. The fuse and the limit in the chip itself protect the circuit.
+- The red 1 Hz LED shows that the clock runs. It does **not** show that the firmware runs; the RGB LED does that (§4.1).
+- Sensor and RLC cables use pluggable 5.08 mm terminals.
 
 ## 4. Behaviour
 
@@ -436,7 +450,7 @@ Every successful sync also sets the RTC. A web page cannot tell whether the lapt
 - The RTC is written exactly on a second change, and read the same way, because it only stores whole seconds.
 - The clock is never changed from arming until the recording is saved. Time within a recording comes from the processor's own timer.
 - Every log records the clock source and when it was last set.
-- **Accuracy:** a DS3231 drifts about 1 s per week.
+- **Accuracy:** the DS3231MZ+ drifts at most about 3 s per week.
 
 ### 6.6 Settings
 
@@ -508,7 +522,7 @@ Logic without hardware calls (ARM decoder, start and end detection, results, set
 | T-01 | RLC DIN socket: continuity of GPIO 39 and 41 to pins 1 and 3 | Correct pins, no shorts |
 | T-02 | RLC tests T-C01 to T-C08 | As in the RLC FSD |
 | T-03 | Resistance between logger ground and RLC ground, everything connected | Open circuit |
-| T-04 | Logger and camera rig on a Y-cable, full sequence; repeat with either unit unplugged and powered off | The connected units decode ARM and TRIG correctly every time |
+| T-04 | Logger on the second cable and camera rig on its own socket, full sequence; repeat with either unit unplugged and powered off | The connected units decode ARM and TRIG correctly every time |
 | T-05 | IGN tap fitted: RLC continuity with igniter, without igniter, and after firing | Same bands as without the tap; IGN stays off in all three cases and during arming, and switches on only during the fire pulse |
 | T-06 | Load cell: zero, then weights up to 40 kg and back down | Linear and repeatable within 0.5% |
 | T-10 | Known voltages on the load cell and pressure inputs | Error under 0.1% of full scale after calibration |
@@ -571,7 +585,7 @@ This adds to the RLC Operations Manual §5.9 and does not replace it.
 | D-6 | 4 break wires |
 | D-7 | Separate 3S LiPo |
 | D-8 | No OLED; web page over Wi-Fi in the style of the SkyBean ground station |
-| D-9 | DS3231 clock module; set by NTP or by the laptop through the page |
+| D-9 | DS3231 clock; set by NTP or by the laptop through the page |
 | D-11 | Wi-Fi stays on during the burn, if T-12 and T-37 pass |
 | D-12 | No test without a working SD card; clear error |
 | D-13 | Firmware updates over USB only |
@@ -580,6 +594,10 @@ This adds to the RLC Operations Manual §5.9 and does not replace it.
 | D-15 | Recording starts only when the RLC is armed, including 5 s before |
 | D-16 | At least 20 s recorded after burnout |
 | D-17 | ESP32-S3 board with external antenna; already in use |
+| D-18 | Own second cable in the RLC base instead of a Y-cable (2026-12-29) |
+| D-19 | Carrier PCB for the existing modules, not everything on one PCB (2026-12-29) |
+| D-20 | DS3231 chip and battery on the carrier board; red 1 Hz LED (2026-12-29) |
+| D-21 | LM2596HVS module for 5 V, BuckBoost02 for 24 V (2026-12-29) |
 
 ### 12.2 Still to decide
 
@@ -591,7 +609,7 @@ Nothing.
 |---|---|---|
 | O-1 | Was the 40 kg load cell damaged in the 2025 test? | Unknown; T-06 before use |
 | O-2 | Shunt value on the old board, to confirm §3.2.3 | 470-500 Ω |
-| O-3 | Does the Y-cable with the camera rig work reliably? | Yes; to be proven by T-04 |
+| O-3 | Do the logger and the camera rig work reliably at the same time? | Yes; to be proven by T-04 |
 | O-7 | Does the ESP32 board in use have 16 MB flash and 8 MB PSRAM (N16R8)? | Yes; read it out over USB |
 | O-4 | Does the ADS1256 module use 3.3 V logic? | Yes; measure before connecting |
 | O-5 | Do the igniters fire reliably from the RLC's 3S battery? | Yes; the I400 igniter tests were fired with the RLC |
@@ -603,3 +621,4 @@ Nothing.
 |---|---|---|
 | 2.0 | 2026-02-03 | Two-unit controller with its own igniter circuit |
 | 3.0 | 2026-12-28 | Data logger only; firing moved to the RLC. Web page, SD card with extra copies, NTP clock, lenient end detection. Approved |
+| 3.1 | 2026-12-29 | Hardware chosen, schematic revision E: carrier board, power supplies, DS3231 chip, 1 Hz LED on GPIO 7, second RLC cable instead of a Y-cable |

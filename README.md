@@ -2,7 +2,7 @@
 
 ESP32-S3 data logger for static rocket motor tests. It records thrust, chamber pressure and break wires to SD card. The motor is fired by the separate ESP32 Rocket Launch Controller.
 
-The current specification is [FSD v3.0](StaticTeststandController_FSD_v3.0.md). The firmware in `main/` still follows the older v2.0 design.
+The current specification is [FSD v3.1](StaticTeststandController_FSD_v3.1.md). The firmware in `main/` still follows the older v2.0 design.
 
 ## Requirements
 

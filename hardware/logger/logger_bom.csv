@@ -1,0 +1,102 @@
+Reference,Value,Footprint,Note,On PCB
+BT1,CR2032,Battery:BatteryHolder_MYOUNG_BS-07-A1BJ001_CR2032,Battery holder; cell bought separately,yes
+BZ1,5 V active,Buzzer_Beeper:Buzzer_12x9.5RM7.6,,yes
+C1,220u 25V,Capacitor_THT:CP_Radial_D8.0mm_P3.50mm,,yes
+C2,100n,Capacitor_SMD:C_0805_2012Metric,,yes
+C3,220u 10V,Capacitor_THT:CP_Radial_D8.0mm_P3.50mm,,yes
+C4,100n,Capacitor_SMD:C_0805_2012Metric,,yes
+C5,1u 50V,Capacitor_SMD:C_0805_2012Metric,,yes
+C6,10u 25V,Capacitor_SMD:C_0805_2012Metric,,yes
+C7,22u 10V,Capacitor_SMD:C_1206_3216Metric,,yes
+C8,1u 25V,Capacitor_SMD:C_0805_2012Metric,,yes
+C9,10u 10V,Capacitor_SMD:C_0805_2012Metric,,yes
+C10,220n C0G,Capacitor_SMD:C_1206_3216Metric,,yes
+C11,10n,Capacitor_SMD:C_0805_2012Metric,,yes
+C12,10n,Capacitor_SMD:C_0805_2012Metric,,yes
+C13,100n,Capacitor_SMD:C_0805_2012Metric,,yes
+C14,470n 50V X7R,Capacitor_SMD:C_0805_2012Metric,,yes
+C15,22u 10V,Capacitor_SMD:C_1206_3216Metric,,yes
+C16,10n,Capacitor_SMD:C_0805_2012Metric,,yes
+C17,10n,Capacitor_SMD:C_0805_2012Metric,,yes
+C18,10n,Capacitor_SMD:C_0805_2012Metric,,yes
+C19,10n,Capacitor_SMD:C_0805_2012Metric,,yes
+C20,10n,Capacitor_SMD:C_0805_2012Metric,,yes
+C21,10n,Capacitor_SMD:C_0805_2012Metric,,yes
+C22,10n,Capacitor_SMD:C_0805_2012Metric,,yes
+C23,100n,Capacitor_SMD:C_0805_2012Metric,,yes
+C24,100n,Capacitor_SMD:C_0805_2012Metric,,yes
+D1,12V,Diode_SMD:D_SOD-123,"BZT52C12, gate protection",yes
+D2,SMBJ15A,Diode_SMD:D_SMB,"TVS, unidirectional",yes
+D3,BAV99,Package_TO_SOT_SMD:SOT-23,,yes
+D4,BAV99,Package_TO_SOT_SMD:SOT-23,,yes
+D5,BAV99,Package_TO_SOT_SMD:SOT-23,,yes
+D6,1N4148W,Diode_SMD:D_SOD-123,"Reverse protection, 1N4148W",yes
+D7,1N4148W,Diode_SMD:D_SOD-123,"Reverse protection, 1N4148W",yes
+D8,1N4148W,Diode_SMD:D_SOD-123,"Reverse protection, 1N4148W",yes
+D9,BAV99,Package_TO_SOT_SMD:SOT-23,,yes
+D10,BAV99,Package_TO_SOT_SMD:SOT-23,,yes
+D11,BAV99,Package_TO_SOT_SMD:SOT-23,,yes
+D12,BAV99,Package_TO_SOT_SMD:SOT-23,,yes
+D13,1N4148W,Diode_SMD:D_SOD-123,,yes
+D14,5.1V 0.5W,Diode_SMD:D_SOD-123,BZT52C5V1,yes
+D15,RED 1 Hz,LED_SMD:LED_0805_2012Metric,Blinks with the clock,yes
+F1,2A 16V,Fuse:Fuse_1812_4532Metric,Resettable fuse,yes
+J1,BATTERY 3S,Connector_AMASS:AMASS_XT30PW-M_1x02_P2.50mm_Horizontal,"3S LiPo, XT30. Footprint pad 1 is MINUS, pad 2 is PLUS",yes
+J2,LOAD CELL,"Connector_Phoenix_MSTB:PhoenixContact_MSTBA_2,5_5-G-5,08_1x05_P5.08mm_Horizontal",,yes
+J3,PRESSURE,"Connector_Phoenix_MSTB:PhoenixContact_MSTBA_2,5_3-G-5,08_1x03_P5.08mm_Horizontal",,yes
+J4,SPARE ANALOG,Connector_PinHeader_2.54mm:PinHeader_1x05_P2.54mm_Vertical,AIN4-AIN7 and GND,yes
+J5,DIN SOCKET (panel),"Connector_Phoenix_MSTB:PhoenixContact_MSTBA_2,5_3-G-5,08_1x03_P5.08mm_Horizontal",To panel DIN-5 socket,yes
+J7,WIRE 1,"Connector_Phoenix_MSTB:PhoenixContact_MSTBA_2,5_2-G-5,08_1x02_P5.08mm_Horizontal",,yes
+J8,WIRE 2,"Connector_Phoenix_MSTB:PhoenixContact_MSTBA_2,5_2-G-5,08_1x02_P5.08mm_Horizontal",,yes
+J9,WIRE 3,"Connector_Phoenix_MSTB:PhoenixContact_MSTBA_2,5_2-G-5,08_1x02_P5.08mm_Horizontal",,yes
+J10,WIRE 4,"Connector_Phoenix_MSTB:PhoenixContact_MSTBA_2,5_2-G-5,08_1x02_P5.08mm_Horizontal",,yes
+J11,LAMP,Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical,Optional external LED,yes
+J12,IGNITER CLIPS,,Off board,no
+J13,IGN TAP,"Connector_Phoenix_MSTB:PhoenixContact_MSTBA_2,5_2-G-5,08_1x02_P5.08mm_Horizontal",,yes
+Q1,MMBT3904,Package_TO_SOT_SMD:SOT-23,,yes
+Q2,AO3407A,Package_TO_SOT_SMD:SOT-23,Reverse polarity protection,yes
+R1,33k 1%,Resistor_SMD:R_0805_2012Metric,,yes
+R2,10k 1%,Resistor_SMD:R_0805_2012Metric,,yes
+R3,47R 1%,Resistor_SMD:R_0805_2012Metric,,yes
+R4,1k 1%,Resistor_SMD:R_0805_2012Metric,,yes
+R5,1k 1%,Resistor_SMD:R_0805_2012Metric,,yes
+R6,10k 0.1%,Resistor_SMD:R_0805_2012Metric,,yes
+R7,10k 0.1%,Resistor_SMD:R_0805_2012Metric,,yes
+R8,120R 0.1% 0.25W,Resistor_SMD:R_1206_3216Metric,,yes
+R9,1k 1%,Resistor_SMD:R_0805_2012Metric,,yes
+R10,10k,Resistor_SMD:R_0805_2012Metric,,yes
+R11,10k,Resistor_SMD:R_0805_2012Metric,,yes
+R12,10k,Resistor_SMD:R_0805_2012Metric,,yes
+R13,47k,Resistor_SMD:R_0805_2012Metric,,yes
+R14,47k,Resistor_SMD:R_0805_2012Metric,,yes
+R15,10k,Resistor_SMD:R_0805_2012Metric,,yes
+R16,10k,Resistor_SMD:R_0805_2012Metric,,yes
+R17,1k,Resistor_SMD:R_0805_2012Metric,,yes
+R18,10k,Resistor_SMD:R_0805_2012Metric,,yes
+R19,1k,Resistor_SMD:R_0805_2012Metric,,yes
+R20,10k,Resistor_SMD:R_0805_2012Metric,,yes
+R21,1k,Resistor_SMD:R_0805_2012Metric,,yes
+R22,10k,Resistor_SMD:R_0805_2012Metric,,yes
+R23,1k,Resistor_SMD:R_0805_2012Metric,,yes
+R24,1k,Resistor_SMD:R_0805_2012Metric,,yes
+R25,330R,Resistor_SMD:R_0805_2012Metric,,yes
+R26,510R 0.25W,,"Off board, in the cable",no
+R27,510R 0.25W,,"Off board, in the cable",no
+R28,100k,Resistor_SMD:R_0805_2012Metric,,yes
+R29,4k7,Resistor_SMD:R_0805_2012Metric,,yes
+R30,4k7,Resistor_SMD:R_0805_2012Metric,,yes
+R31,10k,Resistor_SMD:R_0805_2012Metric,,yes
+R32,1k,Resistor_SMD:R_0805_2012Metric,,yes
+SW1,ON/OFF (panel),Connector_JST:JST_XH_B2B-XH-A_1x02_P2.50mm_Vertical,Panel switch on 2-pin connector,yes
+U1,"LM2596HVS module, set 5.0 V",,"HW-732 step-down module with voltage and current potentiometers, ca. 48 x 24 mm",yes
+U2,"BUCKBOOST02, set 24 V",,"Joy-IT SBC-BuckBoost02 step-up/step-down module, 48 x 26 mm, EN jumper fitted",yes
+U3,LM317L,Package_TO_SOT_SMD:SOT-89-3,"Current limiter, 27 mA",yes
+U4,LM78M05,Package_TO_SOT_SMD:TO-252-2,Clean 5 V for the ADC,yes
+U5,L78L05,Package_TO_SOT_SMD:SOT-89-3,"Load cell excitation, own current limit",yes
+U6,"ESP32-S3 N16R8, external antenna",,2x 22-pin female header; check the row distance,yes
+U7,ADS1256 module,,1x8 and 2x8 female headers,yes
+U8,microSD module (3.3 V),,"Bare 6-pin module, right-angle side header",yes
+U9,DS3231MZ+,Package_SO:SOIC-8_3.9x4.9mm_P1.27mm,LCSC C107410,yes
+U10,PC817C,Package_DIP:SMDIP-4_W9.53mm,,yes
+U11,PC817C,Package_DIP:SMDIP-4_W9.53mm,,yes
+U12,PC817C,Package_DIP:SMDIP-4_W9.53mm,,yes
