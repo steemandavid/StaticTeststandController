@@ -220,6 +220,7 @@ The schematic is `hardware/logger/logger.kicad_sch` (revision L), the board `har
 - Battery input: 2 A resettable fuse, toggle switch on the board (3 A, YUEN FUNG ST-0-102-C03-N003-RS, LCSC C1788489), P-MOSFET against reversed polarity, and a surge suppressor.
 - The 5 V supply for the ADC (LM78M05) and the load cell excitation (L78L05) are separate linear regulators fed from the battery. They lose about 0.2 W but add no switching noise.
 - Every part on the board has an LCSC number: `hardware/logger/logger_parts_lcsc.csv`, made by `hardware/lcsc_parts.py`, which also checks stock and price.
+- Production files for JLCPCB: `hardware/fab/` (gerbers, BOM and placement of the 78 SMD parts, list of hand-soldered parts), made by `hardware/generate_fab.py`. JLCPCB fits the SMD parts on the front only.
 - Set both power modules with a multimeter **before** connecting anything else. The BuckBoost02 needs its EN jumper fitted.
 - The current limit of the LM2596HVS module probably does not work here, because IN- and OUT- are both connected to ground. The fuse and the limit in the chip itself protect the circuit.
 - The red 1 Hz LED shows that the clock runs. It does **not** show that the firmware runs; the RGB LED does that (§4.1).

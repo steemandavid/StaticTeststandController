@@ -178,7 +178,7 @@ def place():
         fp.SetFPID(pcbnew.LIB_ID(lib, name)); fp.SetReference(ref); fp.SetValue(val); fp.SetPath(pcbnew.KIID_PATH('/' + uid)); fp.GetField(pcbnew.FIELD_T_DESCRIPTION).SetText(desc)
         if ref in modules3d.EXTRA: model(fp, modules3d.EXTRA[ref])
         b.Add(fp); x, y, r = P[ref]; fp.SetPosition(V(x, y)); fp.SetOrientationDegrees(r)
-        fp.Reference().SetTextSize(V(.8, .8)); fp.Reference().SetTextThickness(FromMM(.12))
+        fp.Reference().SetTextSize(V(.8, .8)); fp.Reference().SetTextThickness(FromMM(.15))
         for p in fp.Pads():
             if (ref, p.GetNumber()) in nets: p.SetNet(b.FindNet(nets[ref, p.GetNumber()]))
     missing = set(P) - set(comps); assert not missing, missing

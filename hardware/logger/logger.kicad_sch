@@ -11458,7 +11458,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "22u 10V"
+		(property "Value" "22u 25V"
 			(at 175.26 72.39 0)
 			(effects
 				(font
@@ -18016,7 +18016,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "22u 10V"
+		(property "Value" "22u 25V"
 			(at 261.62 179.07 0)
 			(effects
 				(font
@@ -26922,7 +26922,7 @@
 				)
 			)
 		)
-		(property "Value" "5.1V 0.5W"
+		(property "Value" "5.1V"
 			(at 246.38 265.684 0)
 			(effects
 				(font

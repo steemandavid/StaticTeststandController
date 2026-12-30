@@ -7,7 +7,7 @@ C3,220u 10V,Capacitor_THT:CP_Radial_D8.0mm_P3.50mm,,yes
 C4,100n,Capacitor_SMD:C_0805_2012Metric,,yes
 C5,1u 50V,Capacitor_SMD:C_0805_2012Metric,,yes
 C6,10u 25V,Capacitor_SMD:C_0805_2012Metric,,yes
-C7,22u 10V,Capacitor_SMD:C_1206_3216Metric,,yes
+C7,22u 25V,Capacitor_SMD:C_1206_3216Metric,,yes
 C8,1u 25V,Capacitor_SMD:C_0805_2012Metric,,yes
 C9,10u 10V,Capacitor_SMD:C_0805_2012Metric,,yes
 C10,100n C0G,Capacitor_SMD:C_1206_3216Metric,,yes
@@ -15,7 +15,7 @@ C11,10n,Capacitor_SMD:C_0805_2012Metric,,yes
 C12,10n,Capacitor_SMD:C_0805_2012Metric,,yes
 C13,100n,Capacitor_SMD:C_0805_2012Metric,,yes
 C14,470n 50V X7R,Capacitor_SMD:C_0805_2012Metric,,yes
-C15,22u 10V,Capacitor_SMD:C_1206_3216Metric,,yes
+C15,22u 25V,Capacitor_SMD:C_1206_3216Metric,,yes
 C16,10n,Capacitor_SMD:C_0805_2012Metric,,yes
 C17,10n,Capacitor_SMD:C_0805_2012Metric,,yes
 C18,10n,Capacitor_SMD:C_0805_2012Metric,,yes
@@ -39,7 +39,7 @@ D10,BAV99,Package_TO_SOT_SMD:SOT-23,,yes
 D11,BAV99,Package_TO_SOT_SMD:SOT-23,,yes
 D12,BAV99,Package_TO_SOT_SMD:SOT-23,,yes
 D13,1N4148W,Diode_SMD:D_SOD-123,,yes
-D14,5.1V 0.5W,Diode_SMD:D_SOD-123,BZT52C5V1,yes
+D14,5.1V,Diode_SMD:D_SOD-123,BZT52C5V1,yes
 D15,RED 1 Hz,LED_THT:LED_D3.0mm_Horizontal_O1.27mm_Z2.0mm,"3 mm red LED, bent, looks through the front panel. Blinks with the clock",yes
 D16,XL-4020RGBC-2812B,LED_SMD:LED_Xinglight_XL-4020RGBC-2812B_4x2mm_P0.85mm,"Status LED at the front edge, LCSC C3647024",yes
 F1,2A 16V,Fuse:Fuse_1812_4532Metric,Resettable fuse,yes

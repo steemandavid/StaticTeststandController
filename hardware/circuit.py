@@ -51,7 +51,7 @@ text('LM317L as current source: a shorted\nsensor cable draws at most 27 mA', 34
 # 5 V analogue and load cell excitation
 u = place('Regulator_Linear:LM78M05_TO252', 'U4', 'LM78M05', 61, 24, rpos=(-1.5, -2.7), vpos=(-1.5, -1.9), just='left', fp='Package_TO_SOT_SMD:TO-252-2', note='Clean 5 V for the ADC')
 c6 = place(C_, 'C6', '10u 25V', 55, 27, fp=C08); wire((55, 24), u.pins['1']); pwr('+BATT', 55, 24); wire((55, 24), c6.pins['1']); gnd_at(c6.pins['2'], .5); gnd_at(u.pins['2'], 1)
-wire(u.pins['3'], (72, 24)); c7 = place(C_, 'C7', '22u 10V', 67, 27, fp='Capacitor_SMD:C_1206_3216Metric'); wire((67, 24), c7.pins['1']); dot(67, 24); gnd_at(c7.pins['2'], .5); pwr('+5VA', 72, 24)
+wire(u.pins['3'], (72, 24)); c7 = place(C_, 'C7', '22u 25V', 67, 27, fp='Capacitor_SMD:C_1206_3216Metric'); wire((67, 24), c7.pins['1']); dot(67, 24); gnd_at(c7.pins['2'], .5); pwr('+5VA', 72, 24)
 u = place('Regulator_Linear:L78L05_SOT89', 'U5', 'L78L05', 61, 34, rpos=(-1.5, -2.7), vpos=(-1.5, -1.9), just='left', fp='Package_TO_SOT_SMD:SOT-89-3', note='Load cell excitation, own current limit')
 c8 = place(C_, 'C8', '1u 25V', 55, 37, fp=C08); pwr('+BATT', 55, 34); wire((55, 34), u.pins['3']); wire((55, 34), c8.pins['1']); gnd_at(c8.pins['2'], .5); gnd_at(u.pins['2'], 1)
 wire(u.pins['1'], (72, 34)); c9 = place(C_, 'C9', '10u 10V', 67, 37, fp=C08); wire((67, 34), c9.pins['1']); dot(67, 34); gnd_at(c9.pins['2'], .5); gl('EXC+', 72, 34)
@@ -165,7 +165,7 @@ p = m.pins
 wire(p['1'], (86, p['1'][1])); pwr('+3V3', 86, p['1'][1]); wire(p['6'], (84, p['6'][1]), (84, p['6'][1] + .5)); pwr('GND', 84, p['6'][1] + .5)
 for n, s in (('2', 'SD_CS'), ('3', 'SD_MOSI'), ('4', 'SD_CLK'), ('5', 'SD_MISO')):
     wire(p[n], (89, p[n][1])); gl(s, 89, p[n][1], 'l')
-c15 = place(C_, 'C15', '22u 10V', 101, 69, fp='Capacitor_SMD:C_1206_3216Metric'); wire((101, 67), c15.pins['1']); pwr('+3V3', 101, 67); gnd_at(c15.pins['2'], .5)
+c15 = place(C_, 'C15', '22u 25V', 101, 69, fp='Capacitor_SMD:C_1206_3216Metric'); wire((101, 67), c15.pins['1']); pwr('+3V3', 101, 67); gnd_at(c15.pins['2'], .5)
 u = place('Timer_RTC:DS3231MZ', 'U9', 'DS3231MZ+', 111, 76, rpos=(1.5, -4.6), vpos=(1.5, -3.7), just='left', fp='Package_SO:SOIC-8_3.9x4.9mm_P1.27mm', note='LCSC C107410')
 p = u.pins
 print('U9', p)
@@ -247,5 +247,5 @@ lo, hi = sorted(r26.pins.values()); wire(j.pins['1'], lo); wire(hi, (72, 102)); 
 lo, hi = sorted(r27.pins.values()); a = j.pins['2']; wire(a, (60, a[1]), (60, 106), lo); wire(hi, (72, 106)); gl('IGN_TAP-', 72, 106)
 j = place('Connector:Screw_Terminal_01x02', 'J13', 'IGN TAP', 82, 102, mirror=True, rpos=(1, -1.6), vpos=(1, 3.6), just='right', fp=term(2))
 wire(j.pins['1'], (86, 102)); wire((86, 102), (86, 100)); gl('IGN_TAP+', 86, 100); dot(86, 102); wire(j.pins['2'], (86, 103), (86, 104)); gl('IGN_TAP-', 86, 104)
-z = place('Device:D_Zener', 'D14', '5.1V 0.5W', 96, 102, rpos=(0, -1.5), vpos=(0, 1.6), just=None, fp='Diode_SMD:D_SOD-123', note='BZT52C5V1'); wire((86, 102), z.pins['1']); wire(z.pins['2'], (101, 102)); gl('IGN_LED+', 101, 102)
+z = place('Device:D_Zener', 'D14', '5.1V', 96, 102, rpos=(0, -1.5), vpos=(0, 1.6), just=None, fp='Diode_SMD:D_SOD-123', note='BZT52C5V1'); wire((86, 102), z.pins['1']); wire(z.pins['2'], (101, 102)); gl('IGN_LED+', 101, 102)
 text('Conducts only above about 6 V: invisible to the RLC\ncontinuity check (3.3 V), on during the fire pulse.', 80, 106.5)

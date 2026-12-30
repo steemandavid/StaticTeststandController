@@ -2,7 +2,7 @@
 	(version "E")
 	(design
 		(source "/home/john/claudecode/projects/StaticTeststandController/hardware/logger/logger.kicad_sch")
-		(date "2026-12-30T14:23:25")
+		(date "2026-12-30T20:09:20")
 		(tool "Eeschema 10.0.9-10.0.9~ubuntu24.04.1")
 		(sheet
 			(number "1")
@@ -484,7 +484,7 @@
 		)
 		(comp
 			(ref "C7")
-			(value "22u 10V")
+			(value "22u 25V")
 			(footprint "Capacitor_SMD:C_1206_3216Metric")
 			(fields
 				(field
@@ -916,7 +916,7 @@
 		)
 		(comp
 			(ref "C15")
-			(value "22u 10V")
+			(value "22u 25V")
 			(footprint "Capacitor_SMD:C_1206_3216Metric")
 			(fields
 				(field
@@ -2233,7 +2233,7 @@
 		)
 		(comp
 			(ref "D14")
-			(value "5.1V 0.5W")
+			(value "5.1V")
 			(footprint "Diode_SMD:D_SOD-123")
 			(description "BZT52C5V1")
 			(fields
