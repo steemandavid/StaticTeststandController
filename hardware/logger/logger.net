@@ -2,7 +2,7 @@
 	(version "E")
 	(design
 		(source "/home/john/claudecode/projects/StaticTeststandController/hardware/logger/logger.kicad_sch")
-		(date "2026-12-30T00:04:13")
+		(date "2026-12-30T14:23:25")
 		(tool "Eeschema 10.0.9-10.0.9~ubuntu24.04.1")
 		(sheet
 			(number "1")
@@ -11,8 +11,8 @@
 			(title_block
 				(title "Static Test Stand Data Logger")
 				(company "David Steeman")
-				(rev "I")
-				(date "2026-12-29")
+				(rev "L")
+				(date "2026-12-30")
 				(source "logger.kicad_sch")
 				(comment
 					(number "1")
@@ -646,7 +646,7 @@
 		)
 		(comp
 			(ref "C10")
-			(value "220n C0G")
+			(value "100n C0G")
 			(footprint "Capacitor_SMD:C_1206_3216Metric")
 			(fields
 				(field
@@ -2502,10 +2502,10 @@
 		(comp
 			(ref "J2")
 			(value "LOAD CELL")
-			(footprint "Connector_Phoenix_MSTB:PhoenixContact_MSTBA_2,5_5-G-5,08_1x05_P5.08mm_Horizontal")
+			(footprint "logger:KF2EDGR-5.08-5P")
 			(fields
 				(field
-					(name "Footprint") "Connector_Phoenix_MSTB:PhoenixContact_MSTBA_2,5_5-G-5,08_1x05_P5.08mm_Horizontal")
+					(name "Footprint") "logger:KF2EDGR-5.08-5P")
 				(field
 					(name "Datasheet")
 				)
@@ -2565,10 +2565,10 @@
 		(comp
 			(ref "J3")
 			(value "PRESSURE")
-			(footprint "Connector_Phoenix_MSTB:PhoenixContact_MSTBA_2,5_3-G-5,08_1x03_P5.08mm_Horizontal")
+			(footprint "logger:KF2EDGR-5.08-3P")
 			(fields
 				(field
-					(name "Footprint") "Connector_Phoenix_MSTB:PhoenixContact_MSTBA_2,5_3-G-5,08_1x03_P5.08mm_Horizontal")
+					(name "Footprint") "logger:KF2EDGR-5.08-3P")
 				(field
 					(name "Datasheet")
 				)
@@ -2743,10 +2743,10 @@
 		(comp
 			(ref "J7")
 			(value "WIRE 1")
-			(footprint "Connector_Phoenix_MSTB:PhoenixContact_MSTBA_2,5_2-G-5,08_1x02_P5.08mm_Horizontal")
+			(footprint "logger:KF2EDGR-5.08-2P")
 			(fields
 				(field
-					(name "Footprint") "Connector_Phoenix_MSTB:PhoenixContact_MSTBA_2,5_2-G-5,08_1x02_P5.08mm_Horizontal")
+					(name "Footprint") "logger:KF2EDGR-5.08-2P")
 				(field
 					(name "Datasheet")
 				)
@@ -2797,10 +2797,10 @@
 		(comp
 			(ref "J8")
 			(value "WIRE 2")
-			(footprint "Connector_Phoenix_MSTB:PhoenixContact_MSTBA_2,5_2-G-5,08_1x02_P5.08mm_Horizontal")
+			(footprint "logger:KF2EDGR-5.08-2P")
 			(fields
 				(field
-					(name "Footprint") "Connector_Phoenix_MSTB:PhoenixContact_MSTBA_2,5_2-G-5,08_1x02_P5.08mm_Horizontal")
+					(name "Footprint") "logger:KF2EDGR-5.08-2P")
 				(field
 					(name "Datasheet")
 				)
@@ -2851,10 +2851,10 @@
 		(comp
 			(ref "J9")
 			(value "WIRE 3")
-			(footprint "Connector_Phoenix_MSTB:PhoenixContact_MSTBA_2,5_2-G-5,08_1x02_P5.08mm_Horizontal")
+			(footprint "logger:KF2EDGR-5.08-2P")
 			(fields
 				(field
-					(name "Footprint") "Connector_Phoenix_MSTB:PhoenixContact_MSTBA_2,5_2-G-5,08_1x02_P5.08mm_Horizontal")
+					(name "Footprint") "logger:KF2EDGR-5.08-2P")
 				(field
 					(name "Datasheet")
 				)
@@ -2905,10 +2905,10 @@
 		(comp
 			(ref "J10")
 			(value "WIRE 4")
-			(footprint "Connector_Phoenix_MSTB:PhoenixContact_MSTBA_2,5_2-G-5,08_1x02_P5.08mm_Horizontal")
+			(footprint "logger:KF2EDGR-5.08-2P")
 			(fields
 				(field
-					(name "Footprint") "Connector_Phoenix_MSTB:PhoenixContact_MSTBA_2,5_2-G-5,08_1x02_P5.08mm_Horizontal")
+					(name "Footprint") "logger:KF2EDGR-5.08-2P")
 				(field
 					(name "Datasheet")
 				)
@@ -2959,10 +2959,10 @@
 		(comp
 			(ref "J13")
 			(value "IGN TAP")
-			(footprint "Connector_Phoenix_MSTB:PhoenixContact_MSTBA_2,5_2-G-5,08_1x02_P5.08mm_Horizontal")
+			(footprint "logger:KF2EDGR-5.08-2P")
 			(fields
 				(field
-					(name "Footprint") "Connector_Phoenix_MSTB:PhoenixContact_MSTBA_2,5_2-G-5,08_1x02_P5.08mm_Horizontal")
+					(name "Footprint") "logger:KF2EDGR-5.08-2P")
 				(field
 					(name "Datasheet")
 				)
@@ -3280,7 +3280,7 @@
 		)
 		(comp
 			(ref "R4")
-			(value "1k 1%")
+			(value "2k2 1%")
 			(footprint "Resistor_SMD:R_0805_2012Metric")
 			(fields
 				(field
@@ -3334,7 +3334,7 @@
 		)
 		(comp
 			(ref "R5")
-			(value "1k 1%")
+			(value "2k2 1%")
 			(footprint "Resistor_SMD:R_0805_2012Metric")
 			(fields
 				(field

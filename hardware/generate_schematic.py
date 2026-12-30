@@ -284,7 +284,7 @@ def frame(title, x1, y1, x2, y2, dash=False):
 R_, C_, CP = 'Device:R', 'Device:C', 'Device:C_Polarized'
 R08, C08 = 'Resistor_SMD:R_0805_2012Metric', 'Capacitor_SMD:C_0805_2012Metric'
 CE = 'Capacitor_THT:CP_Radial_D8.0mm_P3.50mm'
-MSTB = 'Connector_Phoenix_MSTB:PhoenixContact_MSTBA_2,5_{0}-G-5,08_1x{1:02d}_P5.08mm_Horizontal'
+MSTB = 'logger:KF2EDGR-5.08-{0}P'
 
 
 def term(n):

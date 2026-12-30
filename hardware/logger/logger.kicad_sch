@@ -6,8 +6,8 @@
 	(paper "A3")
 	(title_block
 		(title "Static Test Stand Data Logger")
-		(date "2026-12-29")
-		(rev "I")
+		(date "2026-12-30")
+		(rev "L")
 		(company "David Steeman")
 		(comment 1 "Carrier board for modules. See StaticTeststandController_FSD_v3.1.md")
 	)
@@ -12288,7 +12288,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "Connector_Phoenix_MSTB:PhoenixContact_MSTBA_2,5_5-G-5,08_1x05_P5.08mm_Horizontal"
+		(property "Footprint" "logger:KF2EDGR-5.08-5P"
 			(at 25.4 139.7 0)
 			(hide yes)
 			(effects
@@ -12582,7 +12582,7 @@
 				)
 			)
 		)
-		(property "Value" "1k 1%"
+		(property "Value" "2k2 1%"
 			(at 68.58 134.874 90)
 			(effects
 				(font
@@ -12649,7 +12649,7 @@
 				)
 			)
 		)
-		(property "Value" "1k 1%"
+		(property "Value" "2k2 1%"
 			(at 68.58 145.034 90)
 			(effects
 				(font
@@ -12783,7 +12783,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "220n C0G"
+		(property "Value" "100n C0G"
 			(at 83.82 143.51 0)
 			(effects
 				(font
@@ -14241,7 +14241,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "Connector_Phoenix_MSTB:PhoenixContact_MSTBA_2,5_3-G-5,08_1x03_P5.08mm_Horizontal"
+		(property "Footprint" "logger:KF2EDGR-5.08-3P"
 			(at 25.4 203.2 0)
 			(hide yes)
 			(effects
@@ -22284,7 +22284,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "Connector_Phoenix_MSTB:PhoenixContact_MSTBA_2,5_2-G-5,08_1x02_P5.08mm_Horizontal"
+		(property "Footprint" "logger:KF2EDGR-5.08-2P"
 			(at 330.2 175.26 0)
 			(hide yes)
 			(effects
@@ -23066,7 +23066,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "Connector_Phoenix_MSTB:PhoenixContact_MSTBA_2,5_2-G-5,08_1x02_P5.08mm_Horizontal"
+		(property "Footprint" "logger:KF2EDGR-5.08-2P"
 			(at 330.2 195.58 0)
 			(hide yes)
 			(effects
@@ -23848,7 +23848,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "Connector_Phoenix_MSTB:PhoenixContact_MSTBA_2,5_2-G-5,08_1x02_P5.08mm_Horizontal"
+		(property "Footprint" "logger:KF2EDGR-5.08-2P"
 			(at 330.2 215.9 0)
 			(hide yes)
 			(effects
@@ -24630,7 +24630,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "Connector_Phoenix_MSTB:PhoenixContact_MSTBA_2,5_2-G-5,08_1x02_P5.08mm_Horizontal"
+		(property "Footprint" "logger:KF2EDGR-5.08-2P"
 			(at 330.2 236.22 0)
 			(hide yes)
 			(effects
@@ -26791,7 +26791,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "Connector_Phoenix_MSTB:PhoenixContact_MSTBA_2,5_2-G-5,08_1x02_P5.08mm_Horizontal"
+		(property "Footprint" "logger:KF2EDGR-5.08-2P"
 			(at 210.82 261.62 0)
 			(hide yes)
 			(effects

@@ -11,28 +11,28 @@ from pcbnew import F_Cu, B_Cu, F_SilkS, F_CrtYd, F_Fab, Edge_Cuts, VECTOR2I, Fro
 HERE = os.path.dirname(os.path.abspath(__file__)); OUT = HERE + '/logger'
 PCB = OUT + '/logger.kicad_pcb'
 WORK = os.environ.get('WORK', '/tmp'); DSN, SES = WORK + '/logger.dsn', WORK + '/logger.ses'
-# Hammond 1455T1601: slots 160.48 +/-1.2 apart, extrusion 160 +/-0.5 long. RAIL = side strips without copper or parts
-W, H, RAIL = 159.2, 159, 3.2
+# Hammond 1455T1601 with the extrusion sawn to 120 mm: slots 160.48 +/-1.2 apart, board 1 mm shorter than the extrusion. RAIL = side strips without copper or parts
+W, H, RAIL = 159.2, 119, 3.2
 V = lambda x, y: VECTOR2I(FromMM(x), FromMM(y))
 
 # ------------------------------------------------------------------ module footprints
 def rect(fp, x1, y1, x2, y2, layer, w=.12):
     s = pcbnew.PCB_SHAPE(fp, pcbnew.SHAPE_T_RECT); s.SetStart(V(x1, y1)); s.SetEnd(V(x2, y2)); s.SetLayer(layer); s.SetWidth(FromMM(w)); fp.Add(s)
 
-def pad(fp, num, x, y, size, drill, square=False, slot=0):
+def pad(fp, num, x, y, size, drill, square=False, slot=0, round=False):
     p = pcbnew.PAD(fp); p.SetNumber(str(num)); p.SetAttribute(pcbnew.PAD_ATTRIB_PTH); p.SetLayerSet(pcbnew.PAD.PTHMask())
     p.SetShape(pcbnew.PAD_SHAPE_RECT if square else pcbnew.PAD_SHAPE_OVAL if slot else pcbnew.PAD_SHAPE_CIRCLE)
-    p.SetSize(V(size, size + slot)); p.SetDrillSize(V(drill, drill + slot))
-    if slot: p.SetDrillShape(pcbnew.PAD_DRILL_SHAPE_OBLONG)
+    p.SetSize(V(size, size + slot)); p.SetDrillSize(V(drill, drill + (0 if round else slot)))
+    if slot and not round: p.SetDrillShape(pcbnew.PAD_DRILL_SHAPE_OBLONG)
     p.SetPosition(V(x, y)); fp.Add(p)
 
-def module(name, pads, box, court=None, descr='', pegs=()):
+def module(name, pads, box, court=None, descr='', pegs=(), silk=None):
     fp = pcbnew.FOOTPRINT(None); fp.SetFPID(pcbnew.LIB_ID('logger', name)); fp.SetLibDescription(descr)
     fp.SetAttributes(pcbnew.FP_THROUGH_HOLE)
     for a in pads: pad(fp, *a[:6], **(a[6] if len(a) > 6 else {}))
     for x, y, d in pegs:
         p = pcbnew.PAD(fp); p.SetAttribute(pcbnew.PAD_ATTRIB_NPTH); p.SetLayerSet(pcbnew.PAD.UnplatedHoleMask()); p.SetShape(pcbnew.PAD_SHAPE_CIRCLE); p.SetSize(V(d, d)); p.SetDrillSize(V(d, d)); p.SetPosition(V(x, y)); fp.Add(p)
-    rect(fp, *box, F_SilkS); rect(fp, *box, F_Fab, .1); 
+    rect(fp, *(silk or box), F_SilkS); rect(fp, *box, F_Fab, .1); 
     for c in court or [box]: rect(fp, *c, F_CrtYd, .05)
     model(fp, name)
     fp.Reference().SetPosition(V((box[0] + box[2]) / 2, (box[1] + box[3]) / 2)); fp.Value().SetPosition(V((box[0] + box[2]) / 2, box[3] + 1)); fp.Value().SetLayer(F_Fab)
@@ -45,7 +45,7 @@ def corner(dx, dy):
     return [(1, dx, -dy, 3, 1.6, True), (2, -dx, -dy, 3, 1.6), (3, dx, dy, 3, 1.6), (4, -dx, dy, 3, 1.6)]
 HD = (1.7, 1.0)
 MODULES = {
-    'LM2596HVS_HW732': module('LM2596HVS_HW732', corner(10.1, 21.85), (-12, -24, 12, 24), descr='LM2596HVS module HW-732, solder on pins'),
+    'LM2596HVS_HW732': module('LM2596HVS_HW732', [(1, 9.8, -21.75, 3, 1.6, True), (2, -10.32, -22.28, 3, 1.6), (3, 9.95, 21.9, 3, 1.6), (4, -9.9, 21.9, 3, 1.6)], (-12, -24, 12, 24), descr='LM2596HVS module HW-732, solder on pins'),
     'BuckBoost02': module('BuckBoost02', corner(10.35, 20.95), (-13, -24, 13, 24), descr='Joy-IT SBC-BuckBoost02, solder on pins'),
     'ESP32-S3_44pin': module('ESP32-S3_44pin', [(i + 1, -12.7, -26.67 + 2.54 * i, *HD, i == 0) for i in range(22)] + [(i + 23, 12.7, -26.67 + 2.54 * i, *HD) for i in range(22)],
                              (-14, -28.2, 14, 28.2), [(-14, -28.2, -11.4, 28.2), (11.4, -28.2, 14, 28.2)], descr='ESP32-S3 dev board, 2x22, rows 25.4 mm, on female headers. Antenna end extends 6 mm past pin 1'),
@@ -61,14 +61,17 @@ MODULES = {
                                   (-4.15, 0, 4.15, 10.3), descr='Right angle sub-miniature toggle switch, YUEN FUNG ST-0-102-C03-N003-RS'),
     'MicroSD_Module': module('MicroSD_Module', [(i + 1, 0, 2.54 * i, *HD, i == 0) for i in range(6)], (-1.3, -2.5, 16.3, 15.2), descr='Bare microSD module, card slot up, card leaves to the right'),
 }
+# Kefa KF2EDGR-5.08 drawing: 1.6 mm holes, body from 1.3 mm behind to 10.9 mm in front of the pin row
+for n in (2, 3, 5):
+    k = f'KF2EDGR-5.08-{n}P'; MODULES[k] = module(k, [(i + 1, 5.08 * i, 0, 2.4, 1.6, i == 0, {'slot': 1.2, 'round': True}) for i in range(n)], (-2.54, -1.3, 5.08 * n - 2.54, 10.9), silk=(-2.54, 2.1, 5.08 * n - 2.54, 10.9), descr=f'Pluggable terminal header, right angle, {n} poles, Kefa KF2EDGR-5.08-{n}P')
 # rotated placement keeps local coordinates
 
 # ------------------------------------------------------------------ placement: ref -> x, y, rotation
 # The layout is mirrored about the centre line x = CX: ESP32, ADC and RLC socket on it, the rest in matching pairs.
 CX = W / 2
 P = {
-    # centre column
-    'U6': (CX, 28.5, 180), 'U7': (CX, 94, 0), 'J5': (CX, 147.4, 0),
+    # centre column; ADC a quarter turn, AIN row towards the centre
+    'U6': (CX, 28.5, 180), 'J5': (CX, 107.4, 0), 'U7': (32.7, 79.4, 90),
     # converter pair
     'U1': (33, 47, 90), 'U2': (W - 33, 47, 90),
     # front edge: battery, switch, buzzer, status LED | clock LED, SD card, antenna (panel only)
@@ -76,28 +79,29 @@ P = {
     'C25': (CX - 22, 5, 0), 'R33': (CX - 22, 7.8, 0), 'R32': (CX + 22, 7.8, 0),
     # power entry
     'F1': (12.5, 20.2, 0), 'D2': (22, 20.1, 90), 'Q2': (29.5, 14.8, 90), 'D1': (35, 14.8, 90), 'R28': (29.5, 18.8, 0), 'C1': (17, 28.6, 0),
-    'R1': (7.5, 24.4, 90), 'R2': (7.5, 28.9, 90), 'C2': (10.5, 28.9, 90), 'C3': (44, 28.6, 0), 'C4': (53, 28.6, 90),
-    'D13': (41.5, 20.8, 90), 'Q1': (46, 20.8, 180), 'R24': (50.5, 20.8, 90),
+    'R1': (7.5, 24.4, 90), 'R2': (7.5, 28.9, 90), 'C2': (10.5, 28.9, 90), 'C3': (44, 29.2, 0), 'C4': (53, 29, 90),
+    'D13': (54.6, 15.4, 90), 'Q1': (58.8, 15.4, 180), 'R24': (62.9, 15.4, 90),
+    # 5 V for the ADC
+    'U4': (47, 20.8, 0), 'C6': (38.8, 20.8, 90), 'C7': (54.5, 22.2, 90),
     # clock
-    'U9': (120.3, 25.8, 0), 'C23': (120.3, 21.4, 0), 'C24': (120.3, 30.2, 0), 'R29': (127.5, 25.8, 90), 'R30': (130, 25.8, 90), 'R31': (132.5, 25.8, 90), 'BT1': (W - 33 - 12.5, 80, 0),
-    # analogue supplies left, 24 V loop right
-    'U4': (22, 111, 0), 'C6': (18.5, 105.6, 0), 'C7': (26.5, 105.6, 180), 'U5': (44, 111, 0), 'C8': (38.6, 111, 90), 'C9': (44, 115.5, 0),
-    'U3': (W - 33, 111, 0), 'C5': (W - 27.6, 111, 90), 'R3': (W - 33, 115.5, 0),
+    'U9': (112, 25.5, 0), 'C23': (112, 21.1, 0), 'C24': (112, 29.9, 0), 'R29': (119, 25.5, 90), 'R30': (121.5, 25.5, 90), 'R31': (124, 25.5, 90), 'BT1': (143.2 - 12.5, 20, 0),
+    # 24 V loop limiter and load cell supply
+    'R3': (110.4, 93, 90), 'U3': (115, 93, 0), 'C5': (119.8, 93, 90), 'C8': (129.4, 93, 90), 'U5': (134, 93, 0), 'C9': (138.7, 93, 90),
     # sensors
-    'J2': (9.84, 150.4, 0), 'J3': (127.3, 150.4, 0), 'J4': (102.5, 104, 0),
+    'J2': (9.84, 110.4, 0), 'J3': (127.3, 110.4, 0), 'J4': (90, 65, 0),
     'R10': (CX + 5, 35, 0), 'R11': (CX + 5, 12, 0), 'R12': (CX + 5, 19.5, 0), 'C15': (CX + 5, 52.5, 0),
     # launch controller: RLC in the centre, igniter tap in the corner
-    'U10': (CX + 4.8, 131, 90), 'U11': (CX - 5.2, 131, 90), 'D6': (CX + 4.8, 141, 0), 'D7': (CX - 5.2, 141, 0),
-    'R14': (CX - 11.2, 126, 90), 'C17': (CX - 14, 126, 90), 'R13': (CX + 11.2, 126, 90), 'C16': (CX + 14, 126, 90),
-    'U12': (148.4, 137.6, 90), 'D8': (148.4, 145, 0), 'D14': (144.1, 145.3, 90), 'J13': (147, 150.4, 0), 'R15': (144.3, 122.3, 0), 'C18': (149.3, 122.3, 0),
+    'U10': (CX + 4.8, 91, 90), 'U11': (CX - 5.2, 91, 90), 'D6': (CX + 4.8, 101, 0), 'D7': (CX - 5.2, 101, 0),
+    'R14': (CX - 11.2, 86, 90), 'C17': (CX - 14, 86, 90), 'R13': (CX + 11.2, 86, 90), 'C16': (CX + 14, 86, 90),
+    'U12': (148.4, 97.6, 90), 'D8': (148.4, 105, 0), 'D14': (144.1, 105.3, 90), 'J13': (147, 110.4, 0), 'R15': (142.6, 91.4, 90), 'C18': (154, 91.4, 90),
 }
-# input filters: load cell left, pressure right of the RLC block
-for r, (x, y, a) in {'R4': (63, 129.2, 90), 'R5': (70.3, 129.2, 90), 'C10': (66.6, 124.4, 0), 'C12': (62, 124.4, 90), 'C11': (71.5, 124.4, 90), 'D3': (58.5, 124.7, 0), 'D4': (75.3, 124.7, 0)}.items(): P[r] = (x - 14, y + 3.5, a)
-for r, (x, y, a) in {'R8': (89.5, 129.7, 90), 'R9': (86.5, 129.7, 90), 'C14': (83.8, 129.7, 90), 'D5': (80.3, 129.5, 0), 'R6': (81, 124.7, 90), 'R7': (84, 124.7, 90), 'C13': (87, 124.7, 90)}.items(): P[r] = (x + 21.3, y + 3.5, a)
+# input filters next to the AIN row: pressure above, load cell below
+for r, (x, y, a) in {'R4': (63, 80.8, 90), 'R5': (70.3, 80.8, 90), 'C10': (66.6, 76, 0), 'C12': (62, 76, 90), 'C11': (71.5, 76, 90), 'D3': (58.5, 76.3, 0), 'D4': (75.3, 76.3, 0)}.items(): P[r] = (x + 8, y, a)
+for r, (x, y, a) in {'R8': (89.5, 70.9, 90), 'R9': (86.5, 70.9, 90), 'C14': (83.8, 70.9, 90), 'D5': (80.3, 70.7, 0), 'R6': (81, 66, 90), 'R7': (84, 66, 90), 'C13': (87, 66, 90)}.items(): P[r] = (x - 11.5, y, a)
 for x, j, rp, rs, c, d in ((41.82, 'J7', 'R16', 'R17', 'C19', 'D9'), (56.62, 'J8', 'R18', 'R19', 'C20', 'D10'), (97.5, 'J9', 'R20', 'R21', 'C21', 'D11'), (112.3, 'J10', 'R22', 'R23', 'C22', 'D12')):
-    P[j] = (x, 150.4, 0); P[rp] = (x - 1, 142.1, 90); P[rs] = (x + 1.6, 142.1, 90); P[c] = (x + 4.3, 142.1, 90); P[d] = (x + 8.1, 142.1, 90)
+    P[j] = (x, 110.4, 0); P[rp] = (x - 1, 102.1, 90); P[rs] = (x + 1.6, 102.1, 90); P[c] = (x + 4.3, 102.1, 90); P[d] = (x + 8.1, 102.1, 90)
 
-ISO_PARTS = [(CX - 12.6, 128.3, CX + 10.8, H), (140.4, 134.2, 155.4, H), (155.4, 139, W, H)]  # freerouting ignores concave areas
+ISO_PARTS = [(CX - 12.6, 88.3, CX + 10.8, H), (140.4, 94.2, 155.4, H), (155.4, 99, W, H)]  # freerouting ignores concave areas
 ISO_NETS = ['RLC_TRIG+', 'RLC_COM', 'RLC_ARM+', 'IGN_TAP+', 'IGN_TAP-', 'IGN_LED+']
 # hand-routed isolated nets: net, layer, points
 SHELL = 'unconnected-(J5-SHELL-PadSH)'
@@ -114,8 +118,8 @@ ISO_TRACKS = [
 ]
 ISO_VIA = [('RLC_COM', 135.65, 143)]
 
-ISO_TRACKS = [(n, l, [(x - (49.6 if n.startswith('RLC') or n == SHELL else -.4), y) for x, y in p]) for n, l, p in ISO_TRACKS]   # drawn for RLC at x = 129.2, tap at 146.6
-ISO_VIA = [(n, x - 49.6, y) for n, x, y in ISO_VIA]
+ISO_TRACKS = [(n, l, [(x - (49.6 if n.startswith('RLC') or n == SHELL else -.4), y - 40) for x, y in p]) for n, l, p in ISO_TRACKS]   # drawn for RLC at (129.2, 147.4), tap at (146.6, 150.4)
+ISO_VIA = [(n, x - 49.6, y - 40) for n, x, y in ISO_VIA]
 
 POWER = ['+BATT', '+5V', 'Net-(J1-Pin_2)', 'Net-(SW1-A)', 'Net-(SW1-B)', 'Net-(Q2-D)']
 MEDIUM = ['+3V3', '+5VA', '+24V', 'EXC+', 'LOOP+', 'Net-(U3-VO)', 'Net-(BZ1--)']
@@ -205,60 +209,29 @@ def place():
 
 def silk(b):
     for s, x, y, *k in SILK: text(b, s, x, y, *k)
-    art(b, 6.5, 66)
+    art(b, W - 33 - 11 * 1.6, 81, 1.6)
 
 
-SILK = [('STATIC TEST STAND LOGGER', 33, 101, 1.7), ('REV. I', 126.2, 99.6, 1.3), ('for Hammond 1455T1601', 126.2, 96.8, 1.0), ('BATTERY 3S', 17.5, 15.7, 1.0), ('POWER', 31, 11, .9),
-        ('FRONT', 107.2, 2, .9), ('BACK', 36, 157, 1.0, 90), ('STATUS', 57.6, 10.4, .9), ('CLOCK', 101.6, 10.4, .9),
+SILK = [('STATIC TEST STAND LOGGER', W - 33, 84.2, 1.6), ('2027  www.steeman.be', W - 33, 86.8, 1.2), ('REV. L', 150.4, 86.8, 1.0), ('Hammond 1455T1601, cut to 120 mm', 154, 74, .9, 90), ('BATTERY 3S', 17.5, 15.7, 1.0), ('POWER', 31, 11, .9),
+        ('FRONT', 107.2, 2, .9), ('BACK', 36, 117, 1.0, 90), ('STATUS', 57.6, 10.4, .9), ('CLOCK', 101.6, 10.4, .9),
         ('LM2596HVS: SET TO 5.0 V', 33, 41, 1.4), ('IN', 14.3, 47, 1.2), ('5 V OUT', 51, 47, 1.2), ('BUCKBOOST02: SET TO 24 V', 126.2, 41, 1.4), ('IN', 107.5, 47, 1.2), ('24 V OUT', 144.2, 47, 1.2),
-        ('ADS1256', CX, 87, 1.4), ('ESP32-S3', CX, 25, 1.4), ('USB', CX, 2.5, 1.2), ('SD CARD', 120.3, 6, 1.2), ('ISOLATED', CX - .2, 136, 1.0, 90),
-        ('ADC 5 V', 22, 118, 1.0), ('LOAD CELL 5 V', 44, 118, 1.0), ('24 V LOOP, 27 mA', 126.2, 118, 1.0)]
-SILK += [(s, P['J2'][0] + 5.08 * i, 146.8, .9) for i, s in enumerate(('E+', 'E-', 'S+', 'S-', 'SH'))] + [(s, P['J3'][0] + 5.08 * i, 146.8, .9) for i, s in enumerate(('+24V', 'SIG', 'SH'))]
-SILK += [('LOAD CELL', 20, 144.6, 1.0), ('PRESSURE', 132.38, 144.6, 1.0), ('IGN TAP', 154.2, 142.3, .9, 90), ('RLC', CX, 142.2, 1.0), ('+', 147, 146.7, .8), ('-', 152.6, 146.7, .8)]
-SILK += [(s, 104.7, 104 + 2.54 * i, .8, 0, 1) for i, s in enumerate(('A4', 'A5', 'A6', 'A7', 'GND'))] + [(f'BW{i + 1}', P[f'J{7 + i}'][0] + 2.54, 138.4, 1.0) for i in range(4)]
+        ('ADS1256', 32.7, 74, 1.4), ('ESP32-S3', CX, 25, 1.4), ('USB', CX, 2.5, 1.2), ('SD CARD', 120.3, 6, 1.2), ('ISOLATED', CX - .2, 96, 1.0, 90),
+        ('24 V LOOP, 27 mA', 115, 89, .9), ('LOAD CELL 5 V', 134, 89, .9)]
+SILK += [(s, P['J2'][0] + 5.08 * i, 106.8, .9) for i, s in enumerate(('E+', 'E-', 'S+', 'S-', 'SH'))] + [(s, P['J3'][0] + 5.08 * i, 106.8, .9) for i, s in enumerate(('+24V', 'SIG', 'SH'))]
+SILK += [('LOAD CELL', 20, 104.6, 1.0), ('PRESSURE', 132.38, 104.6, 1.0), ('IGN TAP', 154.2, 102.3, .9, 90), ('RLC', CX, 102.2, 1.0), ('+', 147, 106.7, .8), ('-', 152.6, 106.7, .8)]
+SILK += [(s, 92.2, 65 + 2.54 * i, .8, 0, 1) for i, s in enumerate(('A4', 'A5', 'A6', 'A7', 'GND'))] + [(f'BW{i + 1}', P[f'J{7 + i}'][0] + 2.54, 98.4, 1.0) for i in range(4)]
 
 
 def art(b, x0, y0, k=1.0, layer=F_SilkS):
-    """static test: motor on a stand, fired to the left against a load cell, thrust curve above. 54 x 35 mm at k = 1"""
+    """thrust curve of a static test, 25 x 12 mm at k = 1; x0, y0 = origin of the axes"""
     q = lambda p: V(x0 + k * p[0], y0 + k * p[1])
-    def shape(t, w, fill=False):
-        s = pcbnew.PCB_SHAPE(b, t); s.SetLayer(layer); s.SetWidth(FromMM(w)); s.SetFilled(fill); return s
     def line(*pts, w=.25):
-        for a, c in zip(pts, pts[1:]): s = shape(pcbnew.SHAPE_T_SEGMENT, w); s.SetStart(q(a)); s.SetEnd(q(c)); b.Add(s)
-    def poly(*pts, w=.2, fill=False):
-        s = shape(pcbnew.SHAPE_T_POLY, w, fill); s.SetPolyPoints(pcbnew.VECTOR_VECTOR2I([q(p) for p in pts])); b.Add(s)
-    def box(x1, y1, x2, y2, w=.25, fill=False): poly((x1, y1), (x2, y1), (x2, y2), (x1, y2), w=w, fill=fill)
-    def circle(x, y, r, w=.25, fill=False): s = shape(pcbnew.SHAPE_T_CIRCLE, w, fill); s.SetCenter(q((x, y))); s.SetEnd(q((x + r, y))); b.Add(s)
-    def arc(x, y, r, a1, a2, w=.25):
-        n = max(4, int(abs(a2 - a1) / 12)); line(*[(x + r * math.cos(math.radians(a1 + (a2 - a1) * i / n)), y + r * math.sin(math.radians(a1 + (a2 - a1) * i / n))) for i in range(n + 1)], w=w)
-    # ground
-    line((0, 31), (54, 31), w=.4)
-    for i in range(18): line((1.5 + 3 * i, 31), (.3 + 3 * i, 32.4), w=.2)
-    # stand
-    box(17, 22, 53, 23.4, fill=True)
-    for a, c in ((21, 18), (49, 52)): line((a, 23.4), (c, 31), w=.7); box(c - 1.5, 30.2, c + 1.5, 31, fill=True)
-    line((20.2, 25.4), (50.9, 28.6), w=.3); line((49.8, 25.4), (19.1, 28.6), w=.3)
-    # thrust wall and strut
-    box(48, 8, 49.6, 22, fill=True); line((49.6, 9.5), (52.8, 22), w=.6)
-    # load cell with its cable
-    box(43.4, 12.6, 48, 17.4, w=.3); circle(44.9, 15, .75); circle(46.5, 15, .75); line((44.9, 14.25), (46.5, 14.25)); line((44.9, 15.75), (46.5, 15.75))
-    line((45.7, 12.6), (45.7, 9.4), (46.2, 8), (47.4, 7), (49, 6.6), (54, 6.6), w=.3)
-    # motor: case, closures, grains, saddles
-    box(19, 10, 43, 20, w=.4); box(41.2, 10, 43, 20, fill=True); box(19, 10, 20.4, 20, fill=True)
-    for i in range(3): box(22 + 6.3 * i, 11.6, 27.6 + 6.3 * i, 13.7, w=.18); box(22 + 6.3 * i, 16.3, 27.6 + 6.3 * i, 18.4, w=.18)
-    for x in (24, 36.5): poly((x - 1.6, 22), (x - 1, 20), (x + 1, 20), (x + 1.6, 22), fill=True); line((x, 9.5), (x, 20), w=.7)
-    # nozzle
-    poly((19, 13.6), (16.8, 14.1), (13.6, 11), (13.6, 19), (16.8, 15.9), (19, 16.4), fill=True)
-    # flame: outer edge, core, shock diamonds
-    line((13, 11.6), (10, 11), (6.5, 11.9), (8, 12.6), (2.5, 13.4), (5, 14.2), (-1, 15), (5, 15.8), (2.5, 16.6), (8, 17.4), (6.5, 18.1), (10, 19), (13, 18.4), w=.3)
-    poly((12.8, 13), (9.5, 13.4), (4.5, 15), (9.5, 16.6), (12.8, 17), fill=True)
-    # smoke
-    arc(2, 24, 2.6, 60, 290); arc(4.6, 21.4, 2.6, 190, 350); arc(8.3, 22.4, 2.3, 230, 380); arc(11, 25.2, 2.4, 260, 440); line((3.3, 26.3), (11.4, 27.6)); arc(5, 24.6, 1.2, 120, 330, w=.2); arc(8.4, 25.4, 1, 180, 360, w=.2)
-    # thrust curve
-    line((21, -3.4), (21, 7), (43.5, 7), w=.3); poly((20.4, -3), (21, -4.4), (21.6, -3), fill=True); poly((43, 6.4), (44.6, 7), (43, 7.6), fill=True)
-    line((21, 7), (22.3, 6.8), (22.9, -.8), (23.6, -2.1), (24.6, -1.5), (27, -1.9), (31, -2.1), (34.5, -1.5), (36.6, -.2), (37.6, 3.2), (38.8, 5.6), (40.6, 6.7), (42.6, 7), w=.45)
-    for x in (25.5, 30, 34.5, 39): line((x, 7), (x, 7.6), w=.2)
-    text(b, 'F', x0 + k * 19.4, y0 - k * 2.6, 1.1 * k, layer=layer); text(b, 't', x0 + k * 43.8, y0 + k * 4.8, 1.1 * k, layer=layer)
+        for a, c in zip(pts, pts[1:]): s = pcbnew.PCB_SHAPE(b, pcbnew.SHAPE_T_SEGMENT); s.SetLayer(layer); s.SetWidth(FromMM(w)); s.SetStart(q(a)); s.SetEnd(q(c)); b.Add(s)
+    def poly(*pts): s = pcbnew.PCB_SHAPE(b, pcbnew.SHAPE_T_POLY); s.SetLayer(layer); s.SetWidth(FromMM(.2)); s.SetFilled(True); s.SetPolyPoints(pcbnew.VECTOR_VECTOR2I([q(p) for p in pts])); b.Add(s)
+    line((0, -10.4), (0, 0), (22.5, 0), w=.35); poly((-.5, -10.2), (0, -11.4), (.5, -10.2)); poly((22.3, -.5), (23.6, 0), (22.3, .5))
+    line((0, 0), (1.3, -.2), (1.9, -7.8), (2.6, -9.1), (3.6, -8.5), (6, -8.9), (10, -9.1), (13.5, -8.5), (15.6, -7.2), (16.6, -3.8), (17.8, -1.4), (19.6, -.3), (21.6, 0), w=.6)
+    for x in (4.5, 9, 13.5, 18): line((x, 0), (x, .6), w=.25)
+    text(b, 'F', x0 - k * 1.3, y0 - k * 9.8, 1.6, layer=layer); text(b, 't', x0 + k * 23, y0 - k * 1.5, 1.6, layer=layer)
 
 
 def tidy_refs(b):
@@ -332,9 +305,20 @@ def clear(b, items, x1, y1, x2, y2):
     return not any(n != 'GND' and i.IsOnLayer(F_Cu) and i.GetEffectiveShape(F_Cu).Collide(s, FromMM(.21)) for i, n in items)
 
 
+def clean(b):
+    """remove GND ends that go nowhere (the zones connect GND) and widen the router's 0.15 mm necks"""
+    for t in b.GetTracks():
+        if t.GetClass() == 'PCB_TRACK' and t.GetWidth() < FromMM(.2): t.SetWidth(FromMM(.2))
+    while True:
+        b.BuildConnectivity(); gnd = [t for t in b.GetTracks() if t.GetNetname() == 'GND']; pads = [p for p in b.GetPads() if p.GetNetname() == 'GND']
+        free = lambda t, e: not any(o.m_Uuid != t.m_Uuid and (o.IsOnLayer(t.GetLayer())) and o.HitTest(e) for o in gnd) and not any(p.IsOnLayer(t.GetLayer()) and p.HitTest(e) for p in pads)
+        dead = [t for t in gnd if t.GetClass() == 'PCB_TRACK' and (free(t, t.GetStart()) or free(t, t.GetEnd()))]
+        if not dead: return
+        for t in dead: b.Delete(t)
+
 def finish():
     b = pcbnew.LoadBoard(PCB); assert pcbnew.ImportSpecctraSES(b, SES)
-    iso(b); stitch(b); tidy_refs(b)
+    clean(b); iso(b); stitch(b); tidy_refs(b)
     pcbnew.ZONE_FILLER(b).Fill(b.Zones()); pcbnew.SaveBoard(PCB, b)
 
 

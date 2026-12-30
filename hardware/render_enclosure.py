@@ -9,7 +9,7 @@ from shapely.ops import unary_union
 import modules3d as M
 
 SRC, HERE = sys.argv[1], os.path.dirname(os.path.abspath(__file__))
-W, H, PW, PH, ZT = 159.2, 159, 164.8, 50.9, 50.9 / 2 + 13.3
+W, H, PW, PH, ZT = 159.2, 119, 164.8, 50.9, 50.9 / 2 + 13.3
 CX, CZ = W / 2, 13.3                          # centre line of the box
 GAP = 2.3                                      # board edge to inside of the panel
 pv.OFF_SCREEN = True
@@ -81,7 +81,7 @@ def shot(name, cam, parts, focus=(CX, -H / 2, 8), angle=24):
         p.add_mesh(n, color=tuple(v / 255 for v in c), opacity=o[0] if o else 1, smooth_shading=True, specular=.25, specular_power=15, ambient=.28, diffuse=.75)
     for pos, i in (((400, 500, 700), .75), ((-500, 300, 400), .45), ((100, -700, 500), .6)): p.add_light(pv.Light(position=pos, focal_point=focus, intensity=i))
     p.camera_position = [cam, focus, (0, 0, 1)]; p.camera.view_angle = angle; p.enable_anti_aliasing('ssaa'); p.enable_depth_peeling(12)
-    p.screenshot(f'{HERE}/previews/{name}.png'); p.close(); print(name)
+    p.screenshot(f'{SRC}/{name}.png'); p.close(); print(name)
 
 
 def shell(dy_f=0, dy_b=0, cut=False, op=1):

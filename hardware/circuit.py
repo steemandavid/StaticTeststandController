@@ -1,5 +1,5 @@
 # The circuit. Executed by generate_schematic.py. Units of 2.54 mm; A3 = 165 x 117.
-DATE, REV = '2026-12-29', 'I'
+DATE, REV = '2026-12-30', 'L'
 
 # ================================================================= POWER
 frame('POWER', 4, 4, 80, 41)
@@ -67,10 +67,10 @@ wire(p['2'], (14, p['2'][1]), (14, 60)); wire(p['5'], (14, p['5'][1])); dot(14, 
 yp, yn = 53, 57
 wire(p['3'], (20, 54), (20, yp)) if p['3'][1] == 54 else None
 wire(p['4'], (20, 55), (20, yn))
-r4 = place(R_, 'R4', '1k 1%', 26, yp, rot=90, fp=R08); r5 = place(R_, 'R5', '1k 1%', 26, yn, rot=90, fp=R08)
+r4 = place(R_, 'R4', '2k2 1%', 26, yp, rot=90, fp=R08); r5 = place(R_, 'R5', '2k2 1%', 26, yn, rot=90, fp=R08)
 wire((20, yp), min(r4.pins.values())); wire((20, yn), min(r5.pins.values()))
 wire(max(r4.pins.values()), (62, yp)); wire(max(r5.pins.values()), (62, yn)); gl('AIN0', 62, yp); gl('AIN1', 62, yn)
-c10 = place(C_, 'C10', '220n C0G', 31, 55, fp='Capacitor_SMD:C_1206_3216Metric'); wire((31, yp), c10.pins['1']); wire(c10.pins['2'], (31, yn)); dot(31, yp); dot(31, yn)
+c10 = place(C_, 'C10', '100n C0G', 31, 55, fp='Capacitor_SMD:C_1206_3216Metric'); wire((31, yp), c10.pins['1']); wire(c10.pins['2'], (31, yn)); dot(31, yp); dot(31, yn)
 c11 = place(C_, 'C11', '10n', 40, 60, fp=C08); wire((40, yn), c11.pins['1']); dot(40, yn); gnd_at(c11.pins['2'], .5)
 c12 = place(C_, 'C12', '10n', 40, 50, fp=C08); wire(c12.pins['2'], (40, yp)); dot(40, yp); wire(c12.pins['1'], (40, 47.5), (43, 47.5)); pwr('GND', 43, 47.5)
 

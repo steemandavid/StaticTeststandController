@@ -1,0 +1,18 @@
+% 1:1 paper prints: moves the drawing 30 mm from the paper edge and adds two 150 mm rulers. Use: gs ... print_ruler.ps drawing.pdf
+/mm { 72 mul 25.4 div } def
+/ruler { % draws 0-150 mm along +x, ticks towards +y; /flip = text angle
+  0.2 mm setlinewidth 0 0 moveto 150 mm 0 lineto stroke
+  0 1 150 { /i exch def
+    /len i 10 mod 0 eq { 4 } { i 5 mod 0 eq { 3 } { 1.8 } ifelse } ifelse def
+    i mm 0 moveto i mm len mm lineto 0.12 mm setlinewidth stroke
+    i 10 mod 0 eq { /t i 10 string cvs def i mm t stringwidth pop 2 div sub 4.8 mm moveto t show } if
+  } for } def
+<< /BeginPage { pop 85 -85 translate }
+   /EndPage { exch pop dup 2 lt { gsave initgraphics 0 setgray /Helvetica findfont 7 scalefont setfont
+       gsave 30 mm 7 mm translate ruler grestore
+       gsave 212 mm 30 mm translate 90 rotate ruler grestore
+       /Helvetica findfont 9 scalefont setfont
+       218 mm 60 mm moveto (Print at 100 %, no "fit to page".) show
+       218 mm 55 mm moveto (Both rulers must measure 150.0 mm.) show
+       218 mm 50 mm moveto (Units: mm) show
+       grestore } if 0 eq } >> setpagedevice

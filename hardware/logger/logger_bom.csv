@@ -10,7 +10,7 @@ C6,10u 25V,Capacitor_SMD:C_0805_2012Metric,,yes
 C7,22u 10V,Capacitor_SMD:C_1206_3216Metric,,yes
 C8,1u 25V,Capacitor_SMD:C_0805_2012Metric,,yes
 C9,10u 10V,Capacitor_SMD:C_0805_2012Metric,,yes
-C10,220n C0G,Capacitor_SMD:C_1206_3216Metric,,yes
+C10,100n C0G,Capacitor_SMD:C_1206_3216Metric,,yes
 C11,10n,Capacitor_SMD:C_0805_2012Metric,,yes
 C12,10n,Capacitor_SMD:C_0805_2012Metric,,yes
 C13,100n,Capacitor_SMD:C_0805_2012Metric,,yes
@@ -44,23 +44,23 @@ D15,RED 1 Hz,LED_THT:LED_D3.0mm_Horizontal_O1.27mm_Z2.0mm,"3 mm red LED, bent, l
 D16,XL-4020RGBC-2812B,LED_SMD:LED_Xinglight_XL-4020RGBC-2812B_4x2mm_P0.85mm,"Status LED at the front edge, LCSC C3647024",yes
 F1,2A 16V,Fuse:Fuse_1812_4532Metric,Resettable fuse,yes
 J1,BATTERY 3S,Connector_AMASS:AMASS_XT30PW-M_1x02_P2.50mm_Horizontal,"3S LiPo, XT30. Footprint pad 1 is MINUS, pad 2 is PLUS",yes
-J2,LOAD CELL,"Connector_Phoenix_MSTB:PhoenixContact_MSTBA_2,5_5-G-5,08_1x05_P5.08mm_Horizontal",,yes
-J3,PRESSURE,"Connector_Phoenix_MSTB:PhoenixContact_MSTBA_2,5_3-G-5,08_1x03_P5.08mm_Horizontal",,yes
+J2,LOAD CELL,logger:KF2EDGR-5.08-5P,,yes
+J3,PRESSURE,logger:KF2EDGR-5.08-3P,,yes
 J4,SPARE ANALOG,Connector_PinHeader_2.54mm:PinHeader_1x05_P2.54mm_Vertical,AIN4-AIN7 and GND,yes
 J5,RLC (DIN 5-pin 180),logger:DIN5_SDS-50J,"Same Sky SDS-50J: female DIN socket on the PCB, for the male plug on the RLC cable",yes
-J7,WIRE 1,"Connector_Phoenix_MSTB:PhoenixContact_MSTBA_2,5_2-G-5,08_1x02_P5.08mm_Horizontal",,yes
-J8,WIRE 2,"Connector_Phoenix_MSTB:PhoenixContact_MSTBA_2,5_2-G-5,08_1x02_P5.08mm_Horizontal",,yes
-J9,WIRE 3,"Connector_Phoenix_MSTB:PhoenixContact_MSTBA_2,5_2-G-5,08_1x02_P5.08mm_Horizontal",,yes
-J10,WIRE 4,"Connector_Phoenix_MSTB:PhoenixContact_MSTBA_2,5_2-G-5,08_1x02_P5.08mm_Horizontal",,yes
+J7,WIRE 1,logger:KF2EDGR-5.08-2P,,yes
+J8,WIRE 2,logger:KF2EDGR-5.08-2P,,yes
+J9,WIRE 3,logger:KF2EDGR-5.08-2P,,yes
+J10,WIRE 4,logger:KF2EDGR-5.08-2P,,yes
 J12,IGNITER CLIPS,,Off board,no
-J13,IGN TAP,"Connector_Phoenix_MSTB:PhoenixContact_MSTBA_2,5_2-G-5,08_1x02_P5.08mm_Horizontal",,yes
+J13,IGN TAP,logger:KF2EDGR-5.08-2P,,yes
 Q1,MMBT3904,Package_TO_SOT_SMD:SOT-23,,yes
 Q2,AO3407A,Package_TO_SOT_SMD:SOT-23,Reverse polarity protection,yes
 R1,33k 1%,Resistor_SMD:R_0805_2012Metric,,yes
 R2,10k 1%,Resistor_SMD:R_0805_2012Metric,,yes
 R3,47R 1%,Resistor_SMD:R_0805_2012Metric,,yes
-R4,1k 1%,Resistor_SMD:R_0805_2012Metric,,yes
-R5,1k 1%,Resistor_SMD:R_0805_2012Metric,,yes
+R4,2k2 1%,Resistor_SMD:R_0805_2012Metric,,yes
+R5,2k2 1%,Resistor_SMD:R_0805_2012Metric,,yes
 R6,10k 0.1%,Resistor_SMD:R_0805_2012Metric,,yes
 R7,10k 0.1%,Resistor_SMD:R_0805_2012Metric,,yes
 R8,120R 0.1% 0.25W,Resistor_SMD:R_1206_3216Metric,,yes

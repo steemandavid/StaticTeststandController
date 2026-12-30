@@ -49,7 +49,7 @@ def build(name, d, mirror):
         fp = pcbnew.FOOTPRINT(b); fp.SetReference(f'H{n + 1}'); fp.Reference().SetVisible(False); fp.Value().SetVisible(False); fp.SetAttributes(pcbnew.FP_EXCLUDE_FROM_BOM | pcbnew.FP_EXCLUDE_FROM_POS_FILES | pcbnew.FP_BOARD_ONLY)
         p = pcbnew.PAD(fp); p.SetAttribute(pcbnew.PAD_ATTRIB_NPTH); p.SetLayerSet(pcbnew.PAD.UnplatedHoleMask()); p.SetShape(pcbnew.PAD_SHAPE_CIRCLE); p.SetSize(V(dia, dia)); p.SetDrillSize(V(dia, dia)); fp.Add(p); b.Add(fp); fp.SetPosition(V(x, y))
     for s, x, z, size in d['text']: text(s, X(x), ZTOP - z, size)
-    text(f'{name}  rev I  Hammond 1455T1601  INSIDE', PW / 2, PH - 5.5 if mirror else PH - 5.5, 1.2, B_SilkS)
+    text(f'{name}  rev L  Hammond 1455T1601  INSIDE', PW / 2, PH - 5.5 if mirror else PH - 5.5, 1.2, B_SilkS)
     pcbnew.SaveBoard(f, b)
     t = open(f).read()               # black mask, white text
     st = '(stackup (layer "F.SilkS" (type "Top Silk Screen") (color "White")) (layer "F.Mask" (type "Top Solder Mask") (color "Black") (thickness 0.01)) (layer "F.Cu" (type "copper") (thickness 0.035)) (layer "dielectric 1" (type "core") (thickness 1.51) (material "FR4") (epsilon_r 4.5) (loss_tangent 0.02)) (layer "B.Cu" (type "copper") (thickness 0.035)) (layer "B.Mask" (type "Bottom Solder Mask") (color "Black") (thickness 0.01)) (layer "B.SilkS" (type "Bottom Silk Screen") (color "White")) (copper_finish "None") (dielectric_constraints no))'
