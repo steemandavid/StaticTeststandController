@@ -14,18 +14,18 @@ D5 = P['D15'][0] - 1.27
 
 
 def conn(ref, n):                    # opening for a pluggable terminal block
-    return P[ref][0] + 2.54 * (n - 1), 5.08 * (n - 1) + 7.6, -.5, 16
+    return P[ref][0] + 2.54 * (n - 1), 5.08 * (n - 1) + 8.3, -.5, 16
 
 # openings: x centre on the carrier PCB, width, z from, z to (above the carrier PCB top); holes: x, z, diameter; texts: string, x, z, size
 FRONT = dict(
     cut=[(P['J1'][0] - 2.5, 15, -.5, 8), (P['U6'][0], 26, 9.2, 19.2), (P['U8'][0] + 6.35, 18, .5, 9)],
-    hole=[(P['SW1'][0], 2.9, 7.2), (144.2, 23, 6.5), (P['D16'][0], 1.3, 4), (D5, 2, 3.6)] + [(P['BZ1'][0] + 3.8 + dx, 6 + dz, 1.5) for dx, dz in ((0, 0), (3, 0), (-3, 0), (0, 3), (0, -3))],
-    text=[('BATTERY 3S', P['J1'][0] - 2.5, 10, 1.6), ('11.1 V  XT30', P['J1'][0] - 2.5, -3, 1.2), ('POWER', P['SW1'][0], 10.4, 1.6), ('ON', P['SW1'][0] - 6, 2.9, 1.2), ('OFF', P['SW1'][0] + 5.8, 2.9, 1.2), ('USB', P['U6'][0], 21.2, 1.6), ('SD CARD', P['U8'][0] + 6.35, 11, 1.6),
+    hole=[(P['SW1'][0], 3.4, 7.2), (144.2, 23, 6.5), (P['D16'][0], 1.3, 4), (D5, 2, 3.6)] + [(P['BZ1'][0] + 3.8 + dx, 6 + dz, 1.5) for dx, dz in ((0, 0), (3, 0), (-3, 0), (0, 3), (0, -3))],
+    text=[('BATTERY 3S', P['J1'][0] - 2.5, 10, 1.6), ('11.1 V  XT30', P['J1'][0] - 2.5, -3, 1.2), ('POWER', P['SW1'][0], 10.4, 1.6), ('ON', P['SW1'][0] - 6, 3.4, 1.2), ('OFF', P['SW1'][0] + 5.8, 3.4, 1.2), ('USB', P['U6'][0], 21.2, 1.6), ('SD CARD', P['U8'][0] + 6.35, 11, 1.6),
           ('ANTENNA', 144.2, 29, 1.6), ('STATUS', P['D16'][0], 5, 1.3), ('CLOCK', D5, 5, 1.3), ('STATIC TEST STAND LOGGER', 79.6, -6.5, 2.2)])
 BACK = dict(
     cut=[conn('J3', 3), conn('J2', 5)] + [conn(f'J{i}', 2) for i in (7, 8, 9, 10)] + [conn('J13', 2)], hole=[(P['J5'][0], 10, 18)],
     text=[('PRESSURE', P['J3'][0] + 5.08, 22, 1.6), ('4-20 mA', P['J3'][0] + 5.08, 25, 1.2), ('LOAD CELL', P['J2'][0] + 10.16, 22, 1.6), ('RLC', P['J5'][0], 22, 1.6), ('IGN', P['J13'][0] + 2.54, 24.5, 1.6), ('TAP', P['J13'][0] + 2.54, 22, 1.6),
-          ('BREAK WIRES', 51.76, 22, 1.6), ('BREAK WIRES', 107.44, 22, 1.6), ('STATIC TEST STAND LOGGER', 79.6, -6.5, 2.2)] +
+          ('BREAK WIRES', 52.76, 22, 1.6), ('BREAK WIRES', 106.44, 22, 1.6), ('STATIC TEST STAND LOGGER', 79.6, -6.5, 2.2)] +
          [(s, P['J3'][0] + 5.08 * i, 18.2, 1.1) for i, s in enumerate(('+24V', 'SIG', 'SH'))] + [(s, P['J2'][0] + 5.08 * i, 18.2, 1.1) for i, s in enumerate(('E+', 'E-', 'S+', 'S-', 'SH'))] +
          [(s, P['J13'][0] + 5.08 * i, 18.2, 1.3) for i, s in enumerate('+-')] +
          [(str(i + 1), P[f'J{7 + i}'][0] + 2.54, 18.4, 1.6) for i in range(4)])
@@ -49,7 +49,7 @@ def build(name, d, mirror):
         fp = pcbnew.FOOTPRINT(b); fp.SetReference(f'H{n + 1}'); fp.Reference().SetVisible(False); fp.Value().SetVisible(False); fp.SetAttributes(pcbnew.FP_EXCLUDE_FROM_BOM | pcbnew.FP_EXCLUDE_FROM_POS_FILES | pcbnew.FP_BOARD_ONLY)
         p = pcbnew.PAD(fp); p.SetAttribute(pcbnew.PAD_ATTRIB_NPTH); p.SetLayerSet(pcbnew.PAD.UnplatedHoleMask()); p.SetShape(pcbnew.PAD_SHAPE_CIRCLE); p.SetSize(V(dia, dia)); p.SetDrillSize(V(dia, dia)); fp.Add(p); b.Add(fp); fp.SetPosition(V(x, y))
     for s, x, z, size in d['text']: text(s, X(x), ZTOP - z, size)
-    text(f'{name}  rev L  Hammond 1455T1601  INSIDE', PW / 2, PH - 5.5 if mirror else PH - 5.5, 1.2, B_SilkS)
+    text(f'{name}  rev M  Hammond 1455T1601  INSIDE', PW / 2, PH - 5.5 if mirror else PH - 5.5, 1.2, B_SilkS)
     pcbnew.SaveBoard(f, b)
     t = open(f).read()               # black mask, white text
     st = '(stackup (layer "F.SilkS" (type "Top Silk Screen") (color "White")) (layer "F.Mask" (type "Top Solder Mask") (color "Black") (thickness 0.01)) (layer "F.Cu" (type "copper") (thickness 0.035)) (layer "dielectric 1" (type "core") (thickness 1.51) (material "FR4") (epsilon_r 4.5) (loss_tangent 0.02)) (layer "B.Cu" (type "copper") (thickness 0.035)) (layer "B.Mask" (type "Bottom Solder Mask") (color "Black") (thickness 0.01)) (layer "B.SilkS" (type "Bottom Silk Screen") (color "White")) (copper_finish "None") (dielectric_constraints no))'

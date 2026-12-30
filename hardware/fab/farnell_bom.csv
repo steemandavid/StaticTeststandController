@@ -1,0 +1,25 @@
+Farnell order code,Quantity,Manufacturer part number,Manufacturer,Description,Reference,Note
+2217563,2,EEUFR1E221,Panasonic,"Electrolytic capacitor 220 uF 25 V, 8 mm, pitch 3.5 mm","C1, C3",
+1022397,1,ABI-009-RC,Multicomp Pro,"Buzzer with internal drive, 4-8 V DC, 12 mm, pitch 7.6 mm",BZ1,Rated 6 V; runs here on 5 V. Mind the + pin
+1142517,1,L-934ID,Kingbright,"LED 3 mm red, diffused",D15,Bend the leads 90 degrees
+4050978,1,100SP1T2B4M6QE,E-Switch,"Toggle switch SPDT on-on, right angle, PCB, 5 A 28 V DC",SW1,Same part also seen as 2843940
+676469,1,103,Keystone,"Battery holder CR2032, through hole",BT1,
+4220281,1,MP011756,Multicomp Pro,"XT30PW30 male, right angle, PCB",J1,Same type name as the Amass XT30PW-M30; drawing not compared
+3705201,1,1757271,Phoenix Contact,"Terminal header MSTBA 2,5/5-G-5,08, 5-way",J2,
+3705183,1,1757255,Phoenix Contact,"Terminal header MSTBA 2,5/3-G-5,08, 3-way",J3,
+3705171,5,1757242,Phoenix Contact,"Terminal header MSTBA 2,5/2-G-5,08, 2-way","J7, J8, J9, J10, J13",
+3705389,1,1757048,Phoenix Contact,"Terminal plug MSTB 2,5/5-ST-5,08, 5-way",Plug for J2,
+3705365,1,1757022,Phoenix Contact,"Terminal plug MSTB 2,5/3-ST-5,08, 3-way",Plug for J3,
+3705353,5,1757019,Phoenix Contact,"Terminal plug MSTB 2,5/2-ST-5,08, 2-way","Plugs for J7, J8, J9, J10, J13",
+1022253,1,M20-9990546,Harwin,"Pin header 1x5, 2.54 mm",J4,
+4814302,1,SDS-50J,Same Sky,"DIN socket 5-pin 180 degrees, right angle, PCB",J5,
+1593471,2,2212S-22SG-85,Multicomp Pro,"Female header 1x22, 2.54 mm",Sockets for the ESP32-S3 (U6),
+1593463,1,2212S-08SG-85,Multicomp Pro,"Female header 1x8, 2.54 mm",Socket for the ADS1256 (U7),
+1593492,1,2214S-16SG-85,Multicomp Pro,"Female header 2x8, 2.54 mm",Socket for the ADS1256 (U7),
+1022239,1,M20-9980845,Harwin,"Pin header 2x8, 2.54 mm",On the ADS1256 module,
+9342001,10,MF25 510R,Multicomp Pro,"Resistor 510 ohm 0.25 W 1 %","R26, R27 (igniter cable)",2 needed; minimum order 10
+9341943,10,MF25 470R,Multicomp Pro,"Resistor 470 ohm 0.25 W 1 %",Second cable in the RLC base,2 needed; 10 because the 510 ohm type has that minimum
+4544996,1,CR-2032/BS,Panasonic,CR2032 battery,Clock battery in BT1,
+1193826,1,611-0500,Deltron,"DIN plug 5-pin 180 degrees, male, cable",Cable from the RLC base,Only if not bought at Gotron
+1511218,1,1455T1601,Hammond,"Enclosure 160 mm, plain aluminium",Case,CHOOSE ONE: plain or black
+1511219,1,1455T1601BK,Hammond,"Enclosure 160 mm, black",Case,CHOOSE ONE: plain or black

@@ -1,13 +1,13 @@
-(footprint "KF2EDGR-5.08-2P"
+(footprint "MSTBA-5.08-2P"
 	(version 20260206)
 	(generator "pcbnew")
 	(generator_version "10.0")
 	(layer "F.Cu")
-	(descr "Pluggable terminal header, right angle, 2 poles, Kefa KF2EDGR-5.08-2P")
+	(descr "Pluggable terminal header, right angle, 2 poles, Phoenix MSTBA 2,5/2-G-5,08")
 	(property "Reference" ""
-		(at 2.54 4.8 0)
+		(at 2.54 4 0)
 		(layer "F.SilkS")
-		(uuid "176a323f-404e-4dd9-9334-0a5b9e26c6ec")
+		(uuid "b7fd6f86-be90-44f1-8696-6c53a9fa2ee2")
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -15,9 +15,9 @@
 		)
 	)
 	(property "Value" ""
-		(at 2.54 11.9 0)
+		(at 2.54 11 0)
 		(layer "F.Fab")
-		(uuid "b35f3515-1bac-4eb3-8206-8e0de82875de")
+		(uuid "79f124e1-08af-40bc-8dd9-6fcf44b3da05")
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -28,7 +28,7 @@
 		(at 0 0 0)
 		(layer "F.Fab")
 		(hide yes)
-		(uuid "45c86961-28c6-4da3-87fa-9d939a1ada37")
+		(uuid "b6349c5a-c1e9-4149-aa2b-30a351baf3e6")
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -39,7 +39,7 @@
 		(at 0 0 0)
 		(layer "F.Fab")
 		(hide yes)
-		(uuid "6334664d-9656-4142-ae52-2c24ba07f58f")
+		(uuid "842f25b7-ef7d-4662-8e91-96c0c68bca1c")
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -49,37 +49,37 @@
 	(attr through_hole)
 	(duplicate_pad_numbers_are_jumpers no)
 	(fp_rect
-		(start -2.54 2.1)
-		(end 7.62 10.9)
+		(start -3.54 2.1)
+		(end 8.62 10)
 		(stroke
 			(width 0.12)
 			(type default)
 		)
 		(fill no)
 		(layer "F.SilkS")
-		(uuid "7e86285f-9fa8-4cff-a0df-0030007a8f0f")
+		(uuid "fe1e1b56-ad0b-4006-a151-79b579c60138")
 	)
 	(fp_rect
-		(start -2.54 -1.3)
-		(end 7.62 10.9)
+		(start -3.54 -2)
+		(end 8.62 10)
 		(stroke
 			(width 0.05)
 			(type default)
 		)
 		(fill no)
 		(layer "F.CrtYd")
-		(uuid "10ec42b3-c85e-4bcd-8861-32930c3e0e48")
+		(uuid "b889ed9d-4292-46b1-baa1-42736566e440")
 	)
 	(fp_rect
-		(start -2.54 -1.3)
-		(end 7.62 10.9)
+		(start -3.54 -2)
+		(end 8.62 10)
 		(stroke
 			(width 0.1)
 			(type default)
 		)
 		(fill no)
 		(layer "F.Fab")
-		(uuid "98f1217a-2363-42c5-94de-8de5c54fa454")
+		(uuid "6513081b-d8e1-4143-8ca9-f44b2a6f73bc")
 	)
 	(pad "1" thru_hole rect
 		(at 0 0)
@@ -88,7 +88,7 @@
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
 		(thermal_bridge_angle 45)
-		(uuid "63296a25-a775-4e2b-991c-5375b483d03a")
+		(uuid "a8300be8-86c1-49de-a3e1-9858a39450ec")
 	)
 	(pad "2" thru_hole oval
 		(at 5.08 0)
@@ -97,10 +97,10 @@
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
 		(thermal_bridge_angle 45)
-		(uuid "efe43716-0231-4837-b9dc-ecb54d0049a8")
+		(uuid "ec62e1a5-5bde-44fb-813f-8e4ff126c046")
 	)
 	(embedded_fonts no)
-	(model "${KIPRJMOD}/models/KF2EDGR-5.08-2P.wrl"
+	(model "${KIPRJMOD}/models/MSTBA-5.08-2P.wrl"
 		(offset
 			(xyz 0 0 0)
 		)

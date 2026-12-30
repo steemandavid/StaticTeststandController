@@ -5,11 +5,12 @@
 - [ ] 1x DIN plug, 5-pin 180°, male, for the 30 cm cable from the RLC base
 
 ## Other
-- [ ] 1x CR2032 battery (non-rechargeable) for the clock; JLCPCB sells only the holder
-- [ ] 2x 470 Ω resistor, for the second cable in the RLC base
-- [ ] 1x 2x8 pin header, 2.54 mm, for the ADS1256 module
-- [ ] 1x Hammond 1455T1601 enclosure, plain aluminium; saw the extrusion to 120 mm. Farnell 1511218 (black: 1511219), RS 7733016, TME HM-1455T1601. Not the 1455ZT or 1455U types
 - [ ] 1x antenna lead from the ESP32 board to an SMA panel socket (only if the present one has no panel socket)
 
-## JLCPCB / LCSC
-All parts on the board, the female headers for the modules, the cable plugs and the 510 Ω resistors for the igniter cable: see `logger/logger_parts_lcsc.csv` (LCSC numbers, stock and price of 2026-12-30). Run `lcsc_parts.py` again before ordering. Low stock: DIN socket SDS-50J (C6216157, 236) and switch (C1788489, 729).
+## Farnell
+Everything we solder ourselves, plus the sockets for the modules, cable plugs, cable resistors, CR2032 battery and enclosure: see `fab/farnell_bom.csv` (order codes from search results of 2026-12-30; check stock and price in the basket). Choose one of the two enclosures (plain or black). Use the Phoenix plugs with the Phoenix headers.
+
+## JLCPCB
+- [ ] The board (revision M) with the 78 SMD parts: files in `fab/`
+
+LCSC numbers, stock and prices of the SMD parts (2026-12-30): `logger/logger_parts_lcsc.csv`. Run `lcsc_parts.py` again before ordering.

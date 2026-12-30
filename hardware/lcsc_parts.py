@@ -1,21 +1,18 @@
 #!/usr/bin/env python3
-"""Gives every BOM line its LCSC number and checks stock and price in the JLCPCB parts library.
+"""Gives every SMD part its LCSC number (the hand-soldered parts are in fab/farnell_bom.csv) and checks stock and price in the JLCPCB parts library.
 Reads logger/logger_bom.csv, writes logger/logger_parts_lcsc.csv. Needs internet."""
 import collections, csv, json, os, sys, time, urllib.request
 HERE = os.path.dirname(os.path.abspath(__file__))
 # (start of value, text in footprint) -> LCSC number
-PARTS = [('CR2032', 'MYOUNG', 'C2979167'), ('5 V active', '', 'C96093'), ('220u', '', 'C160162'), ('100n C0G', '1206', 'C170182'), ('100n', '0805', 'C49678'),
+PARTS = [('100n C0G', '1206', 'C170182'), ('100n', '0805', 'C49678'),
     ('1u', '0805', 'C28323'), ('10u', '0805', 'C15850'), ('22u', '1206', 'C12891'), ('10n', '0805', 'C83170'), ('470n', '0805', 'C13967'),
     ('12V', 'SOD-123', 'C19077410'), ('SMBJ15A', '', 'C113988'), ('BAV99', '', 'C2500'), ('1N4148W', '', 'C81598'), ('5.1V', 'SOD-123', 'C19077401'),
-    ('RED 1 Hz', '', 'C99771'), ('XL-4020', '', 'C3647024'), ('2A 16V', '1812', 'C883156'), ('BATTERY 3S', 'XT30PW', 'C431092'),
-    ('', 'KF2EDGR-5.08-2P', 'C441204'), ('', 'KF2EDGR-5.08-3P', 'C441205'), ('', 'KF2EDGR-5.08-5P', 'C441207'), ('SPARE', '', 'C492404'), ('RLC', '', 'C6216157'),
+    ('XL-4020', '', 'C3647024'), ('2A 16V', '1812', 'C883156'),
+    
     ('MMBT3904', '', 'C916374'), ('AO3407A', '', 'C15155'), ('33k', '0805', 'C17633'), ('10k 0.1%', '0805', 'C110775'), ('10k', '0805', 'C17414'), ('47R', '0805', 'C17714'),
     ('2k2', '0805', 'C17520'), ('120R 0.1%', '1206', 'C870389'), ('1k', '0805', 'C17513'), ('47k', '0805', 'C17713'), ('100k', '0805', 'C149504'), ('4k7', '0805', 'C17673'),
-    ('330R', '0805', 'C17630'), ('510R', '', 'C2896841'), ('ON/OFF', '', 'C1788489'), ('LM317L', '', 'C112537'), ('LM78M05', '', 'C58069'), ('L78L05', '', 'C71136'),
+    ('330R', '0805', 'C17630'), ('LM317L', '', 'C112537'), ('LM78M05', '', 'C58069'), ('L78L05', '', 'C71136'),
     ('DS3231MZ', '', 'C107410'), ('PC817C', '', 'C3025164')]
-# not in the schematic: headers for the modules and cable plugs
-EXTRA = [('ESP32-S3 sockets', 'female header 1x22', 'C41376161', 2), ('ADS1256 socket', 'female header 1x8', 'C42431840', 1), ('ADS1256 socket', 'female header 2x8', 'C30734', 1),
-    ('Plugs J7-J10, J13', 'KF2EDGK-5.08-2P', 'C440880', 5), ('Plug J3', 'KF2EDGK-5.08-3P', 'C440881', 1), ('Plug J2', 'KF2EDGK-5.08-5P', 'C440883', 1)]
 
 def lookup(code):
     body = json.dumps(dict(keyword=code, currentPage=1, pageSize=25, searchSource='search', componentAttributes=[])).encode()
@@ -30,7 +27,6 @@ for r in csv.DictReader(open(f'{HERE}/logger/logger_bom.csv')):
     code = next((c for v, f, c in PARTS if r['Value'].startswith(v) and f in r['Footprint']), None)
     if code: rows.setdefault(code, [[], r['Value'], 0]); rows[code][0].append(r['Reference']); rows[code][2] += 1
     else: own.append((r['Reference'], r['Value']))
-for name, val, code, n in EXTRA: rows[code] = [[name], val, n]
 total = 0
 with open(f'{HERE}/logger/logger_parts_lcsc.csv', 'w', newline='') as f:
     w = csv.writer(f); w.writerow(['References', 'Value', 'Quantity', 'LCSC', 'Brand', 'Model', 'Package', 'Library', 'Stock', 'Unit price USD'])

@@ -56,14 +56,15 @@ MODULES = {
     # Same Sky SDS-50J drawing, top view, front towards +y; front face at y = 12.5
     'DIN5_SDS-50J': module('DIN5_SDS-50J', [(1, 7.5, 0, 2.1, 1.3, True), (2, 0, 0, 2.1, 1.3), (3, -7.5, 0, 2.1, 1.3), (4, 5, -2.5, 2.1, 1.3), (5, -5, -2.5, 2.1, 1.3), ('SH', -2.5, 10, 2, 1.3), ('SH', 2.5, 10, 2, 1.3)],
                            (-10, -4.1, 10, 12.5), descr='5-pin DIN socket 180 degrees, right angle, Same Sky SDS-50J', pegs=[(-7.5, 5, 2.4), (7.5, 5, 2.4)]),
-    # YUEN FUNG ST-0-102-C03 drawing: origin = front of the body, lever towards -y. The pin away from the lever is closed: pad 1 on when the lever points to -x
-    'Toggle_ST-0-102-C03': module('Toggle_ST-0-102-C03', [(1, 2.54, 9.08, 1.9, 1.1, True), (2, 0, 9.08, 1.9, 1.1), (3, -2.54, 9.08, 1.9, 1.1), ('', -2.54, 4, 1.9, 1.1), ('', 2.54, 4, 1.9, 1.1)],
-                                  (-4.15, 0, 4.15, 10.3), descr='Right angle sub-miniature toggle switch, YUEN FUNG ST-0-102-C03-N003-RS'),
+    # E-Switch 100 series drawing, termination M6: origin = support pins at the front of the body, lever towards -y, its axis 3.4 mm above the board.
+    # The pin away from the lever is closed: pad 1 on when the lever points to -x. Bushing 7.1 mm, lever 5.1 mm
+    'Toggle_100SP1-M6': module('Toggle_100SP1-M6', [(1, 4.7, 12.7, 2.7, 1.85, True), (2, 0, 12.7, 2.7, 1.85), (3, -4.7, 12.7, 2.7, 1.85), ('', -2.54, 0, 2.7, 1.85), ('', 2.54, 0, 2.7, 1.85)],
+                               (-6.4, -1.8, 6.4, 14.5), descr='Right angle miniature toggle switch, E-Switch 100SP1T2B4M6QE'),
     'MicroSD_Module': module('MicroSD_Module', [(i + 1, 0, 2.54 * i, *HD, i == 0) for i in range(6)], (-1.3, -2.5, 16.3, 15.2), descr='Bare microSD module, card slot up, card leaves to the right'),
 }
-# Kefa KF2EDGR-5.08 drawing: 1.6 mm holes, body from 1.3 mm behind to 10.9 mm in front of the pin row
+# Phoenix MSTBA 2,5/n-G-5,08: body from 2 mm behind to 10 mm in front of the pin row, closed ends 3.54 mm outside the outer pins
 for n in (2, 3, 5):
-    k = f'KF2EDGR-5.08-{n}P'; MODULES[k] = module(k, [(i + 1, 5.08 * i, 0, 2.4, 1.6, i == 0, {'slot': 1.2, 'round': True}) for i in range(n)], (-2.54, -1.3, 5.08 * n - 2.54, 10.9), silk=(-2.54, 2.1, 5.08 * n - 2.54, 10.9), descr=f'Pluggable terminal header, right angle, {n} poles, Kefa KF2EDGR-5.08-{n}P')
+    k = f'MSTBA-5.08-{n}P'; e = 5.08 * (n - 1) + 3.54; MODULES[k] = module(k, [(i + 1, 5.08 * i, 0, 2.4, 1.6, i == 0, {'slot': 1.2, 'round': True}) for i in range(n)], (-3.54, -2, e, 10), silk=(-3.54, 2.1, e, 10), descr=f'Pluggable terminal header, right angle, {n} poles, Phoenix MSTBA 2,5/{n}-G-5,08')
 # rotated placement keeps local coordinates
 
 # ------------------------------------------------------------------ placement: ref -> x, y, rotation
@@ -75,20 +76,20 @@ P = {
     # converter pair
     'U1': (33, 47, 90), 'U2': (W - 33, 47, 90),
     # front edge: battery, switch, buzzer, status LED | clock LED, SD card, antenna (panel only)
-    'J1': (17.5, 12, 0), 'SW1': (31, -1, 0), 'BZ1': (42.2, 10, 0), 'D16': (CX - 22, 1.4, 0), 'D15': (CX + 22 + 1.27, 4.1, 180), 'U8': (113.95, 14.8, 90),
+    'J1': (17.5, 12, 0), 'SW1': (31, 2.5, 0), 'BZ1': (42.2, 10, 0), 'D16': (CX - 22, 1.4, 0), 'D15': (CX + 22 + 1.27, 4.1, 180), 'U8': (113.95, 14.8, 90),
     'C25': (CX - 22, 5, 0), 'R33': (CX - 22, 7.8, 0), 'R32': (CX + 22, 7.8, 0),
     # power entry
-    'F1': (12.5, 20.2, 0), 'D2': (22, 20.1, 90), 'Q2': (29.5, 14.8, 90), 'D1': (35, 14.8, 90), 'R28': (29.5, 18.8, 0), 'C1': (17, 28.6, 0),
+    'F1': (12.5, 20.2, 0), 'D2': (22, 20.1, 90), 'Q2': (29.5, 21.4, 90), 'D1': (35, 21.4, 90), 'R28': (29.5, 25.4, 0), 'C1': (17, 28.6, 0),
     'R1': (7.5, 24.4, 90), 'R2': (7.5, 28.9, 90), 'C2': (10.5, 28.9, 90), 'C3': (44, 29.2, 0), 'C4': (53, 29, 90),
     'D13': (54.6, 15.4, 90), 'Q1': (58.8, 15.4, 180), 'R24': (62.9, 15.4, 90),
     # 5 V for the ADC
     'U4': (47, 20.8, 0), 'C6': (38.8, 20.8, 90), 'C7': (54.5, 22.2, 90),
     # clock
-    'U9': (112, 25.5, 0), 'C23': (112, 21.1, 0), 'C24': (112, 29.9, 0), 'R29': (119, 25.5, 90), 'R30': (121.5, 25.5, 90), 'R31': (124, 25.5, 90), 'BT1': (143.2 - 12.5, 20, 0),
+    'U9': (112, 25.5, 0), 'C23': (112, 21.1, 0), 'C24': (112, 29.9, 0), 'R29': (119, 25.5, 90), 'R30': (121.5, 25.5, 90), 'R31': (124, 25.5, 90), 'BT1': (142.6, 28.75, 90),
     # 24 V loop limiter and load cell supply
     'R3': (110.4, 93, 90), 'U3': (115, 93, 0), 'C5': (119.8, 93, 90), 'C8': (129.4, 93, 90), 'U5': (134, 93, 0), 'C9': (138.7, 93, 90),
     # sensors
-    'J2': (9.84, 110.4, 0), 'J3': (127.3, 110.4, 0), 'J4': (90, 65, 0),
+    'J2': (9.84, 110.4, 0), 'J3': (126.55, 110.4, 0), 'J4': (90, 65, 0),
     'R10': (CX + 5, 35, 0), 'R11': (CX + 5, 12, 0), 'R12': (CX + 5, 19.5, 0), 'C15': (CX + 5, 52.5, 0),
     # launch controller: RLC in the centre, igniter tap in the corner
     'U10': (CX + 4.8, 91, 90), 'U11': (CX - 5.2, 91, 90), 'D6': (CX + 4.8, 101, 0), 'D7': (CX - 5.2, 101, 0),
@@ -99,7 +100,7 @@ P = {
 for r, (x, y, a) in {'R4': (63, 80.8, 90), 'R5': (70.3, 80.8, 90), 'C10': (66.6, 76, 0), 'C12': (62, 76, 90), 'C11': (71.5, 76, 90), 'D3': (58.5, 76.3, 0), 'D4': (75.3, 76.3, 0)}.items(): P[r] = (x + 8, y, a)
 for r, (x, y, a) in {'R8': (89.5, 70.9, 90), 'R9': (86.5, 70.9, 90), 'C14': (83.8, 70.9, 90), 'D5': (80.3, 70.7, 0), 'R6': (81, 66, 90), 'R7': (84, 66, 90), 'C13': (87, 66, 90)}.items(): P[r] = (x - 11.5, y, a)
 for x, j, rp, rs, c, d in ((41.82, 'J7', 'R16', 'R17', 'C19', 'D9'), (56.62, 'J8', 'R18', 'R19', 'C20', 'D10'), (97.5, 'J9', 'R20', 'R21', 'C21', 'D11'), (112.3, 'J10', 'R22', 'R23', 'C22', 'D12')):
-    P[j] = (x, 110.4, 0); P[rp] = (x - 1, 102.1, 90); P[rs] = (x + 1.6, 102.1, 90); P[c] = (x + 4.3, 102.1, 90); P[d] = (x + 8.1, 102.1, 90)
+    P[j] = ({'J7': 42.72, 'J8': 57.72, 'J9': 96.4, 'J10': 111.4}[j], 110.4, 0); P[rp] = (x - 1, 102.1, 90); P[rs] = (x + 1.6, 102.1, 90); P[c] = (x + 4.3, 102.1, 90); P[d] = (x + 8.1, 102.1, 90)
 
 ISO_PARTS = [(CX - 12.6, 88.3, CX + 10.8, H), (140.4, 94.2, 155.4, H), (155.4, 99, W, H)]  # freerouting ignores concave areas
 ISO_NETS = ['RLC_TRIG+', 'RLC_COM', 'RLC_ARM+', 'IGN_TAP+', 'IGN_TAP-', 'IGN_LED+']
@@ -212,13 +213,13 @@ def silk(b):
     art(b, W - 33 - 11 * 1.6, 81, 1.6)
 
 
-SILK = [('STATIC TEST STAND LOGGER', W - 33, 84.2, 1.6), ('2027  www.steeman.be', W - 33, 86.8, 1.2), ('REV. L', 150.4, 86.8, 1.0), ('Hammond 1455T1601, cut to 120 mm', 154, 74, .9, 90), ('BATTERY 3S', 17.5, 15.7, 1.0), ('POWER', 31, 11, .9),
+SILK = [('STATIC TEST STAND LOGGER', W - 33, 84.2, 1.6), ('2027  www.steeman.be', W - 33, 86.8, 1.2), ('REV. M', 150.4, 86.8, 1.0), ('Hammond 1455T1601, cut to 120 mm', 154, 74, .9, 90), ('BATTERY 3S', 17.5, 15.7, 1.0), ('POWER', 31, 18, .9),
         ('FRONT', 107.2, 2, .9), ('BACK', 36, 117, 1.0, 90), ('STATUS', 57.6, 10.4, .9), ('CLOCK', 101.6, 10.4, .9),
         ('LM2596HVS: SET TO 5.0 V', 33, 41, 1.4), ('IN', 14.3, 47, 1.2), ('5 V OUT', 51, 47, 1.2), ('BUCKBOOST02: SET TO 24 V', 126.2, 41, 1.4), ('IN', 107.5, 47, 1.2), ('24 V OUT', 144.2, 47, 1.2),
         ('ADS1256', 32.7, 74, 1.4), ('ESP32-S3', CX, 25, 1.4), ('USB', CX, 2.5, 1.2), ('SD CARD', 120.3, 6, 1.2), ('ISOLATED', CX - .2, 96, 1.0, 90),
         ('24 V LOOP, 27 mA', 115, 89, .9), ('LOAD CELL 5 V', 134, 89, .9)]
 SILK += [(s, P['J2'][0] + 5.08 * i, 106.8, .9) for i, s in enumerate(('E+', 'E-', 'S+', 'S-', 'SH'))] + [(s, P['J3'][0] + 5.08 * i, 106.8, .9) for i, s in enumerate(('+24V', 'SIG', 'SH'))]
-SILK += [('LOAD CELL', 20, 104.6, 1.0), ('PRESSURE', 132.38, 104.6, 1.0), ('IGN TAP', 154.2, 102.3, .9, 90), ('RLC', CX, 102.2, 1.0), ('+', 147, 106.7, .8), ('-', 152.6, 106.7, .8)]
+SILK += [('LOAD CELL', 20, 104.6, 1.0), ('PRESSURE', 131.63, 104.6, 1.0), ('IGN TAP', 154.2, 102.3, .9, 90), ('RLC', CX, 102.2, 1.0), ('+', 147, 106.7, .8), ('-', 152.6, 106.7, .8)]
 SILK += [(s, 92.2, 65 + 2.54 * i, .8, 0, 1) for i, s in enumerate(('A4', 'A5', 'A6', 'A7', 'GND'))] + [(f'BW{i + 1}', P[f'J{7 + i}'][0] + 2.54, 98.4, 1.0) for i in range(4)]
 
 

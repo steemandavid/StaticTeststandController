@@ -7,6 +7,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Hardware - 2026-12-30
+- **Logger carrier board, revision M**: schematic, routed board, front and back panel, previews and JLCPCB files in `hardware/`. ERC and DRC clean. Nothing built or measured yet
+  - Hammond 1455T1601 extrusion sawn to 120 mm, board 159.2 x 119 mm; RLC and igniter nets isolated by 4 mm
+  - 78 SMD parts by JLCPCB, 16 parts by hand, ordered at Farnell: `hardware/fab/farnell_bom.csv`
+- **Changed from revision L to M**
+  - Power switch: E-Switch 100SP1T2B4M6QE (5 A at 28 V DC), larger footprint; Q2, D1 and R28 moved back. ON side taken from the manufacturer's drawing (lever towards the battery connector)
+  - Battery holder: Keystone 103, turned a quarter so that it stays out of the enclosure slot
+  - Terminals: Phoenix MSTBA/MSTB 5.08 instead of Kefa; J3 and J7 to J10 moved about 1 mm, back panel openings 0.6 mm wider than the header on each side
+  - `generate_fab.py` stops when a hand-soldered part is missing from the Farnell BOM; `lcsc_parts.py` covers the SMD parts only
+
+### Before ordering
+- Lay the Farnell parts on the 1:1 print (101 % on the owner's printer), above all the XT30 (Multicomp MP011756): its drawing could not be compared with the Amass footprint
+- Farnell order codes come from search results; check stock and price. Choose one of the two enclosures
+- Check U3, U4, U5 and D16 in the JLCPCB placement preview
+- Order the panels only after measuring the assembled board: opening heights are estimates
+
 ### Changed
 - **FSD v3.0: project becomes a data logger** - Firing moves to the ESP32 Rocket Launch Controller; v2.0 specs and igniter documents marked as superseded. No firmware change yet.
 

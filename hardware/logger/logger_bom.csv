@@ -1,5 +1,5 @@
 Reference,Value,Footprint,Note,On PCB
-BT1,CR2032,Battery:BatteryHolder_MYOUNG_BS-07-A1BJ001_CR2032,Battery holder; cell bought separately,yes
+BT1,CR2032,Battery:BatteryHolder_Keystone_103_1x20mm,"Battery holder Keystone 103, Farnell 676469; cell bought separately",yes
 BZ1,5 V active,Buzzer_Beeper:Buzzer_12x9.5RM7.6,,yes
 C1,220u 25V,Capacitor_THT:CP_Radial_D8.0mm_P3.50mm,,yes
 C2,100n,Capacitor_SMD:C_0805_2012Metric,,yes
@@ -44,16 +44,16 @@ D15,RED 1 Hz,LED_THT:LED_D3.0mm_Horizontal_O1.27mm_Z2.0mm,"3 mm red LED, bent, l
 D16,XL-4020RGBC-2812B,LED_SMD:LED_Xinglight_XL-4020RGBC-2812B_4x2mm_P0.85mm,"Status LED at the front edge, LCSC C3647024",yes
 F1,2A 16V,Fuse:Fuse_1812_4532Metric,Resettable fuse,yes
 J1,BATTERY 3S,Connector_AMASS:AMASS_XT30PW-M_1x02_P2.50mm_Horizontal,"3S LiPo, XT30. Footprint pad 1 is MINUS, pad 2 is PLUS",yes
-J2,LOAD CELL,logger:KF2EDGR-5.08-5P,,yes
-J3,PRESSURE,logger:KF2EDGR-5.08-3P,,yes
+J2,LOAD CELL,logger:MSTBA-5.08-5P,,yes
+J3,PRESSURE,logger:MSTBA-5.08-3P,,yes
 J4,SPARE ANALOG,Connector_PinHeader_2.54mm:PinHeader_1x05_P2.54mm_Vertical,AIN4-AIN7 and GND,yes
 J5,RLC (DIN 5-pin 180),logger:DIN5_SDS-50J,"Same Sky SDS-50J: female DIN socket on the PCB, for the male plug on the RLC cable",yes
-J7,WIRE 1,logger:KF2EDGR-5.08-2P,,yes
-J8,WIRE 2,logger:KF2EDGR-5.08-2P,,yes
-J9,WIRE 3,logger:KF2EDGR-5.08-2P,,yes
-J10,WIRE 4,logger:KF2EDGR-5.08-2P,,yes
+J7,WIRE 1,logger:MSTBA-5.08-2P,,yes
+J8,WIRE 2,logger:MSTBA-5.08-2P,,yes
+J9,WIRE 3,logger:MSTBA-5.08-2P,,yes
+J10,WIRE 4,logger:MSTBA-5.08-2P,,yes
 J12,IGNITER CLIPS,,Off board,no
-J13,IGN TAP,logger:KF2EDGR-5.08-2P,,yes
+J13,IGN TAP,logger:MSTBA-5.08-2P,,yes
 Q1,MMBT3904,Package_TO_SOT_SMD:SOT-23,,yes
 Q2,AO3407A,Package_TO_SOT_SMD:SOT-23,Reverse polarity protection,yes
 R1,33k 1%,Resistor_SMD:R_0805_2012Metric,,yes
@@ -88,7 +88,7 @@ R30,4k7,Resistor_SMD:R_0805_2012Metric,,yes
 R31,10k,Resistor_SMD:R_0805_2012Metric,,yes
 R32,1k,Resistor_SMD:R_0805_2012Metric,,yes
 R33,330R,Resistor_SMD:R_0805_2012Metric,,yes
-SW1,ON/OFF,logger:Toggle_ST-0-102-C03,"Toggle switch on the PCB, right angle, 3 A: YUEN FUNG ST-0-102-C03-N003-RS, LCSC C1788489",yes
+SW1,ON/OFF,logger:Toggle_100SP1-M6,"Toggle switch on the PCB, right angle, 5 A: E-Switch 100SP1T2B4M6QE, Farnell 4050978",yes
 U1,"LM2596HVS module, set 5.0 V",logger:LM2596HVS_HW732,"HW-732 step-down module with voltage and current potentiometers, ca. 48 x 24 mm",yes
 U2,"BUCKBOOST02, set 24 V",logger:BuckBoost02,"Joy-IT SBC-BuckBoost02 step-up/step-down module, 48 x 26 mm, EN jumper fitted",yes
 U3,LM317L,Package_TO_SOT_SMD:SOT-89-3,"Current limiter, 27 mA",yes

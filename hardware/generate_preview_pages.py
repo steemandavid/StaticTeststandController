@@ -84,7 +84,7 @@ for ref, (l, t, r, d) in box.items():
     w, h = r - l, d - t; rot = -90 if h > w * 1.6 and w < 6 else 0; size = min(3.2, max(1.3, (max(w, h) if rot else w) / (len(ref) * .9)))
     o.append(f'<rect x="{l:.2f}" y="{t:.2f}" width="{w:.2f}" height="{h:.2f}" fill="none" stroke="#999" stroke-width=".1"/>')
     x, y = (l + r) / 2, (t + d) / 2; o.append(text(x + (size * .36 if rot else 0), y + (0 if rot else size * .36), ref, round(size, 2), '#0030a0', bold=True, rot=rot))
-page('07-onderdelen', 'onderdelen met nummers', 'De nummers staan ook in logger/logger_parts_lcsc.csv, met het LCSC-nummer. Alle onderdelen zitten op de voorkant.', at(''.join(o)), 'VOORKANT (onderdelenzijde)')
+page('07-onderdelen', 'onderdelen met nummers', 'SMD-onderdelen: logger/logger_parts_lcsc.csv. Zelf te solderen: fab/farnell_bom.csv. Alle onderdelen zitten op de voorkant.', at(''.join(o)), 'VOORKANT (onderdelenzijde)')
 page('08-koper-voorkant', 'koper, voorkant', 'De lege zones rond de RLC-bus en de ontstekeraansluiting zijn de isolatie van 4 mm.', at(plot(PCB, 'F.Cu,Edge.Cuts', False)), 'VOORKANT', pdf=False)
 page('09-koper-achterkant', 'koper, achterkant', 'Gezien van onderaf.', mirror(plot(PCB, 'B.Cu,Edge.Cuts', False)), 'ACHTERKANT', pdf=False)
 pn = []

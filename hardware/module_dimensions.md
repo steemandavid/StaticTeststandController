@@ -2,7 +2,7 @@
 
 Estimated from the scale-card photos of 2026-12-29 (`Module photos/`), corrected with the
 2.54 mm pin spacing on each board. Accuracy about 0.5 mm.
-**Paper print of 2026-12-30 (printed at 101 %): ESP32, ADS1256, microSD and the LM2596HVS outline fit. LM2596HVS holes corrected afterwards; BUCKBOOST02 still to be checked.**
+**Paper print of 2026-12-30 (printed at 101 %): ESP32, ADS1256, microSD and the LM2596HVS outline fit. LM2596HVS holes corrected afterwards and checked; BUCKBOOST02 holes fit too.**
 
 | Module | Outline (mm) | Connections | Mounting holes |
 |---|---|---|---|

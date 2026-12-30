@@ -1,5 +1,5 @@
 # The circuit. Executed by generate_schematic.py. Units of 2.54 mm; A3 = 165 x 117.
-DATE, REV = '2026-12-30', 'L'
+DATE, REV = '2026-12-30', 'M'
 
 # ================================================================= POWER
 frame('POWER', 4, 4, 80, 41)
@@ -9,7 +9,7 @@ gnd_at(j.pins['1'], 1)
 text('+', 6, 10.3, 2, True); text('-', 6, 11.6, 2, True)
 flag(10, 13, 270); dot(10, 13)
 fu = place('Device:Polyfuse', 'F1', '2A 16V', 14, 11, rot=90, fp='Fuse:Fuse_1812_4532Metric', note='Resettable fuse')
-sw = place('Switch:SW_SPDT', 'SW1', 'ON/OFF', 20, 12, rpos=(0, -3), vpos=(0, 2), just=None, fp='logger:Toggle_ST-0-102-C03', note='Toggle switch on the PCB, right angle, 3 A: YUEN FUNG ST-0-102-C03-N003-RS, LCSC C1788489')
+sw = place('Switch:SW_SPDT', 'SW1', 'ON/OFF', 20, 12, rpos=(0, -3), vpos=(0, 2), just=None, fp='logger:Toggle_100SP1-M6', note='Toggle switch on the PCB, right angle, 5 A: E-Switch 100SP1T2B4M6QE, Farnell 4050978')
 assert sw.pins['2'] == (18, 12) and sw.pins['1'] == (22, 11), sw.pins; nc(sw.pins['3'])
 wire(j.pins['2'], min(fu.pins.values()))
 fr = max(fu.pins.values()); wire(fr, (18, 11)); wire((18, 11), sw.pins['2'])
@@ -174,7 +174,7 @@ for n, s in (('8', 'I2C_SCL'), ('7', 'I2C_SDA')):
 wire(p['3'], (p['3'][0] + .5, p['3'][1])); gl('RTC_1HZ', p['3'][0] + .5, p['3'][1])
 nc(p['1']); nc(p['4']); pwr('+3V3', *p['2']); pwr('GND', *p['5'])
 x, y = p['6']; wire((x, y), (x, y - 1), (x - 1, y - 1)); gl('VBAT_RTC', x - 1, y - 1, 'l')
-bt = place('Device:Battery_Cell', 'BT1', 'CR2032', 88, 82, rpos=(1.2, -1.2), vpos=(1.2, -.3), just='left', fp='Battery:BatteryHolder_MYOUNG_BS-07-A1BJ001_CR2032', note='Battery holder; cell bought separately')
+bt = place('Device:Battery_Cell', 'BT1', 'CR2032', 88, 82, rpos=(1.2, -1.2), vpos=(1.2, -.3), just='left', fp='Battery:BatteryHolder_Keystone_103_1x20mm', note='Battery holder Keystone 103, Farnell 676469; cell bought separately')
 yb = bt.pins['1'][1]
 c24 = place(C_, 'C24', '100n', 94, yb + 1.5, fp=C08); wire(bt.pins['1'], (94, yb)); wire((88, yb), (87, yb)); dot(88, yb); gl('VBAT_RTC', 87, yb, 'l') if False else None
 gnd_at(bt.pins['2'], .5); gnd_at(c24.pins['2'], .5); wire((94, yb), (94, yb - 1), (93, yb - 1)); dot(94, yb); gl('VBAT_RTC', 93, yb - 1, 'l'); flag(87, yb)

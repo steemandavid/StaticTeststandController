@@ -7,7 +7,7 @@
 	(title_block
 		(title "Static Test Stand Data Logger")
 		(date "2026-12-30")
-		(rev "L")
+		(rev "M")
 		(company "David Steeman")
 		(comment 1 "Carrier board for modules. See StaticTeststandController_FSD_v3.1.md")
 	)
@@ -8248,7 +8248,7 @@
 				)
 			)
 		)
-		(property "Footprint" "logger:Toggle_ST-0-102-C03"
+		(property "Footprint" "logger:Toggle_100SP1-M6"
 			(at 53.34 33.02 0)
 			(hide yes)
 			(effects
@@ -8266,7 +8266,7 @@
 				)
 			)
 		)
-		(property "Description" "Toggle switch on the PCB, right angle, 3 A: YUEN FUNG ST-0-102-C03-N003-RS, LCSC C1788489"
+		(property "Description" "Toggle switch on the PCB, right angle, 5 A: E-Switch 100SP1T2B4M6QE, Farnell 4050978"
 			(at 53.34 33.02 0)
 			(hide yes)
 			(effects
@@ -12288,7 +12288,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "logger:KF2EDGR-5.08-5P"
+		(property "Footprint" "logger:MSTBA-5.08-5P"
 			(at 25.4 139.7 0)
 			(hide yes)
 			(effects
@@ -14241,7 +14241,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "logger:KF2EDGR-5.08-3P"
+		(property "Footprint" "logger:MSTBA-5.08-3P"
 			(at 25.4 203.2 0)
 			(hide yes)
 			(effects
@@ -18572,7 +18572,7 @@
 				(justify left)
 			)
 		)
-		(property "Footprint" "Battery:BatteryHolder_MYOUNG_BS-07-A1BJ001_CR2032"
+		(property "Footprint" "Battery:BatteryHolder_Keystone_103_1x20mm"
 			(at 226.06 210.82 0)
 			(hide yes)
 			(effects
@@ -18590,7 +18590,7 @@
 				)
 			)
 		)
-		(property "Description" "Battery holder; cell bought separately"
+		(property "Description" "Battery holder Keystone 103, Farnell 676469; cell bought separately"
 			(at 226.06 210.82 0)
 			(hide yes)
 			(effects
@@ -22284,7 +22284,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "logger:KF2EDGR-5.08-2P"
+		(property "Footprint" "logger:MSTBA-5.08-2P"
 			(at 330.2 175.26 0)
 			(hide yes)
 			(effects
@@ -23066,7 +23066,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "logger:KF2EDGR-5.08-2P"
+		(property "Footprint" "logger:MSTBA-5.08-2P"
 			(at 330.2 195.58 0)
 			(hide yes)
 			(effects
@@ -23848,7 +23848,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "logger:KF2EDGR-5.08-2P"
+		(property "Footprint" "logger:MSTBA-5.08-2P"
 			(at 330.2 215.9 0)
 			(hide yes)
 			(effects
@@ -24630,7 +24630,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "logger:KF2EDGR-5.08-2P"
+		(property "Footprint" "logger:MSTBA-5.08-2P"
 			(at 330.2 236.22 0)
 			(hide yes)
 			(effects
@@ -26791,7 +26791,7 @@
 				(justify right)
 			)
 		)
-		(property "Footprint" "logger:KF2EDGR-5.08-2P"
+		(property "Footprint" "logger:MSTBA-5.08-2P"
 			(at 210.82 261.62 0)
 			(hide yes)
 			(effects

@@ -2,7 +2,7 @@
 	(version "E")
 	(design
 		(source "/home/john/claudecode/projects/StaticTeststandController/hardware/logger/logger.kicad_sch")
-		(date "2026-12-30T20:09:20")
+		(date "2026-12-30T22:39:09")
 		(tool "Eeschema 10.0.9-10.0.9~ubuntu24.04.1")
 		(sheet
 			(number "1")
@@ -11,7 +11,7 @@
 			(title_block
 				(title "Static Test Stand Data Logger")
 				(company "David Steeman")
-				(rev "L")
+				(rev "M")
 				(date "2026-12-30")
 				(source "logger.kicad_sch")
 				(comment
@@ -57,16 +57,16 @@
 		(comp
 			(ref "BT1")
 			(value "CR2032")
-			(footprint "Battery:BatteryHolder_MYOUNG_BS-07-A1BJ001_CR2032")
-			(description "Battery holder; cell bought separately")
+			(footprint "Battery:BatteryHolder_Keystone_103_1x20mm")
+			(description "Battery holder Keystone 103, Farnell 676469; cell bought separately")
 			(fields
 				(field
-					(name "Footprint") "Battery:BatteryHolder_MYOUNG_BS-07-A1BJ001_CR2032")
+					(name "Footprint") "Battery:BatteryHolder_Keystone_103_1x20mm")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Battery holder; cell bought separately")
+					(name "Description") "Battery holder Keystone 103, Farnell 676469; cell bought separately")
 			)
 			(libsource
 				(lib "Device")
@@ -2502,10 +2502,10 @@
 		(comp
 			(ref "J2")
 			(value "LOAD CELL")
-			(footprint "logger:KF2EDGR-5.08-5P")
+			(footprint "logger:MSTBA-5.08-5P")
 			(fields
 				(field
-					(name "Footprint") "logger:KF2EDGR-5.08-5P")
+					(name "Footprint") "logger:MSTBA-5.08-5P")
 				(field
 					(name "Datasheet")
 				)
@@ -2565,10 +2565,10 @@
 		(comp
 			(ref "J3")
 			(value "PRESSURE")
-			(footprint "logger:KF2EDGR-5.08-3P")
+			(footprint "logger:MSTBA-5.08-3P")
 			(fields
 				(field
-					(name "Footprint") "logger:KF2EDGR-5.08-3P")
+					(name "Footprint") "logger:MSTBA-5.08-3P")
 				(field
 					(name "Datasheet")
 				)
@@ -2743,10 +2743,10 @@
 		(comp
 			(ref "J7")
 			(value "WIRE 1")
-			(footprint "logger:KF2EDGR-5.08-2P")
+			(footprint "logger:MSTBA-5.08-2P")
 			(fields
 				(field
-					(name "Footprint") "logger:KF2EDGR-5.08-2P")
+					(name "Footprint") "logger:MSTBA-5.08-2P")
 				(field
 					(name "Datasheet")
 				)
@@ -2797,10 +2797,10 @@
 		(comp
 			(ref "J8")
 			(value "WIRE 2")
-			(footprint "logger:KF2EDGR-5.08-2P")
+			(footprint "logger:MSTBA-5.08-2P")
 			(fields
 				(field
-					(name "Footprint") "logger:KF2EDGR-5.08-2P")
+					(name "Footprint") "logger:MSTBA-5.08-2P")
 				(field
 					(name "Datasheet")
 				)
@@ -2851,10 +2851,10 @@
 		(comp
 			(ref "J9")
 			(value "WIRE 3")
-			(footprint "logger:KF2EDGR-5.08-2P")
+			(footprint "logger:MSTBA-5.08-2P")
 			(fields
 				(field
-					(name "Footprint") "logger:KF2EDGR-5.08-2P")
+					(name "Footprint") "logger:MSTBA-5.08-2P")
 				(field
 					(name "Datasheet")
 				)
@@ -2905,10 +2905,10 @@
 		(comp
 			(ref "J10")
 			(value "WIRE 4")
-			(footprint "logger:KF2EDGR-5.08-2P")
+			(footprint "logger:MSTBA-5.08-2P")
 			(fields
 				(field
-					(name "Footprint") "logger:KF2EDGR-5.08-2P")
+					(name "Footprint") "logger:MSTBA-5.08-2P")
 				(field
 					(name "Datasheet")
 				)
@@ -2959,10 +2959,10 @@
 		(comp
 			(ref "J13")
 			(value "IGN TAP")
-			(footprint "logger:KF2EDGR-5.08-2P")
+			(footprint "logger:MSTBA-5.08-2P")
 			(fields
 				(field
-					(name "Footprint") "logger:KF2EDGR-5.08-2P")
+					(name "Footprint") "logger:MSTBA-5.08-2P")
 				(field
 					(name "Datasheet")
 				)
@@ -4739,16 +4739,16 @@
 		(comp
 			(ref "SW1")
 			(value "ON/OFF")
-			(footprint "logger:Toggle_ST-0-102-C03")
-			(description "Toggle switch on the PCB, right angle, 3 A: YUEN FUNG ST-0-102-C03-N003-RS, LCSC C1788489")
+			(footprint "logger:Toggle_100SP1-M6")
+			(description "Toggle switch on the PCB, right angle, 5 A: E-Switch 100SP1T2B4M6QE, Farnell 4050978")
 			(fields
 				(field
-					(name "Footprint") "logger:Toggle_ST-0-102-C03")
+					(name "Footprint") "logger:Toggle_100SP1-M6")
 				(field
 					(name "Datasheet")
 				)
 				(field
-					(name "Description") "Toggle switch on the PCB, right angle, 3 A: YUEN FUNG ST-0-102-C03-N003-RS, LCSC C1788489")
+					(name "Description") "Toggle switch on the PCB, right angle, 5 A: E-Switch 100SP1T2B4M6QE, Farnell 4050978")
 			)
 			(libsource
 				(lib "Switch")
