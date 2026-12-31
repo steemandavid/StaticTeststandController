@@ -7,6 +7,15 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Hardware - 2026-12-31
+- **Logger carrier board, revision N**. ERC and DRC clean; not built
+  - New: one type K thermocouple input (J14, MAX31855K on the ADC's SPI bus, chip select on GPIO 2)
+  - Back panel order: load cell, pressure, break wires 1-4, temperature, igniter tap, RLC. The four break wire terminals share one opening
+  - LM317L and L78L05 circuits moved to the middle of the board, RLC optocouplers to the back right corner
+  - 82 SMD parts; one extra 2-way Phoenix header and plug in the Farnell BOM
+  - Firmware does not read the thermocouple yet
+  - FSD: with a thermocouple connected, recording continues until the case temperature peaks and then for the same time again
+
 ### Hardware - 2026-12-30
 - **Logger carrier board, revision M**: schematic, routed board, front and back panel, previews and JLCPCB files in `hardware/`. ERC and DRC clean. Nothing built or measured yet
   - Hammond 1455T1601 extrusion sawn to 120 mm, board 159.2 x 119 mm; RLC and igniter nets isolated by 4 mm
@@ -20,7 +29,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Before ordering
 - Lay the Farnell parts on the 1:1 print (101 % on the owner's printer), above all the XT30 (Multicomp MP011756): its drawing could not be compared with the Amass footprint
 - Farnell order codes come from search results; check stock and price. Choose one of the two enclosures
-- Check U3, U4, U5 and D16 in the JLCPCB placement preview
+- Check U3, U4, U5, U13 and D16 in the JLCPCB placement preview
 - Order the panels only after measuring the assembled board: opening heights are estimates
 
 ### Changed

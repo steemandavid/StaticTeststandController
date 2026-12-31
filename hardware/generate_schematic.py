@@ -143,7 +143,7 @@ module('ESP32-S3-DevKitC-1U_N16R8', _esp(_l, 1), _esp(_r, 23), 12, desc='ESP32-S
 module('RGB_LED_4020', [('4', 'DI', I), ('2', 'DO', O)], [('3', 'VDD', PI), ('1', 'GND', PI)], 6, ref='D', desc='Addressable RGB LED, light leaves sideways, XL-4020RGBC-2812B')
 module('DIN5_Socket', [], [('1', 'TRIG+', P), ('2', 'COM', P), ('3', 'ARM+', P), ('4', '4', P), ('5', '5', P), ('SH', 'SHELL', P)], 5, ref='J', desc='5-pin DIN socket 180 degrees, female, right angle, on the PCB')
 module('ADS1256_Module',
-       [('1', '5V', PI), ('2', 'GND', PI), ('3', 'SCLK', I), ('4', 'DIN', I), ('5', 'DOUT', O), ('6', 'DRDY', O), ('7', 'CS', I), ('8', 'RST', I)],
+       [('1', '5V', PI), ('2', 'GND', PI), ('3', 'SCLK', I), ('4', 'DIN', I), ('5', 'DOUT', 'tri_state'), ('6', 'DRDY', O), ('7', 'CS', I), ('8', 'RST', I)],
        [(str(9 + i), f'AIN{i}', P) for i in range(8)] + [('17', 'ACOM (8x)', P)], 9,
        desc='ADS1256 24-bit ADC module, 1x8 header and 2x8 analogue header (8x GND)')
 module('MicroSD_Module', [('1', '3V3', PI), ('2', 'CS', I), ('3', 'MOSI', I), ('4', 'CLK', I), ('5', 'MISO', O), ('6', 'GND', PI)], [], 7,

@@ -6,7 +6,7 @@ The current specification is [FSD v3.1](StaticTeststandController_FSD_v3.1.md). 
 
 ## Hardware
 
-Carrier board revision M (159.2 x 119 mm) for ready-made modules, in a Hammond 1455T1601 enclosure sawn to 120 mm. Designed, not yet built.
+Carrier board revision N (159.2 x 119 mm) for ready-made modules, in a Hammond 1455T1601 enclosure sawn to 120 mm. Designed, not yet built.
 
 | Path | Content |
 |---|---|

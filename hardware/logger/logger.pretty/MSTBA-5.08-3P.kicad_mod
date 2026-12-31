@@ -7,7 +7,7 @@
 	(property "Reference" ""
 		(at 5.08 4 0)
 		(layer "F.SilkS")
-		(uuid "463b8241-8716-4629-8738-212566cd833c")
+		(uuid "8e45d223-94ce-4520-a73e-15d3b0b7985d")
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -17,7 +17,7 @@
 	(property "Value" ""
 		(at 5.08 11 0)
 		(layer "F.Fab")
-		(uuid "989937df-3d4d-4beb-9147-235304da5741")
+		(uuid "ab97cfb0-07cf-4a0b-ae74-529d5c20e79f")
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -28,7 +28,7 @@
 		(at 0 0 0)
 		(layer "F.Fab")
 		(hide yes)
-		(uuid "1a0384eb-7b65-46f9-a8e7-81727d10632b")
+		(uuid "e1fedea4-424e-49b1-87c1-dbcd97a44e33")
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -39,7 +39,7 @@
 		(at 0 0 0)
 		(layer "F.Fab")
 		(hide yes)
-		(uuid "c6a02e3e-5847-4fef-8c9e-afaf2c3404f8")
+		(uuid "8531d3a5-bf88-48b0-820e-dc6f2b3c4bec")
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -57,7 +57,7 @@
 		)
 		(fill no)
 		(layer "F.SilkS")
-		(uuid "67a64424-328e-4ccc-b1b0-48bfd70c1193")
+		(uuid "25458d56-d555-4136-944e-4355e1ee7d6c")
 	)
 	(fp_rect
 		(start -3.54 -2)
@@ -68,7 +68,7 @@
 		)
 		(fill no)
 		(layer "F.CrtYd")
-		(uuid "2d18dd20-b26e-45f8-a2f1-fe551f9ba955")
+		(uuid "863e2733-62bb-43e4-aff7-2fd0a10c3815")
 	)
 	(fp_rect
 		(start -3.54 -2)
@@ -79,7 +79,7 @@
 		)
 		(fill no)
 		(layer "F.Fab")
-		(uuid "e7bea461-64c8-4265-af48-1797a547e454")
+		(uuid "956e25ee-3e5d-45be-aafa-f425b3c8d449")
 	)
 	(pad "1" thru_hole rect
 		(at 0 0)
@@ -88,7 +88,7 @@
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
 		(thermal_bridge_angle 45)
-		(uuid "a5eba6ae-aba1-46e2-916a-08c88db94252")
+		(uuid "6487e5c8-ed6d-4e49-980d-56bfd180c20d")
 	)
 	(pad "2" thru_hole oval
 		(at 5.08 0)
@@ -97,7 +97,7 @@
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
 		(thermal_bridge_angle 45)
-		(uuid "d00f502e-8e7d-47f8-86bb-3c15540def37")
+		(uuid "22cda7c5-2279-4f4a-a1c8-6ea0c66556ab")
 	)
 	(pad "3" thru_hole oval
 		(at 10.16 0)
@@ -106,7 +106,7 @@
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
 		(thermal_bridge_angle 45)
-		(uuid "f68aef1e-3a10-4c44-bb7d-eec36bd1e249")
+		(uuid "60b310b4-a01a-4a1c-ae32-7800ab5de0dd")
 	)
 	(embedded_fonts no)
 	(model "${KIPRJMOD}/models/MSTBA-5.08-3P.wrl"

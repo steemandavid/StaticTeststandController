@@ -1,5 +1,5 @@
 # The circuit. Executed by generate_schematic.py. Units of 2.54 mm; A3 = 165 x 117.
-DATE, REV = '2026-12-30', 'M'
+DATE, REV = '2026-12-31', 'N'
 
 # ================================================================= POWER
 frame('POWER', 4, 4, 80, 41)
@@ -120,7 +120,7 @@ text('4 mA = 0.48 V, 20 mA = 2.40 V\n(ADC limit with buffer: 3 V)', 62, 83)
 frame('ESP32-S3 DEV BOARD', 82, 4, 123, 34)
 m = place('logger:ESP32-S3-DevKitC-1U_N16R8', 'U6', 'ESP32-S3 N16R8, external antenna', 103, 19, rpos=(-6, -12.7), vpos=(-6, 12.1), just='left', fp='logger:ESP32-S3_44pin', note='2x 22-pin female header; rows 25.4 mm apart')
 left = {4: 'TRIG', 5: 'ARM', 6: 'IGN', 7: 'RTC_1HZ', 8: 'ADC_MOSI', 9: 'ADC_SCLK', 10: 'ADC_MISO', 11: 'ADC_CS', 12: 'I2C_SDA', 15: 'I2C_SCL', 16: 'SD_CS', 17: 'SD_MOSI', 18: 'SD_CLK', 19: 'SD_MISO', 20: 'ADC_RST'}
-right = {26: 'VBAT_SENSE', 28: 'BW4', 29: 'BW3', 30: 'BW2', 31: 'BW1', 38: 'RGB', 39: 'BUZZER', 40: 'ADC_DRDY'}
+right = {26: 'VBAT_SENSE', 27: 'TC_CS', 28: 'BW4', 29: 'BW3', 30: 'BW2', 31: 'BW1', 38: 'RGB', 39: 'BUZZER', 40: 'ADC_DRDY'}
 for n in range(1, 45):
     x, y = m.pins[str(n)]
     if n in left:
@@ -239,13 +239,26 @@ r33 = place(R_, 'R33', '330R', 32, y, rot=90, fp=R08); lo, hi = sorted(r33.pins.
 c25 = place(C_, 'C25', '100n', 46.5, p['3'][1] + 1.5, fp=C08, rpos=(-3.4, .6), vpos=(-3.4, 1.4)); wire(p['3'], c25.pins['1']); pwr('+5V', 45, p['3'][1]); dot(45, p['3'][1]); gnd_at(c25.pins['2'], .5); gnd_at(p['1'], .5)
 
 # ================================================================= IGNITER TAP
-frame('IGNITER TAP', 50, 92, 114, 110.5)
-frame('', 52, 95.5, 77, 109, dash=True); text('IN THE CABLE, AT THE IGNITER LEADS (not on the PCB)', 52.5, 96, 1.1)
-j = place('Connector_Generic:Conn_01x02', 'J12', 'IGNITER CLIPS', 56, 102, mirror=True, rpos=(1, -1.6), vpos=(1, -2.8), just='right', board=False, note='Off board')
-r26 = place(R_, 'R26', '510R 0.25W', 66, 102, rot=90, board=False, note='Off board, in the cable'); r27 = place(R_, 'R27', '510R 0.25W', 66, 106, rot=90, board=False, note='Off board, in the cable')
-lo, hi = sorted(r26.pins.values()); wire(j.pins['1'], lo); wire(hi, (72, 102)); gl('IGN_TAP+', 72, 102)
-lo, hi = sorted(r27.pins.values()); a = j.pins['2']; wire(a, (60, a[1]), (60, 106), lo); wire(hi, (72, 106)); gl('IGN_TAP-', 72, 106)
-j = place('Connector:Screw_Terminal_01x02', 'J13', 'IGN TAP', 82, 102, mirror=True, rpos=(1, -1.6), vpos=(1, 3.6), just='right', fp=term(2))
-wire(j.pins['1'], (86, 102)); wire((86, 102), (86, 100)); gl('IGN_TAP+', 86, 100); dot(86, 102); wire(j.pins['2'], (86, 103), (86, 104)); gl('IGN_TAP-', 86, 104)
-z = place('Device:D_Zener', 'D14', '5.1V', 96, 102, rpos=(0, -1.5), vpos=(0, 1.6), just=None, fp='Diode_SMD:D_SOD-123', note='BZT52C5V1'); wire((86, 102), z.pins['1']); wire(z.pins['2'], (101, 102)); gl('IGN_LED+', 101, 102)
-text('Conducts only above about 6 V: invisible to the RLC\ncontinuity check (3.3 V), on during the fire pulse.', 80, 106.5)
+frame('IGNITER TAP', 49.5, 92, 91.5, 110.5)
+frame('', 51, 95.5, 69.5, 109, dash=True); text('IN THE CABLE, AT THE IGNITER LEADS\n(not on the PCB)', 51.5, 96, 1.1)
+j = place('Connector_Generic:Conn_01x02', 'J12', 'IGNITER CLIPS', 53.5, 102, mirror=True, rpos=(1, -1.6), vpos=(1, -2.8), just='right', board=False, note='Off board')
+r26 = place(R_, 'R26', '510R 0.25W', 60.5, 102, rot=90, board=False, note='Off board, in the cable'); r27 = place(R_, 'R27', '510R 0.25W', 60.5, 106, rot=90, board=False, note='Off board, in the cable')
+lo, hi = sorted(r26.pins.values()); wire(j.pins['1'], lo); wire(hi, (64, 102)); gl('IGN_TAP+', 64, 102)
+lo, hi = sorted(r27.pins.values()); a = j.pins['2']; wire(a, (57, a[1]), (57, 106), lo); wire(hi, (64, 106)); gl('IGN_TAP-', 64, 106)
+j = place('Connector:Screw_Terminal_01x02', 'J13', 'IGN TAP', 73, 102, mirror=True, rpos=(1, -1.6), vpos=(1, 3.6), just='right', fp=term(2))
+wire(j.pins['1'], (77, 102)); wire((77, 102), (77, 100)); gl('IGN_TAP+', 77, 100); dot(77, 102); wire(j.pins['2'], (77, 103), (77, 104)); gl('IGN_TAP-', 77, 104)
+z = place('Device:D_Zener', 'D14', '5.1V', 83, 102, rpos=(0, -1.5), vpos=(0, 1.6), just=None, fp='Diode_SMD:D_SOD-123', note='BZT52C5V1'); wire((77, 102), z.pins['1']); wire(z.pins['2'], (86.5, 102)); gl('IGN_LED+', 86.5, 102)
+text('Conducts only above about 6 V:\ninvisible to the RLC continuity\ncheck (3.3 V), on during the fire pulse.', 71, 106.3)
+
+# ================================================================= THERMOCOUPLE
+frame('TEMPERATURE', 93, 92, 116, 110.5)
+text('Type K, insulated tip', 93.5, 94.7, 1.1)
+j = place('Connector:Screw_Terminal_01x02', 'J14', 'TEMP K', 95.5, 100, mirror=True, rpos=(1, -1.6), vpos=(1, -2.6), just='right', fp=term(2), note='Type K thermocouple with insulated junction')
+u = place('Sensor_Temperature:MAX31855KASA', 'U13', 'MAX31855K', 106, 101, rpos=(.6, 3.4), vpos=(.6, 4.2), just='left', fp='Package_SO:SOIC-8_3.9x4.9mm_P1.27mm', note='Thermocouple converter with cold junction compensation, shares the SPI bus of the ADC. LCSC C52028')
+p = u.pins; assert p['3'] == (102, 100) and p['2'] == (102, 102) and j.pins['1'] == (97.5, 100), (p, j.pins)
+wire(j.pins['1'], (98, 100), (98, 99), (101, 99), (101, 100), p['3']); wire(j.pins['2'], (98, 101), (98, 102), p['2'])
+c27 = place(C_, 'C27', '10n', 99.5, 100.5, fp=C08, rpos=(-1, 2.6), vpos=(-1, 3.4), just='left'); assert c27.pins['1'] == (99.5, 99), c27.pins; dot(99.5, 99); dot(99.5, 102)
+pwr('+3V3', *p['4']); pwr('GND', *p['1'])
+for n, s in (('5', 'ADC_SCLK'), ('7', 'ADC_MISO'), ('6', 'TC_CS')): wire(p[n], (110.5, p[n][1])); gl(s, 110.5, p[n][1])
+c26 = place(C_, 'C26', '100n', 96, 107.5, fp=C08); pwr('+3V3', *c26.pins['1']); gnd_at(c26.pins['2'], .5)
+pullup('R34', 'TC_CS', 108.5, 108.5)

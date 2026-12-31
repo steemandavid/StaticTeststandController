@@ -68,11 +68,13 @@ for n in (2, 3, 5):
 # rotated placement keeps local coordinates
 
 # ------------------------------------------------------------------ placement: ref -> x, y, rotation
-# The layout is mirrored about the centre line x = CX: ESP32, ADC and RLC socket on it, the rest in matching pairs.
+# Front half mirrored about the centre line x = CX. Back edge, left to right (also as seen from outside): load cell, pressure, break wires 1-4, temperature, igniter tap, RLC.
 CX = W / 2
+RX, TAP, TC = 145.9, 126.06, 110.93     # centre of the RLC socket, pin 1 of the igniter tap and of the thermocouple terminal
+BWX = [58.12 + 12.56 * i for i in range(4)]   # pin 1 of the break wire terminals, bodies 0.4 mm apart
 P = {
     # centre column; ADC a quarter turn, AIN row towards the centre
-    'U6': (CX, 28.5, 180), 'J5': (CX, 107.4, 0), 'U7': (32.7, 79.4, 90),
+    'U6': (CX, 28.5, 180), 'J5': (RX, 107.4, 0), 'U7': (32.7, 79.4, 90),
     # converter pair
     'U1': (33, 47, 90), 'U2': (W - 33, 47, 90),
     # front edge: battery, switch, buzzer, status LED | clock LED, SD card, antenna (panel only)
@@ -87,22 +89,24 @@ P = {
     # clock
     'U9': (112, 25.5, 0), 'C23': (112, 21.1, 0), 'C24': (112, 29.9, 0), 'R29': (119, 25.5, 90), 'R30': (121.5, 25.5, 90), 'R31': (124, 25.5, 90), 'BT1': (142.6, 28.75, 90),
     # 24 V loop limiter and load cell supply
-    'R3': (110.4, 93, 90), 'U3': (115, 93, 0), 'C5': (119.8, 93, 90), 'C8': (129.4, 93, 90), 'U5': (134, 93, 0), 'C9': (138.7, 93, 90),
+    'R3': (69.4, 90, 90), 'U3': (74, 90, 0), 'C5': (78.8, 90, 90), 'C8': (88.4, 90, 90), 'U5': (93, 90, 0), 'C9': (97.7, 90, 90),
     # sensors
-    'J2': (9.84, 110.4, 0), 'J3': (126.55, 110.4, 0), 'J4': (90, 65, 0),
+    'J2': (7.54, 110.4, 0), 'J3': (37.91, 110.4, 0), 'J4': (90, 65, 0),
     'R10': (CX + 5, 35, 0), 'R11': (CX + 5, 12, 0), 'R12': (CX + 5, 19.5, 0), 'C15': (CX + 5, 52.5, 0),
-    # launch controller: RLC in the centre, igniter tap in the corner
-    'U10': (CX + 4.8, 91, 90), 'U11': (CX - 5.2, 91, 90), 'D6': (CX + 4.8, 101, 0), 'D7': (CX - 5.2, 101, 0),
-    'R14': (CX - 11.2, 86, 90), 'C17': (CX - 14, 86, 90), 'R13': (CX + 11.2, 86, 90), 'C16': (CX + 14, 86, 90),
-    'U12': (148.4, 97.6, 90), 'D8': (148.4, 105, 0), 'D14': (144.1, 105.3, 90), 'J13': (147, 110.4, 0), 'R15': (142.6, 91.4, 90), 'C18': (154, 91.4, 90),
+    # thermocouple converter next to its terminal, so both have the same temperature
+    'J14': (TC, 110.4, 0), 'U13': (112.5, 99.3, 90), 'C27': (113.4, 104.4, 0), 'C26': (117, 101.5, 90), 'R34': (107.6, 99.3, 90),
+    # launch controller: RLC in the corner, igniter tap next to it
+    'U10': (RX + 4.8, 91, 90), 'U11': (RX - 5.2, 91, 90), 'D6': (RX + 4.8, 101, 0), 'D7': (RX - 5.2, 101, 0),
+    'R14': (RX - 11.2, 86, 90), 'C17': (RX - 14, 86, 90), 'R13': (149, 80.8, 90), 'C16': (151.8, 80.8, 90),
+    'U12': (TAP + 1.4, 97.6, 90), 'D8': (TAP + 1.4, 105, 0), 'D14': (TAP - 2.9, 105.3, 90), 'J13': (TAP, 110.4, 0), 'R15': (TAP - 4.4, 91.4, 90), 'C18': (TAP + 7, 91.4, 90),
 }
 # input filters next to the AIN row: pressure above, load cell below
 for r, (x, y, a) in {'R4': (63, 80.8, 90), 'R5': (70.3, 80.8, 90), 'C10': (66.6, 76, 0), 'C12': (62, 76, 90), 'C11': (71.5, 76, 90), 'D3': (58.5, 76.3, 0), 'D4': (75.3, 76.3, 0)}.items(): P[r] = (x + 8, y, a)
 for r, (x, y, a) in {'R8': (89.5, 70.9, 90), 'R9': (86.5, 70.9, 90), 'C14': (83.8, 70.9, 90), 'D5': (80.3, 70.7, 0), 'R6': (81, 66, 90), 'R7': (84, 66, 90), 'C13': (87, 66, 90)}.items(): P[r] = (x - 11.5, y, a)
-for x, j, rp, rs, c, d in ((41.82, 'J7', 'R16', 'R17', 'C19', 'D9'), (56.62, 'J8', 'R18', 'R19', 'C20', 'D10'), (97.5, 'J9', 'R20', 'R21', 'C21', 'D11'), (112.3, 'J10', 'R22', 'R23', 'C22', 'D12')):
-    P[j] = ({'J7': 42.72, 'J8': 57.72, 'J9': 96.4, 'J10': 111.4}[j], 110.4, 0); P[rp] = (x - 1, 102.1, 90); P[rs] = (x + 1.6, 102.1, 90); P[c] = (x + 4.3, 102.1, 90); P[d] = (x + 8.1, 102.1, 90)
+for x, j, rp, rs, c, d in zip(BWX, ('J7', 'J8', 'J9', 'J10'), ('R16', 'R18', 'R20', 'R22'), ('R17', 'R19', 'R21', 'R23'), ('C19', 'C20', 'C21', 'C22'), ('D9', 'D10', 'D11', 'D12')):
+    P[j] = (x, 110.4, 0); x -= 1; P[rp] = (x - 1, 102.1, 90); P[rs] = (x + 1.6, 102.1, 90); P[c] = (x + 4.3, 102.1, 90); P[d] = (x + 8.1, 102.1, 90)
 
-ISO_PARTS = [(CX - 12.6, 88.3, CX + 10.8, H), (140.4, 94.2, 155.4, H), (155.4, 99, W, H)]  # freerouting ignores concave areas
+ISO_PARTS = [(RX - 12.6, 88.3, W, H), (TAP - 6.6, 94.2, TAP + 8.4, H)]  # freerouting ignores concave areas
 ISO_NETS = ['RLC_TRIG+', 'RLC_COM', 'RLC_ARM+', 'IGN_TAP+', 'IGN_TAP-', 'IGN_LED+']
 # hand-routed isolated nets: net, layer, points
 SHELL = 'unconnected-(J5-SHELL-PadSH)'
@@ -119,8 +123,8 @@ ISO_TRACKS = [
 ]
 ISO_VIA = [('RLC_COM', 135.65, 143)]
 
-ISO_TRACKS = [(n, l, [(x - (49.6 if n.startswith('RLC') or n == SHELL else -.4), y - 40) for x, y in p]) for n, l, p in ISO_TRACKS]   # drawn for RLC at (129.2, 147.4), tap at (146.6, 150.4)
-ISO_VIA = [(n, x - 49.6, y - 40) for n, x, y in ISO_VIA]
+ISO_TRACKS = [(n, l, [(x + (RX - 129.2 if n.startswith('RLC') or n == SHELL else TAP - 146.6), y - 40) for x, y in p]) for n, l, p in ISO_TRACKS]   # drawn for RLC at (129.2, 147.4), tap at (146.6, 150.4)
+ISO_VIA = [(n, x + RX - 129.2, y - 40) for n, x, y in ISO_VIA]
 
 POWER = ['+BATT', '+5V', 'Net-(J1-Pin_2)', 'Net-(SW1-A)', 'Net-(SW1-B)', 'Net-(Q2-D)']
 MEDIUM = ['+3V3', '+5VA', '+24V', 'EXC+', 'LOOP+', 'Net-(U3-VO)', 'Net-(BZ1--)']
@@ -210,16 +214,16 @@ def place():
 
 def silk(b):
     for s, x, y, *k in SILK: text(b, s, x, y, *k)
-    art(b, W - 33 - 11 * 1.6, 81, 1.6)
+    art(b, W - 42 - 11 * 1.6, 81, 1.6)
 
 
-SILK = [('STATIC TEST STAND LOGGER', W - 33, 84.2, 1.6), ('2027  www.steeman.be', W - 33, 86.8, 1.2), ('REV. M', 150.4, 86.8, 1.0), ('Hammond 1455T1601, cut to 120 mm', 154, 74, .9, 90), ('BATTERY 3S', 17.5, 15.7, 1.0), ('POWER', 31, 18, .9),
-        ('FRONT', 107.2, 2, .9), ('BACK', 36, 117, 1.0, 90), ('STATUS', 57.6, 10.4, .9), ('CLOCK', 101.6, 10.4, .9),
+SILK = [('STATIC TEST STAND LOGGER', W - 45, 84.2, 1.6), ('2027  www.steeman.be', W - 42, 86.8, 1.2), ('REV. N', 103, 86.8, 1.0), ('Hammond 1455T1601, cut to 120 mm', 154, 74, .9, 90), ('BATTERY 3S', 17.5, 15.7, 1.0), ('POWER', 31, 18, .9),
+        ('FRONT', 107.2, 2, .9), ('BACK', 32.9, 116, 1.0, 90), ('STATUS', 57.6, 10.4, .9), ('CLOCK', 101.6, 10.4, .9),
         ('LM2596HVS: SET TO 5.0 V', 33, 41, 1.4), ('IN', 14.3, 47, 1.2), ('5 V OUT', 51, 47, 1.2), ('BUCKBOOST02: SET TO 24 V', 126.2, 41, 1.4), ('IN', 107.5, 47, 1.2), ('24 V OUT', 144.2, 47, 1.2),
-        ('ADS1256', 32.7, 74, 1.4), ('ESP32-S3', CX, 25, 1.4), ('USB', CX, 2.5, 1.2), ('SD CARD', 120.3, 6, 1.2), ('ISOLATED', CX - .2, 96, 1.0, 90),
-        ('24 V LOOP, 27 mA', 115, 89, .9), ('LOAD CELL 5 V', 134, 89, .9)]
+        ('ADS1256', 32.7, 74, 1.4), ('ESP32-S3', CX, 25, 1.4), ('USB', CX, 2.5, 1.2), ('SD CARD', 120.3, 6, 1.2), ('ISOLATED', RX - .2, 96, 1.0, 90),
+        ('24 V LOOP, 27 mA', 74, 86, .9), ('LOAD CELL 5 V', 93, 86, .9)]
 SILK += [(s, P['J2'][0] + 5.08 * i, 106.8, .9) for i, s in enumerate(('E+', 'E-', 'S+', 'S-', 'SH'))] + [(s, P['J3'][0] + 5.08 * i, 106.8, .9) for i, s in enumerate(('+24V', 'SIG', 'SH'))]
-SILK += [('LOAD CELL', 20, 104.6, 1.0), ('PRESSURE', 131.63, 104.6, 1.0), ('IGN TAP', 154.2, 102.3, .9, 90), ('RLC', CX, 102.2, 1.0), ('+', 147, 106.7, .8), ('-', 152.6, 106.7, .8)]
+SILK += [('LOAD CELL', P['J2'][0] + 10.16, 104.6, 1.0), ('PRESSURE', P['J3'][0] + 5.08, 104.6, 1.0), ('IGN TAP', TAP + 7.2, 102.3, .9, 90), ('RLC', RX, 102.2, 1.0), ('+', TAP, 106.7, .8), ('-', TAP + 5.6, 106.7, .8), ('TEMP K', 112.5, 92.6, 1.0), ('+', TC, 106.7, .8), ('-', TC + 5.08, 106.7, .8)]
 SILK += [(s, 92.2, 65 + 2.54 * i, .8, 0, 1) for i, s in enumerate(('A4', 'A5', 'A6', 'A7', 'GND'))] + [(f'BW{i + 1}', P[f'J{7 + i}'][0] + 2.54, 98.4, 1.0) for i in range(4)]
 
 
@@ -310,6 +314,7 @@ def clean(b):
     """remove GND ends that go nowhere (the zones connect GND) and widen the router's 0.15 mm necks"""
     for t in b.GetTracks():
         if t.GetClass() == 'PCB_TRACK' and t.GetWidth() < FromMM(.2): t.SetWidth(FromMM(.2))
+        if t.GetClass() == 'PCB_VIA' and t.GetWidth(F_Cu) - t.GetDrillValue() < FromMM(.3): t.SetWidth(t.GetDrillValue() + FromMM(.3))   # the router sometimes mixes via sizes
     while True:
         b.BuildConnectivity(); gnd = [t for t in b.GetTracks() if t.GetNetname() == 'GND']; pads = [p for p in b.GetPads() if p.GetNetname() == 'GND']
         free = lambda t, e: not any(o.m_Uuid != t.m_Uuid and (o.IsOnLayer(t.GetLayer())) and o.HitTest(e) for o in gnd) and not any(p.IsOnLayer(t.GetLayer()) and p.HitTest(e) for p in pads)

@@ -1308,7 +1308,7 @@
 					)
 				)
 			)
-			(pin output line
+			(pin tri_state line
 				(at -13.97 0 0)
 				(length 2.54)
 				(name "DOUT"

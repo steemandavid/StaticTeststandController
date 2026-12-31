@@ -7,10 +7,10 @@ Farnell order code,Quantity,Manufacturer part number,Manufacturer,Description,Re
 4220281,1,MP011756,Multicomp Pro,"XT30PW30 male, right angle, PCB",J1,Same type name as the Amass XT30PW-M30; drawing not compared
 3705201,1,1757271,Phoenix Contact,"Terminal header MSTBA 2,5/5-G-5,08, 5-way",J2,
 3705183,1,1757255,Phoenix Contact,"Terminal header MSTBA 2,5/3-G-5,08, 3-way",J3,
-3705171,5,1757242,Phoenix Contact,"Terminal header MSTBA 2,5/2-G-5,08, 2-way","J7, J8, J9, J10, J13",
+3705171,6,1757242,Phoenix Contact,"Terminal header MSTBA 2,5/2-G-5,08, 2-way","J7, J8, J9, J10, J13, J14",
 3705389,1,1757048,Phoenix Contact,"Terminal plug MSTB 2,5/5-ST-5,08, 5-way",Plug for J2,
 3705365,1,1757022,Phoenix Contact,"Terminal plug MSTB 2,5/3-ST-5,08, 3-way",Plug for J3,
-3705353,5,1757019,Phoenix Contact,"Terminal plug MSTB 2,5/2-ST-5,08, 2-way","Plugs for J7, J8, J9, J10, J13",
+3705353,6,1757019,Phoenix Contact,"Terminal plug MSTB 2,5/2-ST-5,08, 2-way","Plugs for J7, J8, J9, J10, J13, J14",
 1022253,1,M20-9990546,Harwin,"Pin header 1x5, 2.54 mm",J4,
 4814302,1,SDS-50J,Same Sky,"DIN socket 5-pin 180 degrees, right angle, PCB",J5,
 1593471,2,2212S-22SG-85,Multicomp Pro,"Female header 1x22, 2.54 mm",Sockets for the ESP32-S3 (U6),

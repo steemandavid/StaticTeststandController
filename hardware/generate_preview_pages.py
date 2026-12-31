@@ -68,7 +68,7 @@ fp = {f.GetReference(): f for f in b.GetFootprints()}
 def padmid(ref): xs = [mm(p.GetPosition().x) for p in fp[ref].Pads() if p.GetNumber()]; return (min(xs) + max(xs)) / 2
 for ref in ('J1', 'SW1', 'D16', 'U6', 'D15', 'U8'):
     x = padmid(ref); o += [line(x, -1, x, -5, .2, RED), text(x, -6, f'{x:.1f}'.replace('.', ','), 2.6, RED)]
-for ref in ('J2', 'J7', 'J8', 'J5', 'J9', 'J10', 'J3', 'J13'):
+for ref in ('J2', 'J3', 'J7', 'J8', 'J9', 'J10', 'J14', 'J13', 'J5'):
     x = padmid(ref); o += [line(x, H + 1, x, H + 4, .2, RED), text(x, H + 6.8, f'{x:.1f}'.replace('.', ','), 2.6, RED)]
 o += [text(-2, -6, 'midden:', 2.4, RED, 'end'), text(-2, H + 6.8, 'midden:', 2.4, RED, 'end')]
 for ref in ('U1', 'U2', 'U6', 'U7', 'U8'):
@@ -97,6 +97,6 @@ run('pdfunite', *PAGES, f'{OUT}/print-op-schaal-A4.pdf')
 # schematic: whole sheet and sections. Section corners are the frame() values in circuit.py: 1 unit = 2.54 mm, shifted by 1 unit
 run('pdftoppm', '-r', '400', '-png', '-singlefile', f'{HERE}/logger/logger_schematic.pdf', f'{T}/s'); run('convert', f'{T}/s.png', '-resize', '50%', f'{OUT}/17-schema-volledig.png')
 for name, x1, y1, x2, y2 in (('18-schema-voeding', 4, 4, 80, 41), ('19-schema-krachtsensor', 4, 43, 80, 70), ('20-schema-druksensor', 4, 72, 80, 90), ('21-schema-esp32', 82, 4, 123, 34), ('22-schema-adc', 82, 36, 123, 60),
-                             ('23-schema-sd-klok', 82, 62, 123, 91.5), ('24-schema-rlc', 125, 4, 159, 60), ('25-schema-breekdraden', 125, 62, 159, 97), ('26-schema-buzzer-led', 4, 92, 48, 110.5), ('27-schema-ontsteker', 50, 92, 114, 110.5)):
+                             ('23-schema-sd-klok', 82, 62, 123, 91.5), ('24-schema-rlc', 125, 4, 159, 60), ('25-schema-breekdraden', 125, 62, 159, 97), ('26-schema-buzzer-led', 4, 92, 48, 110.5), ('27-schema-ontsteker', 49.5, 92, 91.5, 110.5), ('28-schema-temperatuur', 93, 92, 116, 110.5)):
     k = 40; m = 16; run('convert', f'{T}/s.png', '-crop', f'{int((x2 - x1) * k + 2 * m)}x{int((y2 - y1) * k + 2 * m)}+{int((x1 + 1) * k - m)}+{int((y1 + 1) * k - m)}', '+repage', f'{OUT}/{name}.png')
 run('rm', '-r', T)
