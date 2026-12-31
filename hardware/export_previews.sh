@@ -6,7 +6,7 @@ python3 generate_panels.py
 R="kicad-cli pcb render --quality high --background opaque"
 $R --perspective -w 2000 --height 1500 --rotate "-50,0,25" --zoom .85 -o preview/04-print-schuin-achter.png logger/logger.kicad_pcb >/dev/null
 $R --perspective -w 2000 --height 1500 --rotate "-50,0,205" --zoom .85 -o preview/03-print-schuin-voor.png logger/logger.kicad_pcb >/dev/null
-$R -w 2000 --height 1600 --zoom 1.15 -o preview/05-print-met-modules.png logger/logger.kicad_pcb >/dev/null
+$R -w 2000 --height 2050 --zoom .85 -o preview/05-print-met-modules.png logger/logger.kicad_pcb >/dev/null
 for n in front back; do
   [ $n = front ] && p=14-frontplaat || p=15-achterplaat
   kicad-cli pcb drc --severity-all -o $T/$n.rpt panels/${n}_panel.kicad_pcb | grep Found

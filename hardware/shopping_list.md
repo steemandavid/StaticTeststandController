@@ -13,6 +13,11 @@
 Everything we solder ourselves, plus the sockets for the modules, cable plugs, cable resistors, CR2032 battery and enclosure: see `fab/farnell_bom.csv` (order codes from search results of 2026-12-30; check stock and price in the basket). Choose one of the two enclosures (plain or black). Use the Phoenix plugs with the Phoenix headers.
 
 ## JLCPCB
-- [ ] The board (revision N) with the 82 SMD parts: files in `fab/`
+Three separate orders, all 2 layers, FR-4, 1.6 mm, 1 oz:
+- [ ] The board (revision O, 159.2 x 159 mm): `fab/logger_gerbers.zip`, 5 pieces, PCB assembly of the **top** side with `fab/logger_bom_jlcpcb.csv` and `fab/logger_cpl_jlcpcb.csv` (86 SMD parts). Edge rails on the front and back edge: D16 sits 1.1 mm from the front edge. Check U3, U4, U5, U13 and D16 in the placement preview
+- [ ] Front panel, 164.8 x 50.9 mm: `fab/front_panel_gerbers.zip`, black, white text, no assembly
+- [ ] Back panel, same size and options: `fab/back_panel_gerbers.zip`
+
+Order the panels only after measuring the assembled board: the heights of the openings are estimates.
 
 LCSC numbers, stock and prices of the SMD parts (2026-12-31): `logger/logger_parts_lcsc.csv`. Run `lcsc_parts.py` again before ordering.

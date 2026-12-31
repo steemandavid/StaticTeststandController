@@ -7,7 +7,7 @@
 	(property "Reference" ""
 		(at 10.16 4 0)
 		(layer "F.SilkS")
-		(uuid "d61442c1-41ac-4b70-9292-22bea5d5781f")
+		(uuid "ac5114be-0bdd-47ab-b38c-35c70b77e2fb")
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -17,7 +17,7 @@
 	(property "Value" ""
 		(at 10.16 11 0)
 		(layer "F.Fab")
-		(uuid "f65eccdb-cb6e-4749-8159-01716e76c6a3")
+		(uuid "8ef11724-3bff-4697-b59b-0be22efad9ba")
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -28,7 +28,7 @@
 		(at 0 0 0)
 		(layer "F.Fab")
 		(hide yes)
-		(uuid "1eb28418-72db-48df-8c5f-7e0863cd437f")
+		(uuid "e75feab0-a06c-44d3-a7f0-7dcc7d74a78f")
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -39,7 +39,7 @@
 		(at 0 0 0)
 		(layer "F.Fab")
 		(hide yes)
-		(uuid "6929d30b-a604-41a4-b337-ce9093b508ab")
+		(uuid "2936b5eb-ec05-45e4-a3b3-7ed6caf8d9e4")
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -57,7 +57,7 @@
 		)
 		(fill no)
 		(layer "F.SilkS")
-		(uuid "ec796da0-3bff-49c5-a096-aeb2e54ed90b")
+		(uuid "f28a0753-f232-4cbd-b2b9-a8c355d35ad9")
 	)
 	(fp_rect
 		(start -3.54 -2)
@@ -68,7 +68,7 @@
 		)
 		(fill no)
 		(layer "F.CrtYd")
-		(uuid "ddbefc01-fd69-42a6-8dc2-a33f7d77f421")
+		(uuid "6b44a0f6-9de8-48ab-8638-8c154713b9ce")
 	)
 	(fp_rect
 		(start -3.54 -2)
@@ -79,7 +79,7 @@
 		)
 		(fill no)
 		(layer "F.Fab")
-		(uuid "cb6e1a23-fc58-46f7-9d9c-99497a52bdb8")
+		(uuid "cb56c3eb-288f-4a26-bf55-8ea8d81ad5d5")
 	)
 	(pad "1" thru_hole rect
 		(at 0 0)
@@ -88,7 +88,7 @@
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
 		(thermal_bridge_angle 45)
-		(uuid "5e67dad5-6304-434a-946d-1ad79ef1eec6")
+		(uuid "2149c258-50c9-4474-9e99-191c4502496b")
 	)
 	(pad "2" thru_hole oval
 		(at 5.08 0)
@@ -97,7 +97,7 @@
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
 		(thermal_bridge_angle 45)
-		(uuid "69944a83-7d76-453c-a8ac-09e4b89f198e")
+		(uuid "529304bd-d295-4c26-ae60-8780a52f53d6")
 	)
 	(pad "3" thru_hole oval
 		(at 10.16 0)
@@ -106,7 +106,7 @@
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
 		(thermal_bridge_angle 45)
-		(uuid "7e5aa450-e0fb-490b-a3fb-c54b7a67e80e")
+		(uuid "d1a41ac4-fb2b-4e0b-92e2-c6ea5d193964")
 	)
 	(pad "4" thru_hole oval
 		(at 15.24 0)
@@ -115,7 +115,7 @@
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
 		(thermal_bridge_angle 45)
-		(uuid "88f9f8fd-a784-4665-b521-ae17dad0706e")
+		(uuid "884b061e-5264-471b-85e1-cf3df630a1b2")
 	)
 	(pad "5" thru_hole oval
 		(at 20.32 0)
@@ -124,7 +124,7 @@
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
 		(thermal_bridge_angle 45)
-		(uuid "a0d097c6-1b33-4df8-b2c6-9a7a5392f4e0")
+		(uuid "27d576cb-32c1-4b00-85a2-d2c25f864028")
 	)
 	(embedded_fonts no)
 	(model "${KIPRJMOD}/models/MSTBA-5.08-5P.wrl"

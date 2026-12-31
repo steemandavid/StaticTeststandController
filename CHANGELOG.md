@@ -17,7 +17,20 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 - **Tests**: `scripts/test_host.sh` runs the logic, the page's calculations and 12 simulated test days on the PC
 - FSD: rules added that turned up while programming (30 kSPS, RLC cable lost, armed again while saving, thrust zero per test)
 
-### Hardware - 2026-12-31
+### Hardware, revision O - 2026-12-31
+- **Logger carrier board, revision O**, after a design review. ERC and DRC clean; not built
+  - Board 159.2 x 159 mm for the full 160 mm Hammond enclosure: no sawing
+  - Front and back panel: cooling slots of 2 mm, low for air in and high for air out. The enclosure itself is not changed
+  - Front panel: text "2027 www.steeman.be". JLCPCB gerbers for both panels in `hardware/fab/`
+  - SD card: C15 (22 uF), new C30 (100 nF) and pull-up R12 next to the module
+  - ADC: new C28 (10 uF) and C29 (100 nF) at the 5 V pin; LM78M05 and L78L05 moved beside the module. Module turned half a turn: analogue inputs at the board edge, digital pins towards the ESP32. Input filters under its analogue half
+  - New R35 (100 k) keeps the buzzer silent during start-up
+  - Regulator heat checked: no heat sink needed. More cooling copper and vias at the three linear regulators
+  - 52 test points, listed in `hardware/testpoints.py`
+  - 86 SMD parts. Farnell BOM unchanged
+  - Paper print is now A4 portrait
+
+### Hardware, revision N - 2026-12-31
 - **Logger carrier board, revision N**. ERC and DRC clean; not built
   - New: one type K thermocouple input (J14, MAX31855K on the ADC's SPI bus, chip select on GPIO 2)
   - Back panel order: load cell, pressure, break wires 1-4, temperature, igniter tap, RLC. The four break wire terminals share one opening

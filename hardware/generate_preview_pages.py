@@ -3,14 +3,14 @@
 import os, re, subprocess, sys, tempfile
 import pcbnew
 HERE = os.path.dirname(os.path.abspath(__file__)); OUT = f'{HERE}/preview'; T = tempfile.mkdtemp()
-PCB = f'{HERE}/logger/logger.kicad_pcb'; W, H = 159.2, 119
+PCB = f'{HERE}/logger/logger.kicad_pcb'; W, H = 159.2, 159
 REV = re.search(r"REV\. (\w)'", open(f'{HERE}/generate_pcb.py').read()).group(1)
 RED, BLUE, GREY = '#b00000', '#1a4fd0', '#c0c0c0'
 run = lambda *a: subprocess.run(a, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 
 def svg(src, dst):
     """convert with cairosvg (from the python in $PY, kicad's python may not have it); PNG at 400 dpi"""
-    code = 'import cairosvg,sys; a,b=sys.argv[1:]; cairosvg.svg2pdf(url=a,write_to=b) if b.endswith("pdf") else cairosvg.svg2png(url=a,write_to=b,output_width=4677,output_height=3307)'
+    code = 'import cairosvg,sys; a,b=sys.argv[1:]; cairosvg.svg2pdf(url=a,write_to=b) if b.endswith("pdf") else cairosvg.svg2png(url=a,write_to=b,output_width=3307,output_height=4677)'
     subprocess.run([os.environ.get('PY', 'python3'), '-c', code, src, dst], check=True)
 
 def plot(pcb, layers, bw=True, color=None):
@@ -40,14 +40,14 @@ def dim(x1, y1, x2, y2, label, c=RED):
 
 PAGES = []
 def page(name, title, sub, body, caption='', check=f'de print {W:.1f} x {H} mm'.replace('.', ','), pdf=True):
-    o = [f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="297mm" height="210mm" viewBox="0 0 297 210"><rect width="297" height="210" fill="#fff"/>',
-         text(12, 13, f'Static Test Stand Logger rev {REV}: {title}', 5.2, anchor='start', bold=True), text(12, 19, sub, 3, '#444', 'start'), body, text(X0 + W / 2, 166, caption, 3.8, bold=True),
-         ruler(48.5, 183, 200), ruler(250, 157, 120, True),
-         text(148.5, 194, 'Schaal 1:1. Print op A4 liggend, "ware grootte" of 100 % (niet "passend maken").', 3.2, bold=True),
-         text(148.5, 199.5, f'Controle met een meetlat: de liggende schaallat moet 200 mm zijn, de staande 120 mm, en {check}.', 3), '</svg>']
+    o = [f'<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="210mm" height="297mm" viewBox="0 0 210 297"><rect width="210" height="297" fill="#fff"/>',
+         text(12, 13, f'Static Test Stand Logger rev {REV}: {title}', 5.2, anchor='start', bold=True), text(12, 19, sub, 3, '#444', 'start'), body, text(X0 + W / 2, 224, caption, 3.8, bold=True),
+         ruler(15, 245, 180), ruler(195, 205, 150, True),
+         text(105, 260, 'Schaal 1:1. Print op A4 staand, "ware grootte" of 100 % (niet "passend maken").', 3.2, bold=True),
+         text(105, 266, f'Controle met een meetlat: de liggende schaallat moet 180 mm zijn, de staande 150 mm, en {check}.', 3), '</svg>']
     f = f'{T}/{name}.svg'; open(f, 'w').write(''.join(o)); svg(f, f'{OUT}/{name}.png')
     if pdf: svg(f, f'{T}/{name}.pdf'); PAGES.append(f'{T}/{name}.pdf')
-X0, Y0 = 60, 38
+X0, Y0 = 16, 46
 at = lambda s, x=X0, y=Y0: f'<g transform="translate({x} {y})">{s}</g>'
 mirror = lambda s: at(f'<g transform="translate({W} 0) scale(-1 1)">{s}</g>')
 
@@ -60,9 +60,10 @@ page('02-print-achterkant', 'print, achterkant', 'Gezien van onderaf. Er staan g
 # dimensions
 box = {}
 for f in b.GetFootprints():
+    if f.GetReference().startswith('TP'): continue
     r = [mm(v) for v in (lambda q: (q.GetLeft(), q.GetTop(), q.GetRight(), q.GetBottom()))(f.GetCourtyard(pcbnew.F_CrtYd).BBox() if f.GetCourtyard(pcbnew.F_CrtYd).OutlineCount() else f.GetBoundingBox(False))]
     box[f.GetReference()] = r
-o = [f'<g opacity=".35">{front}</g>', dim(0, -13, W, -13, '159,2'), dim(W + 13, 0, W + 13, H, '119'), line(0, -14.5, 0, 0, .1, RED), line(W, -14.5, W, 0, .1, RED), line(W, 0, W + 14.5, 0, .1, RED), line(W, H, W + 14.5, H, .1, RED)]
+o = [f'<g opacity=".35">{front}</g>', dim(0, -13, W, -13, '159,2'), dim(W + 7, 0, W + 7, H, '159'), line(0, -14.5, 0, 0, .1, RED), line(W, -14.5, W, 0, .1, RED), line(W, 0, W + 8.5, 0, .1, RED), line(W, H, W + 8.5, H, .1, RED)]
 for x in (3.2, W - 3.2): o.append(line(x, 0, x, H, .25, '#d07000', 'stroke-dasharray="2 1.5"'))
 fp = {f.GetReference(): f for f in b.GetFootprints()}
 def padmid(ref): xs = [mm(p.GetPosition().x) for p in fp[ref].Pads() if p.GetNumber()]; return (min(xs) + max(xs)) / 2
@@ -76,7 +77,7 @@ for ref in ('U1', 'U2', 'U6', 'U7', 'U8'):
     l, t, r, d = min(mm(i.GetLeft()) for i in g) + .05, min(mm(i.GetTop()) for i in g) + .05, max(mm(i.GetRight()) for i in g) - .05, max(mm(i.GetBottom()) for i in g) - .05
     n = {'U1': 'LM2596HVS', 'U2': 'BuckBoost02', 'U6': 'ESP32-S3', 'U7': 'ADS1256', 'U8': 'microSD'}[ref]; box[ref] = [l, t, r, d]
     o += [f'<rect x="{l}" y="{t}" width="{r - l}" height="{d - t}" fill="none" stroke="{BLUE}" stroke-width=".35"/>', f'<rect x="{(l + r) / 2 - 11}" y="{(t + d) / 2 - (4 if ref in ("U1", "U2") else 7)}" width="22" height="{8 if ref in ("U1", "U2") else 11}" fill="#fff"/>' if ref != 'U8' else f'<rect x=\"{l + 1}\" y=\"{t + 4}\" width=\"{r - l - 2}\" height=\"9\" fill=\"#fff\"/>', text((l + r) / 2, (t + d) / 2 - .4, n, 2.6, BLUE, bold=True), text((l + r) / 2, (t + d) / 2 + 3, f'{r - l:.1f} x {d - t:.1f}'.replace('.', ','), 2.4, BLUE)]
-page('06-maattekening', 'maattekening', 'Rood: maten, met het midden van elke aansluiting vanaf de linkerkant. Oranje: 3,2 mm rand voor de gleuf van de kast. Blauw: modules. Maten in mm.', at(''.join(o)))
+page('06-maattekening', 'maattekening', 'Rood: maten en midden van de aansluitingen. Oranje: 3,2 mm rand voor de gleuf van de kast. Blauw: modules. In mm.', at(''.join(o)))
 
 # parts
 o = [plot(PCB, 'F.Mask', color=GREY), plot(PCB, 'Edge.Cuts')]
@@ -90,13 +91,13 @@ page('09-koper-achterkant', 'koper, achterkant', 'Gezien van onderaf.', mirror(p
 pn = []
 for i, (n, cap) in enumerate((('front', 'FRONTPLAAT'), ('back', 'ACHTERPLAAT'))):
     y = 30 + 63 * i; bb = pcbnew.LoadBoard(f'{HERE}/panels/{n}_panel.kicad_pcb').GetBoardEdgesBoundingBox()
-    pn += [at(plot(f'{HERE}/panels/{n}_panel.kicad_pcb', 'F.Silkscreen,F.Mask,Edge.Cuts'), 60 - mm(bb.GetLeft()), y - mm(bb.GetTop())), text(60 + mm(bb.GetWidth()) / 2, y + 56.5, cap, 3.4, bold=True)]
+    pn += [at(plot(f'{HERE}/panels/{n}_panel.kicad_pcb', 'F.Silkscreen,F.Mask,Edge.Cuts'), 16 - mm(bb.GetLeft()), y - mm(bb.GetTop())), text(16 + mm(bb.GetWidth()) / 2, y + 56.5, cap, 3.4, bold=True)]
 page('16-panelen-op-schaal', 'front- en achterplaat', 'Gezien van buitenaf. De hoogte van de openingen is geschat: meet de gebouwde print voor je de platen bestelt.', ''.join(pn), check='elke plaat 164,8 x 50,9 mm')
 run('pdfunite', *PAGES, f'{OUT}/print-op-schaal-A4.pdf')
 
 # schematic: whole sheet and sections. Section corners are the frame() values in circuit.py: 1 unit = 2.54 mm, shifted by 1 unit
 run('pdftoppm', '-r', '400', '-png', '-singlefile', f'{HERE}/logger/logger_schematic.pdf', f'{T}/s'); run('convert', f'{T}/s.png', '-resize', '50%', f'{OUT}/17-schema-volledig.png')
 for name, x1, y1, x2, y2 in (('18-schema-voeding', 4, 4, 80, 41), ('19-schema-krachtsensor', 4, 43, 80, 70), ('20-schema-druksensor', 4, 72, 80, 90), ('21-schema-esp32', 82, 4, 123, 34), ('22-schema-adc', 82, 36, 123, 60),
-                             ('23-schema-sd-klok', 82, 62, 123, 91.5), ('24-schema-rlc', 125, 4, 159, 60), ('25-schema-breekdraden', 125, 62, 159, 97), ('26-schema-buzzer-led', 4, 92, 48, 110.5), ('27-schema-ontsteker', 49.5, 92, 91.5, 110.5), ('28-schema-temperatuur', 93, 92, 116, 110.5)):
+                             ('23-schema-sd-klok', 82, 62, 123, 91.5), ('24-schema-rlc', 125, 4, 159, 60), ('25-schema-breekdraden', 125, 62, 159, 97), ('26-schema-buzzer-led', 4, 92, 48, 110.5), ('27-schema-ontsteker', 49.5, 92, 91.5, 110.5), ('28-schema-temperatuur', 93, 92, 116, 110.5), ('29-schema-testpunten', 161, 4, 204, 62)):
     k = 40; m = 16; run('convert', f'{T}/s.png', '-crop', f'{int((x2 - x1) * k + 2 * m)}x{int((y2 - y1) * k + 2 * m)}+{int((x1 + 1) * k - m)}+{int((y1 + 1) * k - m)}', '+repage', f'{OUT}/{name}.png')
 run('rm', '-r', T)

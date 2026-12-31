@@ -1,5 +1,5 @@
-# The circuit. Executed by generate_schematic.py. Units of 2.54 mm; A3 = 165 x 117.
-DATE, REV = '2026-12-31', 'N'
+# The circuit. Executed by generate_schematic.py. Units of 2.54 mm; A3 (165 x 117), made 45 units wider for the test points.
+DATE, REV = '2026-12-31', 'O'
 
 # ================================================================= POWER
 frame('POWER', 4, 4, 80, 41)
@@ -68,6 +68,7 @@ yp, yn = 53, 57
 wire(p['3'], (20, 54), (20, yp)) if p['3'][1] == 54 else None
 wire(p['4'], (20, 55), (20, yn))
 r4 = place(R_, 'R4', '2k2 1%', 26, yp, rot=90, fp=R08); r5 = place(R_, 'R5', '2k2 1%', 26, yn, rot=90, fp=R08)
+for s, y, y2 in (('S+', yp, 50.5), ('S-', yn, 59.5)): dot(22, y); wire((22, y), (22, y2)); gl(s, 22, y2)
 wire((20, yp), min(r4.pins.values())); wire((20, yn), min(r5.pins.values()))
 wire(max(r4.pins.values()), (62, yp)); wire(max(r5.pins.values()), (62, yn)); gl('AIN0', 62, yp); gl('AIN1', 62, yn)
 c10 = place(C_, 'C10', '100n C0G', 31, 55, fp='Capacitor_SMD:C_1206_3216Metric'); wire((31, yp), c10.pins['1']); wire(c10.pins['2'], (31, yn)); dot(31, yp); dot(31, yn)
@@ -110,6 +111,7 @@ wire(p['3'], (13, p['3'][1]), (13, 81.5)); pwr('GND', 13, 81.5)
 ys = p['2'][1]
 r9 = place(R_, 'R9', '1k 1%', 35, ys, rot=90, fp=R08); wire(p['2'], min(r9.pins.values()))
 r8 = place(R_, 'R8', '120R 0.1% 0.25W', 24, ys + 3, fp='Resistor_SMD:R_1206_3216Metric'); wire((24, ys), r8.pins['1']); dot(24, ys); gnd_at(r8.pins['2'], .5)
+dot(29, ys); wire((29, ys), (29, ys - 2.5)); gl('P_SIG', 29, ys - 2.5)
 wire(max(r9.pins.values()), (62, ys)); gl('AIN2', 62, ys)
 c14 = place(C_, 'C14', '470n 50V X7R', 41, ys + 3, fp=C08); wire((41, ys), c14.pins['1']); dot(41, ys); gnd_at(c14.pins['2'], .5)
 d5 = clamp('D5', 54, 76, '+5VA', True); a, k, s = d5.pins['1'], d5.pins['2'], d5.pins['3']
@@ -120,20 +122,24 @@ text('4 mA = 0.48 V, 20 mA = 2.40 V\n(ADC limit with buffer: 3 V)', 62, 83)
 frame('ESP32-S3 DEV BOARD', 82, 4, 123, 34)
 m = place('logger:ESP32-S3-DevKitC-1U_N16R8', 'U6', 'ESP32-S3 N16R8, external antenna', 103, 19, rpos=(-6, -12.7), vpos=(-6, 12.1), just='left', fp='logger:ESP32-S3_44pin', note='2x 22-pin female header; rows 25.4 mm apart')
 left = {4: 'TRIG', 5: 'ARM', 6: 'IGN', 7: 'RTC_1HZ', 8: 'ADC_MOSI', 9: 'ADC_SCLK', 10: 'ADC_MISO', 11: 'ADC_CS', 12: 'I2C_SDA', 15: 'I2C_SCL', 16: 'SD_CS', 17: 'SD_MOSI', 18: 'SD_CLK', 19: 'SD_MISO', 20: 'ADC_RST'}
-right = {26: 'VBAT_SENSE', 27: 'TC_CS', 28: 'BW4', 29: 'BW3', 30: 'BW2', 31: 'BW1', 38: 'RGB', 39: 'BUZZER', 40: 'ADC_DRDY'}
+right = {26: 'VBAT_SENSE', 27: 'TC_CS', 28: 'BW4', 29: 'BW3', 30: 'BW2', 31: 'BW1', 38: 'RGB', 39: 'BUZZER', 40: 'ADC_DRDY', 24: 'ESP_TX', 25: 'ESP_RX', 32: 'ESP_IO38', 36: 'ESP_BOOT'}
 for n in range(1, 45):
     x, y = m.pins[str(n)]
     if n in left:
         wire((x, y), (x - 1, y)); gl(left[n], x - 1, y, 'l')
     elif n in right:
         wire((x, y), (x + 1, y)); gl(right[n], x + 1, y, 'r')
+    elif n == 3:
+        wire((x, y), (x - 1, y)); gl('ESP_RST', x - 1, y, 'l')
     elif n not in (1, 2, 21, 22, 23, 43, 44):
         nc((x, y))
 x, y = m.pins['1']; wire((x, y), (x - 4, y)); wire(m.pins['2'], (x - 2, y + 1), (x - 2, y)); dot(x - 2, y); pwr('+3V3', x - 4, y)
 x, y = m.pins['21']; wire((x, y), (x - 7, y)); pwr('+5V', x - 7, y)
 x, y = m.pins['22']; wire((x, y), (x - 2, y), (x - 2, y + .5)); pwr('GND', x - 2, y + .5)
-x, y = m.pins['23']; wire((x, y), (x + 3, y), (x + 3, y + .5)); pwr('GND', x + 3, y + .5)
+x, y = m.pins['23']; wire((x, y), (x + 8, y), (x + 8, y + .5)); pwr('GND', x + 8, y + .5)
 x, y = m.pins['44']; wire((x, y), (x + 2, y), (x + 2, y + .5)); pwr('GND', x + 2, y + .5); wire(m.pins['43'], (x + 2, y - 1), (x + 2, y)); dot(x + 2, y)
+
+text('The AMS1117 on the module makes 3.3 V from 5Vin. Pins 1 and 2 are its\nOUTPUT and feed the rest of the board: never connect another 3.3 V supply.', 83, 31.9, 1.1)
 
 # ================================================================= ADC
 frame('ADS1256 ADC MODULE', 82, 36, 123, 60)
@@ -151,6 +157,10 @@ for i in range(5):
 x, y = p['17']; dot(x + 2, y); wire((x + 2, y), (x + 2, y + .5)); pwr('GND', x + 2, y + .5)
 
 
+for r, v, x in (('C28', '10u 10V', 114), ('C29', '100n', 119)):
+    c = place(C_, r, v, x, 41, fp=C08); pwr('+5VA', *c.pins['1']); gnd_at(c.pins['2'], .5)
+
+
 def pullup(ref, net, x, y, val='10k'):
     r = place(R_, ref, val, x, y, rot=90, fp=R08)
     a, b = sorted(r.pins.values()); wire((a[0] - .5, y), a); gl(net, a[0] - .5, y, 'l'); wire(b, (b[0] + .5, y), (b[0] + .5, y - .5)); pwr('+3V3', b[0] + .5, y - .5)
@@ -166,6 +176,7 @@ wire(p['1'], (86, p['1'][1])); pwr('+3V3', 86, p['1'][1]); wire(p['6'], (84, p['
 for n, s in (('2', 'SD_CS'), ('3', 'SD_MOSI'), ('4', 'SD_CLK'), ('5', 'SD_MISO')):
     wire(p[n], (89, p[n][1])); gl(s, 89, p[n][1], 'l')
 c15 = place(C_, 'C15', '22u 25V', 101, 69, fp='Capacitor_SMD:C_1206_3216Metric'); wire((101, 67), c15.pins['1']); pwr('+3V3', 101, 67); gnd_at(c15.pins['2'], .5)
+c30 = place(C_, 'C30', '100n', 119, 68, fp=C08); pwr('+3V3', *c30.pins['1']); gnd_at(c30.pins['2'], .5)
 u = place('Timer_RTC:DS3231MZ', 'U9', 'DS3231MZ+', 111, 76, rpos=(1.5, -4.6), vpos=(1.5, -3.7), just='left', fp='Package_SO:SOIC-8_3.9x4.9mm_P1.27mm', note='LCSC C107410')
 p = u.pins
 print('U9', p)
@@ -228,6 +239,7 @@ frame('BUZZER, STATUS LED', 4, 92, 48, 110.5)
 bz = place('Device:Buzzer', 'BZ1', '5 V active', 26, 99, rpos=(2, -.5), vpos=(2, .5), just='left', fp='Buzzer_Beeper:Buzzer_12x9.5RM7.6')
 q1 = place('Transistor_BJT:Q_NPN_BEC', 'Q1', 'MMBT3904', 20, 105, rpos=(2.2, -.5), vpos=(2.2, .5), just='left', fp='Package_TO_SOT_SMD:SOT-23')
 r24 = place(R_, 'R24', '1k', 14, 105, rot=90, fp=R08); lo, hi = sorted(r24.pins.values()); gl('BUZZER', 12, 105, 'l'); wire((12, 105), lo); wire(hi, q1.pins['1'])
+r35 = place(R_, 'R35', '100k', 17, 106.5, fp=R08, rpos=(-.7, 0), vpos=(-.7, 1), just='right', note='Keeps the buzzer silent while the ESP32 starts'); dot(17, 105); gnd_at(r35.pins['2'], .5)
 co = q1.pins['3']; bp, bm = bz.pins['1'], bz.pins['2']
 wire(co, (co[0], bm[1])); wire((co[0], bm[1]), bm); gnd_at(q1.pins['2'], .5)
 wire(bp, (co[0], bp[1])); wire((co[0], bp[1]), (16, bp[1])); pwr('+5V', co[0], bp[1]) ; dot(co[0], bp[1])
@@ -262,3 +274,18 @@ pwr('+3V3', *p['4']); pwr('GND', *p['1'])
 for n, s in (('5', 'ADC_SCLK'), ('7', 'ADC_MISO'), ('6', 'TC_CS')): wire(p[n], (110.5, p[n][1])); gl(s, 110.5, p[n][1])
 c26 = place(C_, 'C26', '100n', 96, 107.5, fp=C08); pwr('+3V3', *c26.pins['1']); gnd_at(c26.pins['2'], .5)
 pullup('R34', 'TC_CS', 108.5, 108.5)
+
+# ================================================================= TEST POINTS
+from testpoints import GROUPS, POINTS
+frame('TEST POINTS', 161, 4, 204, 62)
+x, y, g = 171, 9, None
+for ref, s, net, _, _, _, grp in POINTS:
+    if grp != g:
+        n = len([p for p in POINTS if p[6] == grp])
+        if g: y += 1
+        if y + 1.5 * (n + 1) > 59: x += 14; y = 9
+        text(grp, x - 9, y - .6, 1.27, True); y += 1.5; g = grp
+    gl(net, x, y, 'l'); wire((x, y), (x + .5, y)); t = place('Connector:TestPoint', ref, s, x + .5, y, rot=270, rpos=(2, 0), vpos=(0, 0), just='left', show_value=False, bom=False, fp='logger:TestPoint')
+    assert t.pins['1'] == (x + .5, y), t.pins
+    y += 1.5
+text('1.8 mm pads with a 1.0 mm hole, 2.54 mm apart. Not on the isolated side (RLC, igniter tap)\nand not behind the ADC filters.', 162, 59, 1.1)

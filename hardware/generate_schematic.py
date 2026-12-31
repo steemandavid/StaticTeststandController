@@ -167,7 +167,7 @@ class Sym:
     pass
 
 
-def place(libid, ref, value, x, y, rot=0, mirror=False, fp='', rpos=None, vpos=None, just=None, board=True, show_value=True, note=''):
+def place(libid, ref, value, x, y, rot=0, mirror=False, fp='', rpos=None, vpos=None, just=None, board=True, show_value=True, note='', bom=True):
     ln, sn = libid.split(':')
     if libid not in used:
         s = copy(CUSTOM[sn]) if ln == PROJECT else flat(ln, sn)
@@ -209,7 +209,7 @@ def place(libid, ref, value, x, y, rot=0, mirror=False, fp='', rpos=None, vpos=N
     inst = ['symbol', ['lib_id', q(libid)], ['at', c_(x), c_(y), str(rot)]]
     if mirror:
         inst.append(['mirror', 'y'])
-    inst += [['unit', '1'], ['exclude_from_sim', 'no'], ['in_bom', 'no' if power else 'yes'], ['on_board', 'yes' if board else 'no'], ['dnp', 'no'],
+    inst += [['unit', '1'], ['exclude_from_sim', 'no'], ['in_bom', 'no' if power or not bom else 'yes'], ['on_board', 'yes' if board else 'no'], ['dnp', 'no'],
              ['uuid', q(uid())], prop('Reference', ref, *rpos, hide=power, j=just),
              prop('Value', value, *vpos, hide=not show_value, j=just), prop('Footprint', fp, 0, 0, True), prop('Datasheet', '', 0, 0, True),
              prop('Description', note, 0, 0, True)]
@@ -217,7 +217,7 @@ def place(libid, ref, value, x, y, rot=0, mirror=False, fp='', rpos=None, vpos=N
         inst.append(['pin', q(num), ['uuid', q(uid())]])
     inst.append(['instances', ['project', q(PROJECT), ['path', q('/' + ROOT), ['reference', q(ref)], ['unit', '1']]]])
     body.append(inst)
-    if not power:
+    if not power and bom:
         BOM.append((ref, value, fp, note, board))
     return o
 
@@ -301,7 +301,7 @@ exec(open(os.path.join(HERE, 'circuit.py'), encoding='utf8').read())
 # ---------------------------------------------------------------- write files
 os.makedirs(OUT, exist_ok=True)
 libsyms = ['lib_symbols'] + list(used.values())
-sch = ['kicad_sch', ['version', '20250114'], ['generator', q('logger_script')], ['generator_version', q('1.0')], ['uuid', q(ROOT)], ['paper', q('A3')],
+sch = ['kicad_sch', ['version', '20250114'], ['generator', q('logger_script')], ['generator_version', q('1.0')], ['uuid', q(ROOT)], ['paper', q('User'), '533.4', '297'],
        ['title_block', ['title', q('Static Test Stand Data Logger')], ['date', q(DATE)], ['rev', q(REV)], ['company', q('David Steeman')],
         ['comment', '1', q('Carrier board for modules. See StaticTeststandController_FSD_v3.1.md')]],
        libsyms] + body + [['sheet_instances', ['path', q('/'), ['page', q('1')]]], ['embedded_fonts', 'no']]

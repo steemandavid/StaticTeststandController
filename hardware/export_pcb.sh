@@ -9,7 +9,7 @@ for s in F B; do
   pdftoppm -r 300 -png -singlefile $T/$s.pdf $T/$s; convert $T/$s.png -trim +repage $T/$s.png
 done
 mv $T/F.png logger_pcb_front_copper.png; mv $T/B.png logger_pcb_back_copper.png
-kicad-cli pcb render --side top -w 2200 --height 1700 --zoom .95 -o logger_pcb_3d.png logger.kicad_pcb >/dev/null
+kicad-cli pcb render --side top -w 2000 --height 2000 --zoom .95 -o logger_pcb_3d.png logger.kicad_pcb >/dev/null
 # 1:1 paper print with rulers
 kicad-cli pcb export pdf --mode-single --black-and-white -l F.Mask,F.Silkscreen,Edge.Cuts -o $T/p.pdf logger.kicad_pcb >/dev/null
 gs -q -o logger_print_1to1.pdf -sDEVICE=pdfwrite ../print_ruler.ps $T/p.pdf

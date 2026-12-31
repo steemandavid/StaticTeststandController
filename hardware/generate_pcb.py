@@ -6,13 +6,14 @@ Run export.sh first. Coordinates in mm, origin top left."""
 import json, math, os, re, sys
 import pcbnew
 import modules3d
+from testpoints import POINTS
 from pcbnew import F_Cu, B_Cu, F_SilkS, F_CrtYd, F_Fab, Edge_Cuts, VECTOR2I, FromMM, ToMM
 
 HERE = os.path.dirname(os.path.abspath(__file__)); OUT = HERE + '/logger'
 PCB = OUT + '/logger.kicad_pcb'
 WORK = os.environ.get('WORK', '/tmp'); DSN, SES = WORK + '/logger.dsn', WORK + '/logger.ses'
-# Hammond 1455T1601 with the extrusion sawn to 120 mm: slots 160.48 +/-1.2 apart, board 1 mm shorter than the extrusion. RAIL = side strips without copper or parts
-W, H, RAIL = 159.2, 119, 3.2
+# Hammond 1455T1601, extrusion 160 mm: slots 160.48 +/-1.2 apart, board 1 mm shorter than the extrusion. RAIL = side strips without copper or parts
+W, H, RAIL = 159.2, 159, 3.2
 V = lambda x, y: VECTOR2I(FromMM(x), FromMM(y))
 
 # ------------------------------------------------------------------ module footprints
@@ -65,48 +66,54 @@ MODULES = {
 # Phoenix MSTBA 2,5/n-G-5,08: body from 2 mm behind to 10 mm in front of the pin row, closed ends 3.54 mm outside the outer pins
 for n in (2, 3, 5):
     k = f'MSTBA-5.08-{n}P'; e = 5.08 * (n - 1) + 3.54; MODULES[k] = module(k, [(i + 1, 5.08 * i, 0, 2.4, 1.6, i == 0, {'slot': 1.2, 'round': True}) for i in range(n)], (-3.54, -2, e, 10), silk=(-3.54, 2.1, e, 10), descr=f'Pluggable terminal header, right angle, {n} poles, Phoenix MSTBA 2,5/{n}-G-5,08')
+# test point: pad with a hole for a probe tip or a pin, 2.54 mm apart
+_t = pcbnew.FOOTPRINT(None); _t.SetFPID(pcbnew.LIB_ID('logger', 'TestPoint')); _t.SetLibDescription('Test point, 1.8 mm pad, 1.0 mm hole')
+_t.SetAttributes(pcbnew.FP_THROUGH_HOLE | pcbnew.FP_EXCLUDE_FROM_BOM | pcbnew.FP_EXCLUDE_FROM_POS_FILES)
+pad(_t, 1, 0, 0, 1.8, 1.0); rect(_t, -1.2, -1.2, 1.2, 1.2, F_CrtYd, .05); _t.Value().SetLayer(F_Fab); MODULES['TestPoint'] = _t
 # rotated placement keeps local coordinates
 
 # ------------------------------------------------------------------ placement: ref -> x, y, rotation
 # Front half mirrored about the centre line x = CX. Back edge, left to right (also as seen from outside): load cell, pressure, break wires 1-4, temperature, igniter tap, RLC.
 CX = W / 2
 RX, TAP, TC = 145.9, 126.06, 110.93     # centre of the RLC socket, pin 1 of the igniter tap and of the thermocouple terminal
+BE, FILT = H - 8.6, 112                # pin row of the back edge terminals; centre of the ADC module
 BWX = [58.12 + 12.56 * i for i in range(4)]   # pin 1 of the break wire terminals, bodies 0.4 mm apart
 P = {
-    # centre column; ADC a quarter turn, AIN row towards the centre
-    'U6': (CX, 28.5, 180), 'J5': (RX, 107.4, 0), 'U7': (32.7, 79.4, 90),
+    # ADC: AIN row at the left, digital pins towards the ESP32
+    'U6': (CX, 28.5, 180), 'J5': (RX, H - 11.6, 0), 'U7': (33, FILT, 270),
     # converter pair
-    'U1': (33, 47, 90), 'U2': (W - 33, 47, 90),
+    'U1': (33, 54, 90), 'U2': (W - 33, 54, 90),
     # front edge: battery, switch, buzzer, status LED | clock LED, SD card, antenna (panel only)
     'J1': (17.5, 12, 0), 'SW1': (31, 2.5, 0), 'BZ1': (42.2, 10, 0), 'D16': (CX - 22, 1.4, 0), 'D15': (CX + 22 + 1.27, 4.1, 180), 'U8': (113.95, 14.8, 90),
     'C25': (CX - 22, 5, 0), 'R33': (CX - 22, 7.8, 0), 'R32': (CX + 22, 7.8, 0),
     # power entry
-    'F1': (12.5, 20.2, 0), 'D2': (22, 20.1, 90), 'Q2': (29.5, 21.4, 90), 'D1': (35, 21.4, 90), 'R28': (29.5, 25.4, 0), 'C1': (17, 28.6, 0),
-    'R1': (7.5, 24.4, 90), 'R2': (7.5, 28.9, 90), 'C2': (10.5, 28.9, 90), 'C3': (44, 29.2, 0), 'C4': (53, 29, 90),
-    'D13': (54.6, 15.4, 90), 'Q1': (58.8, 15.4, 180), 'R24': (62.9, 15.4, 90),
-    # 5 V for the ADC
-    'U4': (47, 20.8, 0), 'C6': (38.8, 20.8, 90), 'C7': (54.5, 22.2, 90),
+    'F1': (12.5, 20.2, 0), 'D2': (22, 20.1, 90), 'Q2': (29.5, 21.4, 90), 'D1': (35, 21.4, 90), 'R28': (29.5, 25.4, 0), 'C1': (17, 34, 0),
+    'R1': (7.5, 24.4, 90), 'R2': (7.5, 28.9, 90), 'C2': (10.5, 28.9, 90), 'C3': (44, 34, 0), 'C4': (53, 34, 90),
+    'D13': (54.6, 15.4, 90), 'Q1': (58.8, 15.4, 180), 'R24': (62.9, 15.4, 90), 'R35': (60.6, 18.7, 0),
+    # 5 V for the ADC, with capacitors at the 5 V pin under the module
+    'U4': (47, 83, 0), 'C6': (38.8, 83, 90), 'C7': (54.5, 84.4, 90), 'C29': (54.4, FILT - 7.6, 270), 'C28': (51.8, FILT - 7.6, 270),
     # clock
-    'U9': (112, 25.5, 0), 'C23': (112, 21.1, 0), 'C24': (112, 29.9, 0), 'R29': (119, 25.5, 90), 'R30': (121.5, 25.5, 90), 'R31': (124, 25.5, 90), 'BT1': (142.6, 28.75, 90),
+    'U9': (113, 30, 0), 'C23': (113, 25.6, 0), 'C24': (113, 34.4, 0), 'R29': (120, 30, 90), 'R30': (122.5, 30, 90), 'R31': (125, 30, 90), 'BT1': (142.6, 28.75, 90),
     # 24 V loop limiter and load cell supply
-    'R3': (69.4, 90, 90), 'U3': (74, 90, 0), 'C5': (78.8, 90, 90), 'C8': (88.4, 90, 90), 'U5': (93, 90, 0), 'C9': (97.7, 90, 90),
+    'R3': (77.4, 100, 90), 'U3': (82, 100, 0), 'C5': (86.8, 100, 90), 'C8': (14.4, 83, 90), 'U5': (19, 83, 0), 'C9': (23.7, 83, 90),
     # sensors
-    'J2': (7.54, 110.4, 0), 'J3': (37.91, 110.4, 0), 'J4': (90, 65, 0),
-    'R10': (CX + 5, 35, 0), 'R11': (CX + 5, 12, 0), 'R12': (CX + 5, 19.5, 0), 'C15': (CX + 5, 52.5, 0),
+    'J2': (7.54, BE, 0), 'J3': (37.91, BE, 0), 'J4': (7.6, 133.5, 90),
+    'R10': (CX + 5, 35, 0), 'R11': (CX + 5, 12, 0), 'C30': (114.9, 17.7, 0), 'C15': (115.4, 20.6, 0), 'R12': (119.4, 17.7, 0),   # at the SD card
     # thermocouple converter next to its terminal, so both have the same temperature
-    'J14': (TC, 110.4, 0), 'U13': (112.5, 99.3, 90), 'C27': (113.4, 104.4, 0), 'C26': (117, 101.5, 90), 'R34': (107.6, 99.3, 90),
+    'J14': (TC, BE, 0), 'U13': (112.5, BE - 11.1, 90), 'C27': (113.4, BE - 6, 0), 'C26': (117, BE - 8.9, 90), 'R34': (107.6, BE - 11.1, 90),
     # launch controller: RLC in the corner, igniter tap next to it
-    'U10': (RX + 4.8, 91, 90), 'U11': (RX - 5.2, 91, 90), 'D6': (RX + 4.8, 101, 0), 'D7': (RX - 5.2, 101, 0),
-    'R14': (RX - 11.2, 86, 90), 'C17': (RX - 14, 86, 90), 'R13': (149, 80.8, 90), 'C16': (151.8, 80.8, 90),
-    'U12': (TAP + 1.4, 97.6, 90), 'D8': (TAP + 1.4, 105, 0), 'D14': (TAP - 2.9, 105.3, 90), 'J13': (TAP, 110.4, 0), 'R15': (TAP - 4.4, 91.4, 90), 'C18': (TAP + 7, 91.4, 90),
+    'U10': (RX + 4.8, 131, 90), 'U11': (RX - 5.2, 131, 90), 'D6': (RX + 4.8, 141, 0), 'D7': (RX - 5.2, 141, 0),
+    'R14': (RX - 11.2, 126, 90), 'C17': (RX - 14, 126, 90), 'R13': (149, 120.8, 90), 'C16': (151.8, 120.8, 90),
+    'U12': (TAP + 1.4, 137.6, 90), 'D8': (TAP + 1.4, 145, 0), 'D14': (TAP - 2.9, 145.3, 90), 'J13': (TAP, 150.4, 0), 'R15': (TAP - 4.4, 131.4, 90), 'C18': (TAP + 7, 131.4, 90),
 }
-# input filters next to the AIN row: pressure above, load cell below
-for r, (x, y, a) in {'R4': (63, 80.8, 90), 'R5': (70.3, 80.8, 90), 'C10': (66.6, 76, 0), 'C12': (62, 76, 90), 'C11': (71.5, 76, 90), 'D3': (58.5, 76.3, 0), 'D4': (75.3, 76.3, 0)}.items(): P[r] = (x + 8, y, a)
-for r, (x, y, a) in {'R8': (89.5, 70.9, 90), 'R9': (86.5, 70.9, 90), 'C14': (83.8, 70.9, 90), 'D5': (80.3, 70.7, 0), 'R6': (81, 66, 90), 'R7': (84, 66, 90), 'C13': (87, 66, 90)}.items(): P[r] = (x - 11.5, y, a)
+# input filters under the analogue half of the ADC module, beside its AIN row: load cell, pressure, excitation
+for r, (x, y, a) in {'C10': (12.5, -7.6, 270), 'C12': (15.6, -10.6, 270), 'C11': (15.6, -4.6, 270), 'D3': (19.4, -10.3, 180), 'D4': (19.4, -4.9, 180), 'R4': (24.4, -9.4, 180), 'R5': (24.4, -5.8, 180),
+                     'C14': (12.5, .4, 270), 'D5': (16.6, .2, 180), 'R9': (21.6, -.7, 180), 'R8': (25.6, .8, 270), 'C13': (12.5, 6.6, 270), 'R7': (15.4, 6.6, 270), 'R6': (18.3, 6.6, 90)}.items(): P[r] = (x, FILT + y, a)
+for t in POINTS: P[t[0]] = (t[3], t[4], 0)
 for x, j, rp, rs, c, d in zip(BWX, ('J7', 'J8', 'J9', 'J10'), ('R16', 'R18', 'R20', 'R22'), ('R17', 'R19', 'R21', 'R23'), ('C19', 'C20', 'C21', 'C22'), ('D9', 'D10', 'D11', 'D12')):
-    P[j] = (x, 110.4, 0); x -= 1; P[rp] = (x - 1, 102.1, 90); P[rs] = (x + 1.6, 102.1, 90); P[c] = (x + 4.3, 102.1, 90); P[d] = (x + 8.1, 102.1, 90)
+    P[j] = (x, BE, 0); x -= 1; P[rp] = (x - 1, BE - 8.3, 90); P[rs] = (x + 1.6, BE - 8.3, 90); P[c] = (x + 4.3, BE - 8.3, 90); P[d] = (x + 8.1, BE - 8.3, 90)
 
-ISO_PARTS = [(RX - 12.6, 88.3, W, H), (TAP - 6.6, 94.2, TAP + 8.4, H)]  # freerouting ignores concave areas
+ISO_PARTS = [(RX - 12.6, H - 30.7, W, H), (TAP - 6.6, H - 24.8, TAP + 8.4, H)]  # freerouting ignores concave areas
 ISO_NETS = ['RLC_TRIG+', 'RLC_COM', 'RLC_ARM+', 'IGN_TAP+', 'IGN_TAP-', 'IGN_LED+']
 # hand-routed isolated nets: net, layer, points
 SHELL = 'unconnected-(J5-SHELL-PadSH)'
@@ -123,8 +130,8 @@ ISO_TRACKS = [
 ]
 ISO_VIA = [('RLC_COM', 135.65, 143)]
 
-ISO_TRACKS = [(n, l, [(x + (RX - 129.2 if n.startswith('RLC') or n == SHELL else TAP - 146.6), y - 40) for x, y in p]) for n, l, p in ISO_TRACKS]   # drawn for RLC at (129.2, 147.4), tap at (146.6, 150.4)
-ISO_VIA = [(n, x + RX - 129.2, y - 40) for n, x, y in ISO_VIA]
+ISO_TRACKS = [(n, l, [(x + (RX - 129.2 if n.startswith('RLC') or n == SHELL else TAP - 146.6), y - 160 + H + 1) for x, y in p]) for n, l, p in ISO_TRACKS]   # drawn for RLC at (129.2, 147.4), tap at (146.6, 150.4)
+ISO_VIA = [(n, x + RX - 129.2, y - 160 + H + 1) for n, x, y in ISO_VIA]
 
 POWER = ['+BATT', '+5V', 'Net-(J1-Pin_2)', 'Net-(SW1-A)', 'Net-(SW1-B)', 'Net-(Q2-D)']
 MEDIUM = ['+3V3', '+5VA', '+24V', 'EXC+', 'LOOP+', 'Net-(U3-VO)', 'Net-(BZ1--)']
@@ -184,6 +191,7 @@ def place():
         if ref in modules3d.EXTRA: model(fp, modules3d.EXTRA[ref])
         b.Add(fp); x, y, r = P[ref]; fp.SetPosition(V(x, y)); fp.SetOrientationDegrees(r)
         fp.Reference().SetTextSize(V(.8, .8)); fp.Reference().SetTextThickness(FromMM(.15))
+        if ref.startswith('TP'): fp.Reference().SetVisible(False)
         for p in fp.Pads():
             if (ref, p.GetNumber()) in nets: p.SetNet(b.FindNet(nets[ref, p.GetNumber()]))
     missing = set(P) - set(comps); assert not missing, missing
@@ -194,6 +202,13 @@ def place():
     for l in (F_Cu, B_Cu):
         z = pcbnew.ZONE(b); z.SetLayer(l); z.SetNet(b.FindNet('GND')); z.SetLocalClearance(FromMM(.3)); z.SetMinThickness(FromMM(.25)); z.SetThermalReliefGap(FromMM(.3)); z.SetThermalReliefSpokeWidth(FromMM(.5)); z.SetIslandRemovalMode(pcbnew.ISLAND_REMOVAL_MODE_ALWAYS)
         z.AddPolygon(pcbnew.VECTOR_VECTOR2I([V(RAIL, .5), V(W - RAIL, .5), V(W - RAIL, H - .5), V(RAIL, H - .5)])); b.Add(z)
+    # cooling: the tab of the current limiter gets its own copper, the tabs of the 5 V regulators connect to the GND planes without thermal gaps
+    z = pcbnew.ZONE(b); z.SetLayer(F_Cu); z.SetNet(b.FindNet('Net-(U3-VO)')); z.SetAssignedPriority(1); z.SetLocalClearance(FromMM(.3)); z.SetMinThickness(FromMM(.25)); z.SetPadConnection(pcbnew.ZONE_CONNECTION_FULL); z.SetZoneName('U3_COOLING')
+    x, y = P['U3'][:2]; z.AddPolygon(pcbnew.VECTOR_VECTOR2I([V(x + a, y + c) for a, c in ((-1, -1), (2.6, -1), (2.6, 2.6), (9, 2.6), (9, 7.2), (-8, 7.2), (-8, 2.6), (-1, 2.6))])); b.Add(z)
+    neck(b)
+    for r in ('U4', 'U5'):
+        for p in b.FindFootprintByReference(r).Pads():
+            if p.GetNumber() == '2': p.SetLocalZoneConnection(pcbnew.ZONE_CONNECTION_FULL)
     silk(b)
     for x1, y1, x2, y2 in ISO_PARTS: area(b, [(x1, y1), (x2, y1), (x2, y2), (x1, y2)], True, 'ISOLATED')
     for n, x in (('RAIL_LEFT', 0), ('RAIL_RIGHT', W - RAIL)): area(b, [(x, 0), (x + RAIL, 0), (x + RAIL, H), (x, H)], True, n)
@@ -214,17 +229,20 @@ def place():
 
 def silk(b):
     for s, x, y, *k in SILK: text(b, s, x, y, *k)
-    art(b, W - 42 - 11 * 1.6, 81, 1.6)
+    art(b, W - 42 - 11 * 1.6, 96, 1.6)
 
 
-SILK = [('STATIC TEST STAND LOGGER', W - 45, 84.2, 1.6), ('2027  www.steeman.be', W - 42, 86.8, 1.2), ('REV. N', 103, 86.8, 1.0), ('Hammond 1455T1601, cut to 120 mm', 154, 74, .9, 90), ('BATTERY 3S', 17.5, 15.7, 1.0), ('POWER', 31, 18, .9),
-        ('FRONT', 107.2, 2, .9), ('BACK', 32.9, 116, 1.0, 90), ('STATUS', 57.6, 10.4, .9), ('CLOCK', 101.6, 10.4, .9),
-        ('LM2596HVS: SET TO 5.0 V', 33, 41, 1.4), ('IN', 14.3, 47, 1.2), ('5 V OUT', 51, 47, 1.2), ('BUCKBOOST02: SET TO 24 V', 126.2, 41, 1.4), ('IN', 107.5, 47, 1.2), ('24 V OUT', 144.2, 47, 1.2),
-        ('ADS1256', 32.7, 74, 1.4), ('ESP32-S3', CX, 25, 1.4), ('USB', CX, 2.5, 1.2), ('SD CARD', 120.3, 6, 1.2), ('ISOLATED', RX - .2, 96, 1.0, 90),
-        ('24 V LOOP, 27 mA', 74, 86, .9), ('LOAD CELL 5 V', 93, 86, .9)]
-SILK += [(s, P['J2'][0] + 5.08 * i, 106.8, .9) for i, s in enumerate(('E+', 'E-', 'S+', 'S-', 'SH'))] + [(s, P['J3'][0] + 5.08 * i, 106.8, .9) for i, s in enumerate(('+24V', 'SIG', 'SH'))]
-SILK += [('LOAD CELL', P['J2'][0] + 10.16, 104.6, 1.0), ('PRESSURE', P['J3'][0] + 5.08, 104.6, 1.0), ('IGN TAP', TAP + 7.2, 102.3, .9, 90), ('RLC', RX, 102.2, 1.0), ('+', TAP, 106.7, .8), ('-', TAP + 5.6, 106.7, .8), ('TEMP K', 112.5, 92.6, 1.0), ('+', TC, 106.7, .8), ('-', TC + 5.08, 106.7, .8)]
-SILK += [(s, 92.2, 65 + 2.54 * i, .8, 0, 1) for i, s in enumerate(('A4', 'A5', 'A6', 'A7', 'GND'))] + [(f'BW{i + 1}', P[f'J{7 + i}'][0] + 2.54, 98.4, 1.0) for i in range(4)]
+SILK = [('STATIC TEST STAND LOGGER', W - 42, 100, 1.6), ('2027  www.steeman.be', W - 40, 103, 1.2), ('REV. O', 105, 103, 1.0), ('Hammond 1455T1601, 160 mm', 154, 95, .9, 90), ('BATTERY 3S', 17.5, 15.7, 1.0), ('POWER', 31, 18, .9),
+        ('FRONT', 107.2, 2, .9), ('BACK', 32.9, H - 3, 1.0, 90), ('STATUS', 57.6, 10.4, .9), ('CLOCK', 101.6, 10.4, .9),
+        ('LM2596HVS: SET TO 5.0 V', 33, 48, 1.4), ('IN', 14.3, 54, 1.2), ('5 V OUT', 51, 54, 1.2), ('BUCKBOOST02: SET TO 24 V', 126.2, 48, 1.4), ('IN', 107.5, 54, 1.2), ('24 V OUT', 144.2, 54, 1.2),
+        ('ADS1256', 41, 122, 1.4), ('ANALOG FILTERS', 18, 125.5, .9), ('ESP32-S3', CX, 25, 1.4), ('USB', CX, 2.5, 1.2), ('SD CARD', 120.3, 6, 1.2), ('ISOLATED', RX - .2, H - 23, 1.0, 90),
+        ('24 V LOOP, 27 mA', 82, 95.8, .9), ('LOAD CELL 5 V', 19, 78, .9), ('ADC 5 V', 47, 76.6, .9)]
+SILK += [(s, P['J2'][0] + 5.08 * i, H - 12.2, .9) for i, s in enumerate(('E+', 'E-', 'S+', 'S-', 'SH'))] + [(s, P['J3'][0] + 5.08 * i, H - 12.2, .9) for i, s in enumerate(('+24V', 'SIG', 'SH'))]
+SILK += [('LOAD CELL', P['J2'][0] + 10.16, H - 14.4, 1.0), ('PRESSURE', P['J3'][0] + 5.08, H - 14.4, 1.0), ('IGN TAP', TAP + 7.2, H - 16.7, .9, 90), ('RLC', RX, H - 16.8, 1.0), ('+', TAP, H - 12.3, .8), ('-', TAP + 5.6, H - 12.3, .8), ('TEMP K', 112.5, H - 26.4, 1.0), ('+', TC, H - 12.3, .8), ('-', TC + 5.08, H - 12.3, .8)]
+SILK += [(s, P['J4'][0] + 2.54 * i, 136.1, .8) for i, s in enumerate(('A4', 'A5', 'A6', 'A7', 'G'))] + [(f'BW{i + 1}', P[f'J{7 + i}'][0] + 2.54, H - 20.6, 1.0) for i in range(4)]
+
+for _r, _s, _net, _x, _y, _d, _g in POINTS: SILK.append((_s, _x + 1.6, _y, .8, 0, 1) if _d == 'down' else (_s, _x, _y + 1.6, .8, 90, 2))
+SILK += [('POWER', 64, 68, .8), ('ADC', 66, 106.2, .8), ('RTC', 104, 26.4, .8), ('ESP32', 81.9, 66, .8), ('LOGIC', 113.3, 121, .8), ('SENSORS', 29.4, 131.5, .8)]
 
 
 def art(b, x0, y0, k=1.0, layer=F_SilkS):
@@ -273,6 +291,11 @@ def iso(b):
     for n, x, y in ISO_VIA: via(b, n, x, y, .8, .4)
 
 
+def neck(b):
+    """wide copper from the tab of U3 to its cooling area, placed before routing so that no track cuts it off"""
+    x, y = P['U3'][:2]; track(b, 'Net-(U3-VO)', F_Cu, [(x + .8, y), (x + .8, y + 4.6)], 2.4)
+
+
 def via(b, n, x, y, d=.7, h=.35):
     v = pcbnew.PCB_VIA(b); v.SetPosition(V(x, y)); v.SetWidth(FromMM(d)); v.SetDrill(FromMM(h)); v.SetNet(b.FindNet(n)); v.SetLocked(True); b.Add(v)
 
@@ -290,6 +313,14 @@ def stitch(b):
                 if i.IsOnLayer(l) and i.GetEffectiveShape(l).Collide(s, FromMM(.28)): return False
         return True
     n = 0
+    for r in ('U4', 'U5'):   # heat to the back plane: vias close together around the tab
+        q = max((p for p in b.FindFootprintByReference(r).Pads() if p.GetNumber() == '2'), key=lambda p: p.GetBoundingBox().GetWidth()).GetBoundingBox(); l, t, rr, d = [ToMM(v) for v in (q.GetLeft(), q.GetTop(), q.GetRight(), q.GetBottom())]
+        for m in (.75, 1.75):
+            for i in range(int((rr - l + 2 * m) / .2) + 1):
+                for j in range(int((d - t + 2 * m) / .2) + 1):
+                    x, y = l - m + .2 * i, t - m + .2 * j
+                    if (x < l - m + .1 or x > rr + m - .1 or y < t - m + .1 or y > d + m - .1) and ok(x, y, .99): via(b, 'GND', x, y); done.append((x, y)); n += 1
+    print(n, 'cooling vias')
     for f in b.Footprints():
         for p in f.Pads():
             if p.GetNetname() == 'GND' and p.GetAttribute() == pcbnew.PAD_ATTRIB_SMD:
@@ -324,8 +355,13 @@ def clean(b):
 
 def finish():
     b = pcbnew.LoadBoard(PCB); assert pcbnew.ImportSpecctraSES(b, SES)
-    clean(b); iso(b); stitch(b); tidy_refs(b)
-    pcbnew.ZONE_FILLER(b).Fill(b.Zones()); pcbnew.SaveBoard(PCB, b)
+    clean(b); iso(b)
+    if not any(t.GetNetname() == 'Net-(U3-VO)' and t.GetWidth() > FromMM(2) for t in b.GetTracks()): neck(b)
+    stitch(b); tidy_refs(b)
+    pcbnew.ZONE_FILLER(b).Fill(b.Zones()); gnd = [z for z in b.Zones() if not z.GetIsRuleArea() and z.GetNetname() == 'GND']
+    lone = [t for t in b.GetTracks() if t.GetClass() == 'PCB_VIA' and t.GetNetname() == 'GND' and not any(z.HitTestFilledArea(z.GetFirstLayer(), t.GetPosition()) for z in gnd)]   # vias in a pocket without GND copper
+    for t in lone: b.Delete(t)
+    print(len(lone), 'loose GND vias removed'); pcbnew.ZONE_FILLER(b).Fill(b.Zones()); pcbnew.SaveBoard(PCB, b)
 
 
 if __name__ == '__main__': {'place': place, 'finish': finish}[sys.argv[1]]()

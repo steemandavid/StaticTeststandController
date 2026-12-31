@@ -2,7 +2,7 @@
 	(version "E")
 	(design
 		(source "/home/john/claudecode/projects/StaticTeststandController/hardware/logger/logger.kicad_sch")
-		(date "2026-12-31T07:55:42")
+		(date "2026-12-31T12:40:13")
 		(tool "Eeschema 10.0.9-10.0.9~ubuntu24.04.1")
 		(sheet
 			(number "1")
@@ -11,7 +11,7 @@
 			(title_block
 				(title "Static Test Stand Data Logger")
 				(company "David Steeman")
-				(rev "N")
+				(rev "O")
 				(date "2026-12-31")
 				(source "logger.kicad_sch")
 				(comment
@@ -89,7 +89,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "0036ec03-ff1e-54b2-9be9-cac655dd0e8b")
+			(tstamps "bb3145ff-5db1-579f-84c8-7e411520a54e")
 			(units
 				(unit
 					(name "A")
@@ -143,7 +143,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "7c3cd7ce-4a70-5dc0-b6b5-d0b71c4e1713")
+			(tstamps "3bd71149-90ec-5265-b17f-1eff0ba416ad")
 			(units
 				(unit
 					(name "A")
@@ -683,7 +683,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "e6344a69-d05f-5111-8a61-c32a6f822c71")
+			(tstamps "d40f6608-24ce-54cb-93a5-224e3e79dfc1")
 			(units
 				(unit
 					(name "A")
@@ -737,7 +737,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "6ac8c2dc-0bf4-5d0d-a18f-1216c90233ee")
+			(tstamps "1a7668ec-1a14-57e4-a385-d1080220515d")
 			(units
 				(unit
 					(name "A")
@@ -791,7 +791,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "3029e3fa-98b5-58d8-bbe8-acb6c4ded2a2")
+			(tstamps "137ce08d-349e-5f5f-9550-df179f81f803")
 			(units
 				(unit
 					(name "A")
@@ -845,7 +845,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "0414a010-954a-52a1-bcd1-d5f51770511b")
+			(tstamps "ef2f9d91-23b1-53d8-888f-ed3e9a4bb001")
 			(units
 				(unit
 					(name "A")
@@ -899,7 +899,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "1b80af86-741d-5b65-990e-636068afbd70")
+			(tstamps "3c47c5c0-bd31-5c47-9b1e-87a53e0ef02d")
 			(units
 				(unit
 					(name "A")
@@ -953,7 +953,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "887dc5e6-d09d-5543-99e2-15f37efbf7cb")
+			(tstamps "1742dc4b-312c-530d-89f7-c9799627bb5c")
 			(units
 				(unit
 					(name "A")
@@ -1007,7 +1007,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "533b6cfd-e61e-5ed0-a3ea-5cf3ba189810")
+			(tstamps "1d427bf3-e17b-593a-b887-db373b266f39")
 			(units
 				(unit
 					(name "A")
@@ -1061,7 +1061,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "b6c30b7f-d2e2-5d1b-8698-401fd6720aab")
+			(tstamps "094319bf-ef07-57a5-97e5-16becaefcaa6")
 			(units
 				(unit
 					(name "A")
@@ -1115,7 +1115,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "548851cb-5fe2-5898-8f09-02bba00cd79f")
+			(tstamps "1cda7a96-a00c-527c-bdbd-005080289146")
 			(units
 				(unit
 					(name "A")
@@ -1169,7 +1169,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "44826d9e-8fc5-5b11-8ea0-0829a1bea5d6")
+			(tstamps "9190f378-934c-5480-9b8e-61df18a7cf89")
 			(units
 				(unit
 					(name "A")
@@ -1223,7 +1223,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "cc6627b0-3f29-565d-be99-d730e3c0b21a")
+			(tstamps "3ac7306f-04f7-516c-9f94-d76357c50ce8")
 			(units
 				(unit
 					(name "A")
@@ -1277,7 +1277,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "b3b4a95a-4e18-542a-874d-8afb5b67b638")
+			(tstamps "9d9dc07a-2c70-5deb-87a5-cf088473aaef")
 			(units
 				(unit
 					(name "A")
@@ -1331,7 +1331,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "58ee59cc-f5ff-566e-99f7-a4ba8e42dc25")
+			(tstamps "69cc4bcd-d1ae-53bd-8f48-156dfe9259ee")
 			(units
 				(unit
 					(name "A")
@@ -1385,7 +1385,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "3d1576ea-c251-5d56-ad55-5c47177d292b")
+			(tstamps "12c8f236-128c-5ff2-9e45-9ce9524760a7")
 			(units
 				(unit
 					(name "A")
@@ -1439,7 +1439,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "e26718e6-056d-586b-9567-b79a297b5953")
+			(tstamps "6f3da216-a1e5-563a-be2a-34b915b7761e")
 			(units
 				(unit
 					(name "A")
@@ -1493,7 +1493,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "6565cbb1-3f72-5032-afa0-bde447b699b9")
+			(tstamps "68695246-77a6-51ea-b9ae-879bbc6154a7")
 			(units
 				(unit
 					(name "A")
@@ -1547,7 +1547,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "e1439907-6077-577d-b28c-a2e7d160a18b")
+			(tstamps "34ec5ced-eb2e-5f99-9c1a-58b7e543c298")
 			(units
 				(unit
 					(name "A")
@@ -1601,7 +1601,169 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "7b62aa38-d177-57d4-9016-944368429d00")
+			(tstamps "46d0e8d9-ab8b-5159-8358-690f54f997d8")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C28")
+			(value "10u 10V")
+			(footprint "Capacitor_SMD:C_0805_2012Metric")
+			(fields
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0805_2012Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "Sheetname")
+				(value "logger")
+			)
+			(property
+				(name "Sheetfile")
+				(value "logger.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "5046fd47-f603-5e98-bacf-810db563104c")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C29")
+			(value "100n")
+			(footprint "Capacitor_SMD:C_0805_2012Metric")
+			(fields
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0805_2012Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "Sheetname")
+				(value "logger")
+			)
+			(property
+				(name "Sheetfile")
+				(value "logger.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "a663fe82-2736-5de3-b3ed-e7d9e10836fe")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "C30")
+			(value "100n")
+			(footprint "Capacitor_SMD:C_0805_2012Metric")
+			(fields
+				(field
+					(name "Footprint") "Capacitor_SMD:C_0805_2012Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Device")
+				(part "C")
+				(description "Unpolarized capacitor")
+			)
+			(property
+				(name "Sheetname")
+				(value "logger")
+			)
+			(property
+				(name "Sheetfile")
+				(value "logger.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "cap capacitor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "C_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "3aa6fe05-493e-5f16-86ee-45b1d6296e19")
 			(units
 				(unit
 					(name "A")
@@ -1763,7 +1925,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "d961914c-bb90-51f1-829d-0b81dbfe3257")
+			(tstamps "2ad37ab6-041f-5d43-947b-73322a459b38")
 			(units
 				(unit
 					(name "A")
@@ -1820,7 +1982,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "761b0bfe-7395-59d1-84b7-f573bb17c047")
+			(tstamps "2b5f35ab-f1f8-5190-98e3-d791f323c9dd")
 			(units
 				(unit
 					(name "A")
@@ -1877,7 +2039,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "296d3a55-1734-5a52-87fc-bc41fb7c8d2a")
+			(tstamps "b17b29c6-64c8-5743-bb6b-ed469d765a09")
 			(units
 				(unit
 					(name "A")
@@ -1934,7 +2096,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "7ca40322-dcf4-5a69-bffb-76843f9bdea3")
+			(tstamps "096fb126-e8d4-5ec6-ab40-9cc6a5b74227")
 			(units
 				(unit
 					(name "A")
@@ -1988,7 +2150,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "10274988-143d-575e-89aa-b4a894534515")
+			(tstamps "c7b57206-ec17-51e7-913a-716a7e4fadee")
 			(units
 				(unit
 					(name "A")
@@ -2042,7 +2204,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "e140f867-4a75-50f2-a129-2c400df38145")
+			(tstamps "dafe6e3d-3f3a-5b38-9d89-9428752b94cc")
 			(units
 				(unit
 					(name "A")
@@ -2096,7 +2258,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "f30cfa6d-6d32-59df-8eb9-fd1c86525ba9")
+			(tstamps "b9f2e72a-2e91-5ee4-a88b-cc1cc6c29c27")
 			(units
 				(unit
 					(name "A")
@@ -2153,7 +2315,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "8f460e32-6a84-5a05-91c8-b01988b71046")
+			(tstamps "938011c1-abe4-5872-ac69-fbf955238d06")
 			(units
 				(unit
 					(name "A")
@@ -2210,7 +2372,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "27a34302-8b02-5ce0-bd53-ac74c1c15dbc")
+			(tstamps "b8754981-cdac-596f-a726-66a4859f3ab8")
 			(units
 				(unit
 					(name "A")
@@ -2267,7 +2429,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "c4545c7a-ef4d-5568-809c-26c4922ecda0")
+			(tstamps "64fda8c5-3402-5b3a-a6bd-efab76aef513")
 			(units
 				(unit
 					(name "A")
@@ -2324,7 +2486,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "055aa7c6-12f2-5acf-b740-f687b47229c3")
+			(tstamps "c8f46b15-afcc-5093-8f6c-fe94f3bf44b4")
 			(units
 				(unit
 					(name "A")
@@ -2378,7 +2540,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "08df68c2-2172-50c0-8ac0-487909533da9")
+			(tstamps "ed9c7284-601b-5713-9079-346c6e659d17")
 			(units
 				(unit
 					(name "A")
@@ -2432,7 +2594,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "ca7da45d-20d6-5488-be63-21f24155c17e")
+			(tstamps "f4e5f24a-663e-5692-87a7-fcb0d5bc2e6e")
 			(units
 				(unit
 					(name "A")
@@ -2478,7 +2640,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "8d8d034f-0b2e-5a61-a8c2-789013f8d109")
+			(tstamps "4aa3330d-1bfb-5d7c-b84c-1873ff34408f")
 			(units
 				(unit
 					(name "A")
@@ -2709,7 +2871,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "2f12c22b-f18d-5eca-ade3-ff1b5a757190")
+			(tstamps "24c5880a-b629-5eec-8af9-296b76cf108d")
 			(units
 				(unit
 					(name "A")
@@ -2766,7 +2928,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "d70d4b5f-ddd0-5626-a2f4-3cca9a6cc961")
+			(tstamps "76910b84-a0ed-512d-8b67-0f75586ab931")
 			(units
 				(unit
 					(name "A")
@@ -2821,7 +2983,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "964bbbac-628b-534a-95c2-593876e9bf70")
+			(tstamps "379aabe1-5aa9-516a-ba0d-121a6c16a0c3")
 			(units
 				(unit
 					(name "A")
@@ -2887,7 +3049,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "dafe6e3d-3f3a-5b38-9d89-9428752b94cc")
+			(tstamps "1e3a88a5-8363-5a8b-85fa-5857e5f5eab1")
 			(units
 				(unit
 					(name "A")
@@ -2941,7 +3103,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "492ada38-65bf-5c05-bc76-7531d7428808")
+			(tstamps "66b38986-32d4-5480-8694-d2b78081a6d3")
 			(units
 				(unit
 					(name "A")
@@ -2995,7 +3157,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "f82365b9-32d5-526c-afbb-9a4f9764ca4f")
+			(tstamps "07b6d1c5-b360-520a-a48d-843eade03beb")
 			(units
 				(unit
 					(name "A")
@@ -3049,7 +3211,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "4e3c64ef-70dc-5c9c-b6d4-6a97f188d826")
+			(tstamps "7c3cd7ce-4a70-5dc0-b6b5-d0b71c4e1713")
 			(units
 				(unit
 					(name "A")
@@ -3103,7 +3265,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "4aa3330d-1bfb-5d7c-b84c-1873ff34408f")
+			(tstamps "4bc4de18-4c68-5ca3-89b9-833c6528baf1")
 			(units
 				(unit
 					(name "A")
@@ -3157,7 +3319,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "586c1b87-1cf2-54d8-a055-1ef1e2314db9")
+			(tstamps "0fb6bd5a-ec24-52ef-97dd-d1914e4781b6")
 			(units
 				(unit
 					(name "A")
@@ -3207,7 +3369,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "8dee77ff-4262-51b3-9301-cdb0ca506546")
+			(tstamps "9fbfc88b-8f18-56fe-8278-b21c48d79074")
 			(units
 				(unit
 					(name "A")
@@ -3587,7 +3749,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "009b6d96-e266-5c8e-8a78-7fe978a04b83")
+			(tstamps "92ca208d-74d9-5b68-9bc3-7f3b8eb1559b")
 			(units
 				(unit
 					(name "A")
@@ -3641,7 +3803,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "c0ffc15d-cbf5-5805-9e3d-1cc4751cf9b9")
+			(tstamps "8a48ab44-0199-54db-a610-1dbde3f04cb4")
 			(units
 				(unit
 					(name "A")
@@ -3695,7 +3857,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "34b0448d-ea8a-58c8-baf4-6b20f88c3c9d")
+			(tstamps "2df11100-b576-5759-a849-2fab29b68865")
 			(units
 				(unit
 					(name "A")
@@ -3749,7 +3911,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "287698f0-6742-5093-8cc5-7b70d5d5f201")
+			(tstamps "22988cd5-91fa-5558-8077-81d196770d81")
 			(units
 				(unit
 					(name "A")
@@ -3803,7 +3965,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "76910b84-a0ed-512d-8b67-0f75586ab931")
+			(tstamps "2ad9b00b-fb65-59d3-b62b-1f9f29f0edff")
 			(units
 				(unit
 					(name "A")
@@ -3857,7 +4019,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "96abd9db-2f1c-54fd-9af6-510045ffb028")
+			(tstamps "900ebf2a-5d8d-5c4a-83a2-5d109bc60137")
 			(units
 				(unit
 					(name "A")
@@ -3911,7 +4073,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "ffd2c34b-4df9-5675-a1ab-402d34ee5a62")
+			(tstamps "05563738-2b9c-53b5-b213-cf1a19cf7a3b")
 			(units
 				(unit
 					(name "A")
@@ -3965,7 +4127,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "e5a869e7-5a94-5576-a0e5-36c8c5733fd2")
+			(tstamps "eca4e5ca-40f3-50ee-82c5-0584886a768d")
 			(units
 				(unit
 					(name "A")
@@ -4019,7 +4181,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "a8836aa6-2b99-5855-84fe-3d3ac28622d8")
+			(tstamps "6fa22b99-d28b-582e-bcbc-55ac92831284")
 			(units
 				(unit
 					(name "A")
@@ -4073,7 +4235,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "cca0250c-82b4-5af1-a5b0-e2a3b89a56b4")
+			(tstamps "4a5b2b5e-5526-54bf-93c3-6edd4a433ee9")
 			(units
 				(unit
 					(name "A")
@@ -4127,7 +4289,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "5817bb49-f675-5509-bc8a-651ff57762f8")
+			(tstamps "28a71d2b-2513-55f9-a224-ff02be421c59")
 			(units
 				(unit
 					(name "A")
@@ -4181,7 +4343,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "4b9d4795-9968-5d68-8be8-32faa1a93969")
+			(tstamps "2f3d6fde-3fd2-5c05-bb1a-851291a0bf7e")
 			(units
 				(unit
 					(name "A")
@@ -4235,7 +4397,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "9b383b09-8bae-5cb9-ba9e-00822876d06a")
+			(tstamps "925eb09d-ca56-52bf-a8cd-9e137fe3c52b")
 			(units
 				(unit
 					(name "A")
@@ -4289,7 +4451,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "d8ffed4a-c214-5f37-a0a8-4b604da87e7b")
+			(tstamps "eec86f27-c77c-5b0e-8c0f-cc650e1c86b1")
 			(units
 				(unit
 					(name "A")
@@ -4343,7 +4505,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "4dc3e9e7-a996-5d20-80bb-38052e626109")
+			(tstamps "34a94595-3e78-50da-837d-d5c831077370")
 			(units
 				(unit
 					(name "A")
@@ -4397,7 +4559,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "9f9d93ac-1bf1-5dbd-8ad1-1f72a52d344e")
+			(tstamps "39f62e6c-ee22-55f1-ad8e-271e2192103b")
 			(units
 				(unit
 					(name "A")
@@ -4451,7 +4613,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "a19c0604-5c7a-530d-a68b-4de07259e289")
+			(tstamps "5cfb32c7-0639-5e29-8ae6-58a6e3b358fb")
 			(units
 				(unit
 					(name "A")
@@ -4505,7 +4667,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "5e2ba8a0-d1dc-524c-8595-43c5afcb618a")
+			(tstamps "2df21dd2-6be9-5d2b-8277-551510963902")
 			(units
 				(unit
 					(name "A")
@@ -4559,7 +4721,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "48eb5cd0-d546-52c1-8811-14071ae5f2a6")
+			(tstamps "d1829c26-6a72-5c62-85fd-5ce4c6faf323")
 			(units
 				(unit
 					(name "A")
@@ -4667,7 +4829,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "a879bb97-50ec-5887-8943-29a1b2114ee3")
+			(tstamps "db81c61b-8eba-530f-938d-0d6c53bf8f85")
 			(units
 				(unit
 					(name "A")
@@ -4721,7 +4883,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "afa70585-ee94-5f75-ac69-a6de2172302f")
+			(tstamps "38f93126-5e8e-5f84-984e-446ffc02cfd0")
 			(units
 				(unit
 					(name "A")
@@ -4775,7 +4937,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "fa77d817-c6db-5518-a2ef-55220912e3ca")
+			(tstamps "c1561d32-762d-5a27-97f6-1b256c535be2")
 			(units
 				(unit
 					(name "A")
@@ -4829,7 +4991,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "af0e07ad-62a6-5772-9a0c-e33ab13c4dbe")
+			(tstamps "bbe8f2a3-86bf-5ceb-8518-65e563c4fc24")
 			(units
 				(unit
 					(name "A")
@@ -4883,7 +5045,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "70ed6544-5b06-5b29-a6ff-778c63db173f")
+			(tstamps "7ba3f358-809b-5cc2-9f59-4a682dd9a748")
 			(units
 				(unit
 					(name "A")
@@ -4937,7 +5099,61 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "10accc9d-8ead-5760-8602-92dfc5aaa5dc")
+			(tstamps "85d8025d-5d69-5590-8968-adac4664df8e")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+						(pin
+							(num "2")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "R35")
+			(value "100k")
+			(footprint "Resistor_SMD:R_0805_2012Metric")
+			(description "Keeps the buzzer silent while the ESP32 starts")
+			(fields
+				(field
+					(name "Footprint") "Resistor_SMD:R_0805_2012Metric")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "Keeps the buzzer silent while the ESP32 starts")
+			)
+			(libsource
+				(lib "Device")
+				(part "R")
+				(description "Resistor")
+			)
+			(property
+				(name "Sheetname")
+				(value "logger")
+			)
+			(property
+				(name "Sheetfile")
+				(value "logger.kicad_sch")
+			)
+			(property
+				(name "ki_keywords")
+				(value "R res resistor")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "R_*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "933b166b-9101-523c-88e3-07772dcaa8fa")
 			(units
 				(unit
 					(name "A")
@@ -5000,6 +5216,2814 @@
 						)
 						(pin
 							(num "3")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "TP1")
+			(value "BATT")
+			(footprint "logger:TestPoint")
+			(fields
+				(field
+					(name "Footprint") "logger:TestPoint")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Connector")
+				(part "TestPoint")
+				(description "test point")
+			)
+			(property
+				(name "Sheetname")
+				(value "logger")
+			)
+			(property
+				(name "Sheetfile")
+				(value "logger.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(property
+				(name "ki_keywords")
+				(value "test point tp")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Pin* Test*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "67ad9c10-fc73-59c4-931d-86230bfc2fe5")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "TP2")
+			(value "5V")
+			(footprint "logger:TestPoint")
+			(fields
+				(field
+					(name "Footprint") "logger:TestPoint")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Connector")
+				(part "TestPoint")
+				(description "test point")
+			)
+			(property
+				(name "Sheetname")
+				(value "logger")
+			)
+			(property
+				(name "Sheetfile")
+				(value "logger.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(property
+				(name "ki_keywords")
+				(value "test point tp")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Pin* Test*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "1f2f6d4f-9c96-5c3e-a49b-5f4934e8bf80")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "TP3")
+			(value "3V3")
+			(footprint "logger:TestPoint")
+			(fields
+				(field
+					(name "Footprint") "logger:TestPoint")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Connector")
+				(part "TestPoint")
+				(description "test point")
+			)
+			(property
+				(name "Sheetname")
+				(value "logger")
+			)
+			(property
+				(name "Sheetfile")
+				(value "logger.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(property
+				(name "ki_keywords")
+				(value "test point tp")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Pin* Test*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "9eaaea1b-9a4c-57fc-8902-a40d5ce50051")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "TP4")
+			(value "VSENSE")
+			(footprint "logger:TestPoint")
+			(fields
+				(field
+					(name "Footprint") "logger:TestPoint")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Connector")
+				(part "TestPoint")
+				(description "test point")
+			)
+			(property
+				(name "Sheetname")
+				(value "logger")
+			)
+			(property
+				(name "Sheetfile")
+				(value "logger.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(property
+				(name "ki_keywords")
+				(value "test point tp")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Pin* Test*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "e11ed913-c97b-5ee2-befa-6919fc975469")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "TP5")
+			(value "GND")
+			(footprint "logger:TestPoint")
+			(fields
+				(field
+					(name "Footprint") "logger:TestPoint")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Connector")
+				(part "TestPoint")
+				(description "test point")
+			)
+			(property
+				(name "Sheetname")
+				(value "logger")
+			)
+			(property
+				(name "Sheetfile")
+				(value "logger.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(property
+				(name "ki_keywords")
+				(value "test point tp")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Pin* Test*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "dc72875d-c0c5-5ed1-9041-d3be94dafe70")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "TP6")
+			(value "5VA")
+			(footprint "logger:TestPoint")
+			(fields
+				(field
+					(name "Footprint") "logger:TestPoint")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Connector")
+				(part "TestPoint")
+				(description "test point")
+			)
+			(property
+				(name "Sheetname")
+				(value "logger")
+			)
+			(property
+				(name "Sheetfile")
+				(value "logger.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(property
+				(name "ki_keywords")
+				(value "test point tp")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Pin* Test*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "79bee298-527a-57a6-b9ed-e54477e5fef0")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "TP7")
+			(value "EXC+")
+			(footprint "logger:TestPoint")
+			(fields
+				(field
+					(name "Footprint") "logger:TestPoint")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Connector")
+				(part "TestPoint")
+				(description "test point")
+			)
+			(property
+				(name "Sheetname")
+				(value "logger")
+			)
+			(property
+				(name "Sheetfile")
+				(value "logger.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(property
+				(name "ki_keywords")
+				(value "test point tp")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Pin* Test*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "ed6d5913-fc31-5a11-bfae-6f9df9ca5c40")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "TP8")
+			(value "GND")
+			(footprint "logger:TestPoint")
+			(fields
+				(field
+					(name "Footprint") "logger:TestPoint")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Connector")
+				(part "TestPoint")
+				(description "test point")
+			)
+			(property
+				(name "Sheetname")
+				(value "logger")
+			)
+			(property
+				(name "Sheetfile")
+				(value "logger.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(property
+				(name "ki_keywords")
+				(value "test point tp")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Pin* Test*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "d4690b19-1766-5428-89c1-f3e12dc44740")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "TP9")
+			(value "S+")
+			(footprint "logger:TestPoint")
+			(fields
+				(field
+					(name "Footprint") "logger:TestPoint")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Connector")
+				(part "TestPoint")
+				(description "test point")
+			)
+			(property
+				(name "Sheetname")
+				(value "logger")
+			)
+			(property
+				(name "Sheetfile")
+				(value "logger.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(property
+				(name "ki_keywords")
+				(value "test point tp")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Pin* Test*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "582dd6ec-8026-5eef-b3a5-5197ca173ce3")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "TP10")
+			(value "S-")
+			(footprint "logger:TestPoint")
+			(fields
+				(field
+					(name "Footprint") "logger:TestPoint")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Connector")
+				(part "TestPoint")
+				(description "test point")
+			)
+			(property
+				(name "Sheetname")
+				(value "logger")
+			)
+			(property
+				(name "Sheetfile")
+				(value "logger.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(property
+				(name "ki_keywords")
+				(value "test point tp")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Pin* Test*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "3825fb60-a8a8-5400-a81f-1cdcabbfb36a")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "TP11")
+			(value "EXC+")
+			(footprint "logger:TestPoint")
+			(fields
+				(field
+					(name "Footprint") "logger:TestPoint")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Connector")
+				(part "TestPoint")
+				(description "test point")
+			)
+			(property
+				(name "Sheetname")
+				(value "logger")
+			)
+			(property
+				(name "Sheetfile")
+				(value "logger.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(property
+				(name "ki_keywords")
+				(value "test point tp")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Pin* Test*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "5e0bddda-542c-546e-a377-c1e8cb4b335d")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "TP12")
+			(value "SIG")
+			(footprint "logger:TestPoint")
+			(fields
+				(field
+					(name "Footprint") "logger:TestPoint")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Connector")
+				(part "TestPoint")
+				(description "test point")
+			)
+			(property
+				(name "Sheetname")
+				(value "logger")
+			)
+			(property
+				(name "Sheetfile")
+				(value "logger.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(property
+				(name "ki_keywords")
+				(value "test point tp")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Pin* Test*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "f1345def-bd1f-53a5-9614-ec3939abac2d")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "TP13")
+			(value "LOOP")
+			(footprint "logger:TestPoint")
+			(fields
+				(field
+					(name "Footprint") "logger:TestPoint")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Connector")
+				(part "TestPoint")
+				(description "test point")
+			)
+			(property
+				(name "Sheetname")
+				(value "logger")
+			)
+			(property
+				(name "Sheetfile")
+				(value "logger.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(property
+				(name "ki_keywords")
+				(value "test point tp")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Pin* Test*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "295800ee-a138-58a7-81fd-c9ebfaa2a149")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "TP14")
+			(value "GND")
+			(footprint "logger:TestPoint")
+			(fields
+				(field
+					(name "Footprint") "logger:TestPoint")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Connector")
+				(part "TestPoint")
+				(description "test point")
+			)
+			(property
+				(name "Sheetname")
+				(value "logger")
+			)
+			(property
+				(name "Sheetfile")
+				(value "logger.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(property
+				(name "ki_keywords")
+				(value "test point tp")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Pin* Test*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "c425d98b-fdfc-54b8-b4cd-a26b7c622f5e")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "TP15")
+			(value "24V")
+			(footprint "logger:TestPoint")
+			(fields
+				(field
+					(name "Footprint") "logger:TestPoint")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Connector")
+				(part "TestPoint")
+				(description "test point")
+			)
+			(property
+				(name "Sheetname")
+				(value "logger")
+			)
+			(property
+				(name "Sheetfile")
+				(value "logger.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(property
+				(name "ki_keywords")
+				(value "test point tp")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Pin* Test*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "af538aa8-3052-5ae5-bb5f-5914b6bd7bdb")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "TP16")
+			(value "LOOP")
+			(footprint "logger:TestPoint")
+			(fields
+				(field
+					(name "Footprint") "logger:TestPoint")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Connector")
+				(part "TestPoint")
+				(description "test point")
+			)
+			(property
+				(name "Sheetname")
+				(value "logger")
+			)
+			(property
+				(name "Sheetfile")
+				(value "logger.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(property
+				(name "ki_keywords")
+				(value "test point tp")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Pin* Test*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "722ac98a-116e-5e41-8e03-7f1480d68aa3")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "TP17")
+			(value "GND")
+			(footprint "logger:TestPoint")
+			(fields
+				(field
+					(name "Footprint") "logger:TestPoint")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Connector")
+				(part "TestPoint")
+				(description "test point")
+			)
+			(property
+				(name "Sheetname")
+				(value "logger")
+			)
+			(property
+				(name "Sheetfile")
+				(value "logger.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(property
+				(name "ki_keywords")
+				(value "test point tp")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Pin* Test*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "6d54d68b-2042-51bd-9125-2eca33a0ba64")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "TP18")
+			(value "SCLK")
+			(footprint "logger:TestPoint")
+			(fields
+				(field
+					(name "Footprint") "logger:TestPoint")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Connector")
+				(part "TestPoint")
+				(description "test point")
+			)
+			(property
+				(name "Sheetname")
+				(value "logger")
+			)
+			(property
+				(name "Sheetfile")
+				(value "logger.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(property
+				(name "ki_keywords")
+				(value "test point tp")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Pin* Test*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "07e28886-f823-52de-beef-786dd6f2586e")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "TP19")
+			(value "MOSI")
+			(footprint "logger:TestPoint")
+			(fields
+				(field
+					(name "Footprint") "logger:TestPoint")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Connector")
+				(part "TestPoint")
+				(description "test point")
+			)
+			(property
+				(name "Sheetname")
+				(value "logger")
+			)
+			(property
+				(name "Sheetfile")
+				(value "logger.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(property
+				(name "ki_keywords")
+				(value "test point tp")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Pin* Test*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "ece4201f-814d-513a-9723-6a0b59a4d538")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "TP20")
+			(value "MISO")
+			(footprint "logger:TestPoint")
+			(fields
+				(field
+					(name "Footprint") "logger:TestPoint")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Connector")
+				(part "TestPoint")
+				(description "test point")
+			)
+			(property
+				(name "Sheetname")
+				(value "logger")
+			)
+			(property
+				(name "Sheetfile")
+				(value "logger.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(property
+				(name "ki_keywords")
+				(value "test point tp")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Pin* Test*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "1935fd69-30b3-567b-83d9-276cee251223")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "TP21")
+			(value "DRDY")
+			(footprint "logger:TestPoint")
+			(fields
+				(field
+					(name "Footprint") "logger:TestPoint")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Connector")
+				(part "TestPoint")
+				(description "test point")
+			)
+			(property
+				(name "Sheetname")
+				(value "logger")
+			)
+			(property
+				(name "Sheetfile")
+				(value "logger.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(property
+				(name "ki_keywords")
+				(value "test point tp")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Pin* Test*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "de877f5e-d65c-5b17-b8c2-923593d718ea")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "TP22")
+			(value "CS")
+			(footprint "logger:TestPoint")
+			(fields
+				(field
+					(name "Footprint") "logger:TestPoint")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Connector")
+				(part "TestPoint")
+				(description "test point")
+			)
+			(property
+				(name "Sheetname")
+				(value "logger")
+			)
+			(property
+				(name "Sheetfile")
+				(value "logger.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(property
+				(name "ki_keywords")
+				(value "test point tp")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Pin* Test*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "95c922a7-4a0e-5a4a-b2ef-55f3e605d443")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "TP23")
+			(value "RST")
+			(footprint "logger:TestPoint")
+			(fields
+				(field
+					(name "Footprint") "logger:TestPoint")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Connector")
+				(part "TestPoint")
+				(description "test point")
+			)
+			(property
+				(name "Sheetname")
+				(value "logger")
+			)
+			(property
+				(name "Sheetfile")
+				(value "logger.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(property
+				(name "ki_keywords")
+				(value "test point tp")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Pin* Test*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "f715ba1f-2bcd-542c-ac76-9a132b0c032d")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "TP24")
+			(value "TC CS")
+			(footprint "logger:TestPoint")
+			(fields
+				(field
+					(name "Footprint") "logger:TestPoint")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Connector")
+				(part "TestPoint")
+				(description "test point")
+			)
+			(property
+				(name "Sheetname")
+				(value "logger")
+			)
+			(property
+				(name "Sheetfile")
+				(value "logger.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(property
+				(name "ki_keywords")
+				(value "test point tp")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Pin* Test*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "c3966f0c-120a-5c21-8382-cb19f3e57b6b")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "TP25")
+			(value "GND")
+			(footprint "logger:TestPoint")
+			(fields
+				(field
+					(name "Footprint") "logger:TestPoint")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Connector")
+				(part "TestPoint")
+				(description "test point")
+			)
+			(property
+				(name "Sheetname")
+				(value "logger")
+			)
+			(property
+				(name "Sheetfile")
+				(value "logger.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(property
+				(name "ki_keywords")
+				(value "test point tp")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Pin* Test*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "2bc40a93-7ccd-5301-abc1-e4925824438f")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "TP26")
+			(value "CS")
+			(footprint "logger:TestPoint")
+			(fields
+				(field
+					(name "Footprint") "logger:TestPoint")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Connector")
+				(part "TestPoint")
+				(description "test point")
+			)
+			(property
+				(name "Sheetname")
+				(value "logger")
+			)
+			(property
+				(name "Sheetfile")
+				(value "logger.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(property
+				(name "ki_keywords")
+				(value "test point tp")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Pin* Test*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "aada50ae-496b-57f6-9f55-23070775cdc5")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "TP27")
+			(value "MOSI")
+			(footprint "logger:TestPoint")
+			(fields
+				(field
+					(name "Footprint") "logger:TestPoint")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Connector")
+				(part "TestPoint")
+				(description "test point")
+			)
+			(property
+				(name "Sheetname")
+				(value "logger")
+			)
+			(property
+				(name "Sheetfile")
+				(value "logger.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(property
+				(name "ki_keywords")
+				(value "test point tp")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Pin* Test*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "e6ddd76d-9565-5ab3-bd79-fab9ab29b4a0")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "TP28")
+			(value "CLK")
+			(footprint "logger:TestPoint")
+			(fields
+				(field
+					(name "Footprint") "logger:TestPoint")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Connector")
+				(part "TestPoint")
+				(description "test point")
+			)
+			(property
+				(name "Sheetname")
+				(value "logger")
+			)
+			(property
+				(name "Sheetfile")
+				(value "logger.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(property
+				(name "ki_keywords")
+				(value "test point tp")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Pin* Test*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "de8a9292-2ffa-5a1e-be36-073571326697")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "TP29")
+			(value "MISO")
+			(footprint "logger:TestPoint")
+			(fields
+				(field
+					(name "Footprint") "logger:TestPoint")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Connector")
+				(part "TestPoint")
+				(description "test point")
+			)
+			(property
+				(name "Sheetname")
+				(value "logger")
+			)
+			(property
+				(name "Sheetfile")
+				(value "logger.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(property
+				(name "ki_keywords")
+				(value "test point tp")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Pin* Test*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "b517444c-f48d-52ac-b4e5-a38321707df2")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "TP30")
+			(value "GND")
+			(footprint "logger:TestPoint")
+			(fields
+				(field
+					(name "Footprint") "logger:TestPoint")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Connector")
+				(part "TestPoint")
+				(description "test point")
+			)
+			(property
+				(name "Sheetname")
+				(value "logger")
+			)
+			(property
+				(name "Sheetfile")
+				(value "logger.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(property
+				(name "ki_keywords")
+				(value "test point tp")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Pin* Test*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "5f5c60eb-859b-54f8-a712-9093dc5b2357")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "TP31")
+			(value "SDA")
+			(footprint "logger:TestPoint")
+			(fields
+				(field
+					(name "Footprint") "logger:TestPoint")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Connector")
+				(part "TestPoint")
+				(description "test point")
+			)
+			(property
+				(name "Sheetname")
+				(value "logger")
+			)
+			(property
+				(name "Sheetfile")
+				(value "logger.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(property
+				(name "ki_keywords")
+				(value "test point tp")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Pin* Test*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "dc8c75d5-e73a-55d6-a14c-1bf34870ee21")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "TP32")
+			(value "SCL")
+			(footprint "logger:TestPoint")
+			(fields
+				(field
+					(name "Footprint") "logger:TestPoint")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Connector")
+				(part "TestPoint")
+				(description "test point")
+			)
+			(property
+				(name "Sheetname")
+				(value "logger")
+			)
+			(property
+				(name "Sheetfile")
+				(value "logger.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(property
+				(name "ki_keywords")
+				(value "test point tp")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Pin* Test*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "61f5b02a-00ef-521e-b7b2-e5edfefca417")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "TP33")
+			(value "1HZ")
+			(footprint "logger:TestPoint")
+			(fields
+				(field
+					(name "Footprint") "logger:TestPoint")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Connector")
+				(part "TestPoint")
+				(description "test point")
+			)
+			(property
+				(name "Sheetname")
+				(value "logger")
+			)
+			(property
+				(name "Sheetfile")
+				(value "logger.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(property
+				(name "ki_keywords")
+				(value "test point tp")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Pin* Test*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "14499f38-15ee-504e-a1e2-e29b6e7e3f8c")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "TP34")
+			(value "VBAT")
+			(footprint "logger:TestPoint")
+			(fields
+				(field
+					(name "Footprint") "logger:TestPoint")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Connector")
+				(part "TestPoint")
+				(description "test point")
+			)
+			(property
+				(name "Sheetname")
+				(value "logger")
+			)
+			(property
+				(name "Sheetfile")
+				(value "logger.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(property
+				(name "ki_keywords")
+				(value "test point tp")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Pin* Test*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "87e09c9d-9d1a-5ae1-9feb-8bde6b9437bc")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "TP35")
+			(value "GND")
+			(footprint "logger:TestPoint")
+			(fields
+				(field
+					(name "Footprint") "logger:TestPoint")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Connector")
+				(part "TestPoint")
+				(description "test point")
+			)
+			(property
+				(name "Sheetname")
+				(value "logger")
+			)
+			(property
+				(name "Sheetfile")
+				(value "logger.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(property
+				(name "ki_keywords")
+				(value "test point tp")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Pin* Test*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "d9cfe666-2b33-5087-94b0-2cf8d3aef29e")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "TP36")
+			(value "RST")
+			(footprint "logger:TestPoint")
+			(fields
+				(field
+					(name "Footprint") "logger:TestPoint")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Connector")
+				(part "TestPoint")
+				(description "test point")
+			)
+			(property
+				(name "Sheetname")
+				(value "logger")
+			)
+			(property
+				(name "Sheetfile")
+				(value "logger.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(property
+				(name "ki_keywords")
+				(value "test point tp")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Pin* Test*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "eb0e0551-4569-52cc-9743-35b37773ed9b")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "TP37")
+			(value "BOOT")
+			(footprint "logger:TestPoint")
+			(fields
+				(field
+					(name "Footprint") "logger:TestPoint")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Connector")
+				(part "TestPoint")
+				(description "test point")
+			)
+			(property
+				(name "Sheetname")
+				(value "logger")
+			)
+			(property
+				(name "Sheetfile")
+				(value "logger.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(property
+				(name "ki_keywords")
+				(value "test point tp")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Pin* Test*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "aeea82de-d13c-5dce-8397-4330af57f72e")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "TP38")
+			(value "TX")
+			(footprint "logger:TestPoint")
+			(fields
+				(field
+					(name "Footprint") "logger:TestPoint")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Connector")
+				(part "TestPoint")
+				(description "test point")
+			)
+			(property
+				(name "Sheetname")
+				(value "logger")
+			)
+			(property
+				(name "Sheetfile")
+				(value "logger.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(property
+				(name "ki_keywords")
+				(value "test point tp")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Pin* Test*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "9a80958d-0ed9-50d2-84d2-9b1576a5c29f")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "TP39")
+			(value "RX")
+			(footprint "logger:TestPoint")
+			(fields
+				(field
+					(name "Footprint") "logger:TestPoint")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Connector")
+				(part "TestPoint")
+				(description "test point")
+			)
+			(property
+				(name "Sheetname")
+				(value "logger")
+			)
+			(property
+				(name "Sheetfile")
+				(value "logger.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(property
+				(name "ki_keywords")
+				(value "test point tp")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Pin* Test*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "28ae159c-8c34-5993-b0ee-37439b5aa3ac")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "TP40")
+			(value "IO38")
+			(footprint "logger:TestPoint")
+			(fields
+				(field
+					(name "Footprint") "logger:TestPoint")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Connector")
+				(part "TestPoint")
+				(description "test point")
+			)
+			(property
+				(name "Sheetname")
+				(value "logger")
+			)
+			(property
+				(name "Sheetfile")
+				(value "logger.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(property
+				(name "ki_keywords")
+				(value "test point tp")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Pin* Test*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "731c6785-36f3-5347-999d-5c66e583e5aa")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "TP41")
+			(value "BUZZ")
+			(footprint "logger:TestPoint")
+			(fields
+				(field
+					(name "Footprint") "logger:TestPoint")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Connector")
+				(part "TestPoint")
+				(description "test point")
+			)
+			(property
+				(name "Sheetname")
+				(value "logger")
+			)
+			(property
+				(name "Sheetfile")
+				(value "logger.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(property
+				(name "ki_keywords")
+				(value "test point tp")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Pin* Test*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "9b339782-4ff6-5801-a17f-d51244f10049")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "TP42")
+			(value "RGB")
+			(footprint "logger:TestPoint")
+			(fields
+				(field
+					(name "Footprint") "logger:TestPoint")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Connector")
+				(part "TestPoint")
+				(description "test point")
+			)
+			(property
+				(name "Sheetname")
+				(value "logger")
+			)
+			(property
+				(name "Sheetfile")
+				(value "logger.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(property
+				(name "ki_keywords")
+				(value "test point tp")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Pin* Test*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "b1e0c858-abcd-5a46-b485-b11d724acfa0")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "TP43")
+			(value "GND")
+			(footprint "logger:TestPoint")
+			(fields
+				(field
+					(name "Footprint") "logger:TestPoint")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Connector")
+				(part "TestPoint")
+				(description "test point")
+			)
+			(property
+				(name "Sheetname")
+				(value "logger")
+			)
+			(property
+				(name "Sheetfile")
+				(value "logger.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(property
+				(name "ki_keywords")
+				(value "test point tp")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Pin* Test*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "99479b57-1910-5389-9fa6-129c95d7d699")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "TP44")
+			(value "TRIG")
+			(footprint "logger:TestPoint")
+			(fields
+				(field
+					(name "Footprint") "logger:TestPoint")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Connector")
+				(part "TestPoint")
+				(description "test point")
+			)
+			(property
+				(name "Sheetname")
+				(value "logger")
+			)
+			(property
+				(name "Sheetfile")
+				(value "logger.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(property
+				(name "ki_keywords")
+				(value "test point tp")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Pin* Test*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "72eefbda-145b-5e3e-b66e-50b6db4a38c4")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "TP45")
+			(value "ARM")
+			(footprint "logger:TestPoint")
+			(fields
+				(field
+					(name "Footprint") "logger:TestPoint")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Connector")
+				(part "TestPoint")
+				(description "test point")
+			)
+			(property
+				(name "Sheetname")
+				(value "logger")
+			)
+			(property
+				(name "Sheetfile")
+				(value "logger.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(property
+				(name "ki_keywords")
+				(value "test point tp")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Pin* Test*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "e10b12e6-6ec2-5219-80f7-0030b420f1be")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "TP46")
+			(value "IGN")
+			(footprint "logger:TestPoint")
+			(fields
+				(field
+					(name "Footprint") "logger:TestPoint")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Connector")
+				(part "TestPoint")
+				(description "test point")
+			)
+			(property
+				(name "Sheetname")
+				(value "logger")
+			)
+			(property
+				(name "Sheetfile")
+				(value "logger.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(property
+				(name "ki_keywords")
+				(value "test point tp")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Pin* Test*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "fc2ceaf0-64cf-5f4b-bb0c-743094a5459a")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "TP47")
+			(value "GND")
+			(footprint "logger:TestPoint")
+			(fields
+				(field
+					(name "Footprint") "logger:TestPoint")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Connector")
+				(part "TestPoint")
+				(description "test point")
+			)
+			(property
+				(name "Sheetname")
+				(value "logger")
+			)
+			(property
+				(name "Sheetfile")
+				(value "logger.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(property
+				(name "ki_keywords")
+				(value "test point tp")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Pin* Test*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "0a0b9f67-b925-57ff-b602-6ec706773576")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "TP48")
+			(value "BW1")
+			(footprint "logger:TestPoint")
+			(fields
+				(field
+					(name "Footprint") "logger:TestPoint")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Connector")
+				(part "TestPoint")
+				(description "test point")
+			)
+			(property
+				(name "Sheetname")
+				(value "logger")
+			)
+			(property
+				(name "Sheetfile")
+				(value "logger.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(property
+				(name "ki_keywords")
+				(value "test point tp")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Pin* Test*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "2ba5a26d-d21d-527e-b177-a9d52b0c8282")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "TP49")
+			(value "BW2")
+			(footprint "logger:TestPoint")
+			(fields
+				(field
+					(name "Footprint") "logger:TestPoint")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Connector")
+				(part "TestPoint")
+				(description "test point")
+			)
+			(property
+				(name "Sheetname")
+				(value "logger")
+			)
+			(property
+				(name "Sheetfile")
+				(value "logger.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(property
+				(name "ki_keywords")
+				(value "test point tp")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Pin* Test*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "d2a1afe1-6640-5182-a8c6-80ae0a1e89c7")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "TP50")
+			(value "BW3")
+			(footprint "logger:TestPoint")
+			(fields
+				(field
+					(name "Footprint") "logger:TestPoint")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Connector")
+				(part "TestPoint")
+				(description "test point")
+			)
+			(property
+				(name "Sheetname")
+				(value "logger")
+			)
+			(property
+				(name "Sheetfile")
+				(value "logger.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(property
+				(name "ki_keywords")
+				(value "test point tp")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Pin* Test*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "32db4064-3403-5abb-b341-1b55a90fb348")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "TP51")
+			(value "BW4")
+			(footprint "logger:TestPoint")
+			(fields
+				(field
+					(name "Footprint") "logger:TestPoint")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Connector")
+				(part "TestPoint")
+				(description "test point")
+			)
+			(property
+				(name "Sheetname")
+				(value "logger")
+			)
+			(property
+				(name "Sheetfile")
+				(value "logger.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(property
+				(name "ki_keywords")
+				(value "test point tp")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Pin* Test*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "41e300d4-f014-5f8b-8630-643553f31892")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
+						)
+					)
+				)
+			)
+		)
+		(comp
+			(ref "TP52")
+			(value "GND")
+			(footprint "logger:TestPoint")
+			(fields
+				(field
+					(name "Footprint") "logger:TestPoint")
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description")
+				)
+			)
+			(libsource
+				(lib "Connector")
+				(part "TestPoint")
+				(description "test point")
+			)
+			(property
+				(name "Sheetname")
+				(value "logger")
+			)
+			(property
+				(name "Sheetfile")
+				(value "logger.kicad_sch")
+			)
+			(property
+				(name "exclude_from_bom")
+			)
+			(property
+				(name "ki_keywords")
+				(value "test point tp")
+			)
+			(property
+				(name "ki_fp_filters")
+				(value "Pin* Test*")
+			)
+			(sheetpath
+				(names "/")
+				(tstamps "/")
+			)
+			(tstamps "f21452e2-e3b5-5fee-a5d2-6a57c920719c")
+			(units
+				(unit
+					(name "A")
+					(pins
+						(pin
+							(num "1")
 						)
 					)
 				)
@@ -5311,7 +8335,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "6fe1191b-c67a-502a-8bf0-061fbe6f9de8")
+			(tstamps "31cfde5d-7404-59af-8717-0cc193a34716")
 			(units
 				(unit
 					(name "A")
@@ -5483,7 +8507,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "de6484d2-1f8c-590e-a273-09bccf8702a2")
+			(tstamps "52ad6879-c2fb-50f3-b472-b6d00169dfe0")
 			(units
 				(unit
 					(name "A")
@@ -5574,7 +8598,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "8bfd348c-209e-5d76-a5df-5530928263d5")
+			(tstamps "64f445ff-8adb-58bc-8a42-e59f56f6a21b")
 			(units
 				(unit
 					(name "A")
@@ -5640,7 +8664,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "64f445ff-8adb-58bc-8a42-e59f56f6a21b")
+			(tstamps "0a265f67-ccfe-5634-95e3-b99c84462cf1")
 			(units
 				(unit
 					(name "A")
@@ -5712,7 +8736,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "5fda47d1-3061-58d4-8061-459a3246e160")
+			(tstamps "bcd4128e-5aba-51ce-938c-ca18a8bfec54")
 			(units
 				(unit
 					(name "A")
@@ -5772,7 +8796,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "18140a70-d05f-5642-891b-677bc5bc9baf")
+			(tstamps "507b41fe-947b-5a29-872d-4a85abddc201")
 			(units
 				(unit
 					(name "A")
@@ -5832,7 +8856,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "e2ba92df-508b-5942-8fe7-f3404006f599")
+			(tstamps "51aa1324-06ec-51e3-976e-198ffa47be63")
 			(units
 				(unit
 					(name "A")
@@ -5892,7 +8916,7 @@
 				(names "/")
 				(tstamps "/")
 			)
-			(tstamps "3eeb3753-7f62-5e70-828f-3717dae1e906")
+			(tstamps "58de166f-260c-5313-939e-de367f671027")
 			(units
 				(unit
 					(name "A")
@@ -6047,6 +9071,36 @@
 				(pin
 					(num "5")
 					(name "Pin_5")
+					(type "passive")
+				)
+			)
+		)
+		(libpart
+			(lib "Connector")
+			(part "TestPoint")
+			(description "test point")
+			(footprints
+				(fp "Pin*")
+				(fp "Test*")
+			)
+			(fields
+				(field
+					(name "Reference") "TP")
+				(field
+					(name "Value") "TestPoint")
+				(field
+					(name "Footprint")
+				)
+				(field
+					(name "Datasheet")
+				)
+				(field
+					(name "Description") "test point")
+			)
+			(pins
+				(pin
+					(num "1")
+					(name "1")
 					(type "passive")
 				)
 			)
@@ -7531,6 +10585,11 @@
 				(pintype "passive")
 			)
 			(node
+				(ref "C30")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
 				(ref "D10")
 				(pin "2")
 				(pinfunction "A_2")
@@ -7631,6 +10690,12 @@
 				(pintype "passive")
 			)
 			(node
+				(ref "TP3")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
 				(ref "U13")
 				(pin "4")
 				(pinfunction "V_{CC}_4")
@@ -7699,6 +10764,12 @@
 				(pintype "power_in")
 			)
 			(node
+				(ref "TP2")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
 				(ref "U1")
 				(pin "3")
 				(pinfunction "OUT+_3")
@@ -7715,6 +10786,16 @@
 			(code "3")
 			(name "+5VA")
 			(class "Medium")
+			(node
+				(ref "C28")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "C29")
+				(pin "1")
+				(pintype "passive")
+			)
 			(node
 				(ref "C7")
 				(pin "1")
@@ -7739,6 +10820,12 @@
 				(pintype "passive")
 			)
 			(node
+				(ref "TP6")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
 				(ref "U4")
 				(pin "3")
 				(pinfunction "VO_3")
@@ -7758,6 +10845,12 @@
 			(node
 				(ref "C5")
 				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "TP15")
+				(pin "1")
+				(pinfunction "1_1")
 				(pintype "passive")
 			)
 			(node
@@ -7816,6 +10909,12 @@
 				(pintype "passive")
 			)
 			(node
+				(ref "TP1")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
 				(ref "U1")
 				(pin "1")
 				(pinfunction "IN+_1")
@@ -7850,6 +10949,12 @@
 				(pintype "passive")
 			)
 			(node
+				(ref "TP22")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
 				(ref "U6")
 				(pin "11")
 				(pinfunction "GPIO18_11")
@@ -7867,6 +10972,12 @@
 			(name "ADC_DRDY")
 			(class "Default")
 			(node
+				(ref "TP21")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
 				(ref "U6")
 				(pin "40")
 				(pinfunction "GPIO21_40")
@@ -7883,6 +10994,12 @@
 			(code "8")
 			(name "ADC_MISO")
 			(class "Default")
+			(node
+				(ref "TP20")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
 			(node
 				(ref "U13")
 				(pin "7")
@@ -7907,6 +11024,12 @@
 			(name "ADC_MOSI")
 			(class "Default")
 			(node
+				(ref "TP19")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
 				(ref "U6")
 				(pin "8")
 				(pinfunction "GPIO15_8")
@@ -7929,6 +11052,12 @@
 				(pintype "passive")
 			)
 			(node
+				(ref "TP23")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
 				(ref "U6")
 				(pin "20")
 				(pinfunction "GPIO14_20")
@@ -7945,6 +11074,12 @@
 			(code "11")
 			(name "ADC_SCLK")
 			(class "Default")
+			(node
+				(ref "TP18")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
 			(node
 				(ref "U13")
 				(pin "5")
@@ -8096,6 +11231,12 @@
 				(pintype "passive")
 			)
 			(node
+				(ref "TP45")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
 				(ref "U11")
 				(pin "4")
 				(pintype "passive")
@@ -8114,6 +11255,12 @@
 			(node
 				(ref "R24")
 				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "TP41")
+				(pin "1")
+				(pinfunction "1_1")
 				(pintype "passive")
 			)
 			(node
@@ -8144,6 +11291,12 @@
 				(pintype "passive")
 			)
 			(node
+				(ref "TP48")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
 				(ref "U6")
 				(pin "31")
 				(pinfunction "GPIO39_31")
@@ -8168,6 +11321,12 @@
 			(node
 				(ref "R19")
 				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "TP49")
+				(pin "1")
+				(pinfunction "1_1")
 				(pintype "passive")
 			)
 			(node
@@ -8198,6 +11357,12 @@
 				(pintype "passive")
 			)
 			(node
+				(ref "TP50")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
 				(ref "U6")
 				(pin "29")
 				(pinfunction "GPIO41_29")
@@ -8225,6 +11390,12 @@
 				(pintype "passive")
 			)
 			(node
+				(ref "TP51")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
 				(ref "U6")
 				(pin "28")
 				(pinfunction "GPIO42_28")
@@ -8233,6 +11404,91 @@
 		)
 		(net
 			(code "22")
+			(name "ESP_BOOT")
+			(class "Default")
+			(node
+				(ref "TP37")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U6")
+				(pin "36")
+				(pinfunction "GPIO0_36")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "23")
+			(name "ESP_IO38")
+			(class "Default")
+			(node
+				(ref "TP40")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U6")
+				(pin "32")
+				(pinfunction "GPIO38_32")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "24")
+			(name "ESP_RST")
+			(class "Default")
+			(node
+				(ref "TP36")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U6")
+				(pin "3")
+				(pinfunction "RST_3")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "25")
+			(name "ESP_RX")
+			(class "Default")
+			(node
+				(ref "TP39")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U6")
+				(pin "25")
+				(pinfunction "RX/44_25")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "26")
+			(name "ESP_TX")
+			(class "Default")
+			(node
+				(ref "TP38")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "U6")
+				(pin "24")
+				(pinfunction "TX/43_24")
+				(pintype "bidirectional")
+			)
+		)
+		(net
+			(code "27")
 			(name "EXC+")
 			(class "Medium")
 			(node
@@ -8252,6 +11508,18 @@
 				(pintype "passive")
 			)
 			(node
+				(ref "TP11")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "TP7")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
 				(ref "U5")
 				(pin "1")
 				(pinfunction "OUT_1")
@@ -8259,7 +11527,7 @@
 			)
 		)
 		(net
-			(code "23")
+			(code "28")
 			(name "GND")
 			(class "Default")
 			(node
@@ -8359,7 +11627,22 @@
 				(pintype "passive")
 			)
 			(node
+				(ref "C28")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C29")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
 				(ref "C3")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "C30")
 				(pin "2")
 				(pintype "passive")
 			)
@@ -8518,6 +11801,11 @@
 				(pintype "passive")
 			)
 			(node
+				(ref "R35")
+				(pin "2")
+				(pintype "passive")
+			)
+			(node
 				(ref "R7")
 				(pin "2")
 				(pintype "passive")
@@ -8525,6 +11813,66 @@
 			(node
 				(ref "R8")
 				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "TP14")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "TP17")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "TP25")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "TP30")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "TP35")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "TP43")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "TP47")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "TP5")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "TP52")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "TP8")
+				(pin "1")
+				(pinfunction "1_1")
 				(pintype "passive")
 			)
 			(node
@@ -8634,12 +11982,18 @@
 			)
 		)
 		(net
-			(code "24")
+			(code "29")
 			(name "I2C_SCL")
 			(class "Default")
 			(node
 				(ref "R30")
 				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "TP32")
+				(pin "1")
+				(pinfunction "1_1")
 				(pintype "passive")
 			)
 			(node
@@ -8656,12 +12010,18 @@
 			)
 		)
 		(net
-			(code "25")
+			(code "30")
 			(name "I2C_SDA")
 			(class "Default")
 			(node
 				(ref "R29")
 				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "TP31")
+				(pin "1")
+				(pinfunction "1_1")
 				(pintype "passive")
 			)
 			(node
@@ -8678,7 +12038,7 @@
 			)
 		)
 		(net
-			(code "26")
+			(code "31")
 			(name "IGN")
 			(class "Default")
 			(node
@@ -8689,6 +12049,12 @@
 			(node
 				(ref "R15")
 				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "TP46")
+				(pin "1")
+				(pinfunction "1_1")
 				(pintype "passive")
 			)
 			(node
@@ -8704,7 +12070,7 @@
 			)
 		)
 		(net
-			(code "27")
+			(code "32")
 			(name "IGN_LED+")
 			(class "Isolated")
 			(node
@@ -8726,7 +12092,7 @@
 			)
 		)
 		(net
-			(code "28")
+			(code "33")
 			(name "IGN_TAP+")
 			(class "Isolated")
 			(node
@@ -8743,7 +12109,7 @@
 			)
 		)
 		(net
-			(code "29")
+			(code "34")
 			(name "IGN_TAP-")
 			(class "Isolated")
 			(node
@@ -8765,7 +12131,7 @@
 			)
 		)
 		(net
-			(code "30")
+			(code "35")
 			(name "LOOP+")
 			(class "Medium")
 			(node
@@ -8780,6 +12146,18 @@
 				(pintype "passive")
 			)
 			(node
+				(ref "TP13")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
+				(ref "TP16")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
 				(ref "U3")
 				(pin "1")
 				(pinfunction "ADJ_1")
@@ -8787,7 +12165,7 @@
 			)
 		)
 		(net
-			(code "31")
+			(code "36")
 			(name "Net-(BZ1--)")
 			(class "Medium")
 			(node
@@ -8810,7 +12188,7 @@
 			)
 		)
 		(net
-			(code "32")
+			(code "37")
 			(name "Net-(D1-A)")
 			(class "Default")
 			(node
@@ -8832,7 +12210,7 @@
 			)
 		)
 		(net
-			(code "33")
+			(code "38")
 			(name "Net-(D15-K)")
 			(class "Default")
 			(node
@@ -8848,7 +12226,7 @@
 			)
 		)
 		(net
-			(code "34")
+			(code "39")
 			(name "Net-(D16-DI)")
 			(class "Default")
 			(node
@@ -8864,7 +12242,7 @@
 			)
 		)
 		(net
-			(code "35")
+			(code "40")
 			(name "Net-(J1-Pin_2)")
 			(class "Power")
 			(node
@@ -8880,60 +12258,7 @@
 			)
 		)
 		(net
-			(code "36")
-			(name "Net-(J2-Pin_3)")
-			(class "Default")
-			(node
-				(ref "J2")
-				(pin "3")
-				(pinfunction "Pin_3_3")
-				(pintype "passive")
-			)
-			(node
-				(ref "R4")
-				(pin "1")
-				(pintype "passive")
-			)
-		)
-		(net
-			(code "37")
-			(name "Net-(J2-Pin_4)")
-			(class "Default")
-			(node
-				(ref "J2")
-				(pin "4")
-				(pinfunction "Pin_4_4")
-				(pintype "passive")
-			)
-			(node
-				(ref "R5")
-				(pin "1")
-				(pintype "passive")
-			)
-		)
-		(net
-			(code "38")
-			(name "Net-(J3-Pin_2)")
-			(class "Default")
-			(node
-				(ref "J3")
-				(pin "2")
-				(pinfunction "Pin_2_2")
-				(pintype "passive")
-			)
-			(node
-				(ref "R8")
-				(pin "1")
-				(pintype "passive")
-			)
-			(node
-				(ref "R9")
-				(pin "1")
-				(pintype "passive")
-			)
-		)
-		(net
-			(code "39")
+			(code "41")
 			(name "Net-(J4-Pin_1)")
 			(class "Default")
 			(node
@@ -8950,7 +12275,7 @@
 			)
 		)
 		(net
-			(code "40")
+			(code "42")
 			(name "Net-(J4-Pin_2)")
 			(class "Default")
 			(node
@@ -8967,7 +12292,7 @@
 			)
 		)
 		(net
-			(code "41")
+			(code "43")
 			(name "Net-(J4-Pin_3)")
 			(class "Default")
 			(node
@@ -8984,7 +12309,7 @@
 			)
 		)
 		(net
-			(code "42")
+			(code "44")
 			(name "Net-(J4-Pin_4)")
 			(class "Default")
 			(node
@@ -9001,7 +12326,7 @@
 			)
 		)
 		(net
-			(code "43")
+			(code "45")
 			(name "Net-(J7-Pin_1)")
 			(class "Default")
 			(node
@@ -9022,7 +12347,7 @@
 			)
 		)
 		(net
-			(code "44")
+			(code "46")
 			(name "Net-(J8-Pin_1)")
 			(class "Default")
 			(node
@@ -9043,7 +12368,7 @@
 			)
 		)
 		(net
-			(code "45")
+			(code "47")
 			(name "Net-(J9-Pin_1)")
 			(class "Default")
 			(node
@@ -9064,7 +12389,7 @@
 			)
 		)
 		(net
-			(code "46")
+			(code "48")
 			(name "Net-(J10-Pin_1)")
 			(class "Default")
 			(node
@@ -9085,7 +12410,7 @@
 			)
 		)
 		(net
-			(code "49")
+			(code "51")
 			(name "Net-(J14-Pin_1)")
 			(class "Default")
 			(node
@@ -9107,7 +12432,7 @@
 			)
 		)
 		(net
-			(code "50")
+			(code "52")
 			(name "Net-(J14-Pin_2)")
 			(class "Default")
 			(node
@@ -9129,7 +12454,7 @@
 			)
 		)
 		(net
-			(code "51")
+			(code "53")
 			(name "Net-(Q1-B)")
 			(class "Default")
 			(node
@@ -9143,9 +12468,14 @@
 				(pin "2")
 				(pintype "passive")
 			)
+			(node
+				(ref "R35")
+				(pin "1")
+				(pintype "passive")
+			)
 		)
 		(net
-			(code "52")
+			(code "54")
 			(name "Net-(Q2-D)")
 			(class "Power")
 			(node
@@ -9162,7 +12492,7 @@
 			)
 		)
 		(net
-			(code "53")
+			(code "55")
 			(name "Net-(SW1-B)")
 			(class "Power")
 			(node
@@ -9178,7 +12508,7 @@
 			)
 		)
 		(net
-			(code "54")
+			(code "56")
 			(name "Net-(U3-VO)")
 			(class "Medium")
 			(node
@@ -9194,12 +12524,45 @@
 			)
 		)
 		(net
-			(code "55")
+			(code "57")
+			(name "P_SIG")
+			(class "Default")
+			(node
+				(ref "J3")
+				(pin "2")
+				(pinfunction "Pin_2_2")
+				(pintype "passive")
+			)
+			(node
+				(ref "R8")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "R9")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "TP12")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "58")
 			(name "RGB")
 			(class "Default")
 			(node
 				(ref "R33")
 				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "TP42")
+				(pin "1")
+				(pinfunction "1_1")
 				(pintype "passive")
 			)
 			(node
@@ -9210,7 +12573,7 @@
 			)
 		)
 		(net
-			(code "56")
+			(code "59")
 			(name "RLC_ARM+")
 			(class "Isolated")
 			(node
@@ -9232,7 +12595,7 @@
 			)
 		)
 		(net
-			(code "57")
+			(code "60")
 			(name "RLC_COM")
 			(class "Isolated")
 			(node
@@ -9265,7 +12628,7 @@
 			)
 		)
 		(net
-			(code "58")
+			(code "61")
 			(name "RLC_TRIG+")
 			(class "Isolated")
 			(node
@@ -9287,7 +12650,7 @@
 			)
 		)
 		(net
-			(code "59")
+			(code "62")
 			(name "RTC_1HZ")
 			(class "Default")
 			(node
@@ -9298,6 +12661,12 @@
 			(node
 				(ref "R32")
 				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "TP33")
+				(pin "1")
+				(pinfunction "1_1")
 				(pintype "passive")
 			)
 			(node
@@ -9314,9 +12683,59 @@
 			)
 		)
 		(net
-			(code "60")
+			(code "63")
+			(name "S+")
+			(class "Default")
+			(node
+				(ref "J2")
+				(pin "3")
+				(pinfunction "Pin_3_3")
+				(pintype "passive")
+			)
+			(node
+				(ref "R4")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "TP9")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "64")
+			(name "S-")
+			(class "Default")
+			(node
+				(ref "J2")
+				(pin "4")
+				(pinfunction "Pin_4_4")
+				(pintype "passive")
+			)
+			(node
+				(ref "R5")
+				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "TP10")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+		)
+		(net
+			(code "65")
 			(name "SD_CLK")
 			(class "Default")
+			(node
+				(ref "TP28")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
 			(node
 				(ref "U6")
 				(pin "18")
@@ -9331,12 +12750,18 @@
 			)
 		)
 		(net
-			(code "61")
+			(code "66")
 			(name "SD_CS")
 			(class "Default")
 			(node
 				(ref "R12")
 				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "TP26")
+				(pin "1")
+				(pinfunction "1_1")
 				(pintype "passive")
 			)
 			(node
@@ -9353,9 +12778,15 @@
 			)
 		)
 		(net
-			(code "62")
+			(code "67")
 			(name "SD_MISO")
 			(class "Default")
+			(node
+				(ref "TP29")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
 			(node
 				(ref "U6")
 				(pin "19")
@@ -9370,9 +12801,15 @@
 			)
 		)
 		(net
-			(code "63")
+			(code "68")
 			(name "SD_MOSI")
 			(class "Default")
+			(node
+				(ref "TP27")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
 			(node
 				(ref "U6")
 				(pin "17")
@@ -9387,12 +12824,18 @@
 			)
 		)
 		(net
-			(code "64")
+			(code "69")
 			(name "TC_CS")
 			(class "Default")
 			(node
 				(ref "R34")
 				(pin "1")
+				(pintype "passive")
+			)
+			(node
+				(ref "TP24")
+				(pin "1")
+				(pinfunction "1_1")
 				(pintype "passive")
 			)
 			(node
@@ -9409,7 +12852,7 @@
 			)
 		)
 		(net
-			(code "65")
+			(code "70")
 			(name "TRIG")
 			(class "Default")
 			(node
@@ -9420,6 +12863,12 @@
 			(node
 				(ref "R13")
 				(pin "2")
+				(pintype "passive")
+			)
+			(node
+				(ref "TP44")
+				(pin "1")
+				(pinfunction "1_1")
 				(pintype "passive")
 			)
 			(node
@@ -9435,7 +12884,7 @@
 			)
 		)
 		(net
-			(code "66")
+			(code "71")
 			(name "VBAT_RTC")
 			(class "Default")
 			(node
@@ -9450,6 +12899,12 @@
 				(pintype "passive")
 			)
 			(node
+				(ref "TP34")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
 				(ref "U9")
 				(pin "6")
 				(pinfunction "VBAT_6")
@@ -9457,7 +12912,7 @@
 			)
 		)
 		(net
-			(code "67")
+			(code "72")
 			(name "VBAT_SENSE")
 			(class "Default")
 			(node
@@ -9476,6 +12931,12 @@
 				(pintype "passive")
 			)
 			(node
+				(ref "TP4")
+				(pin "1")
+				(pinfunction "1_1")
+				(pintype "passive")
+			)
+			(node
 				(ref "U6")
 				(pin "26")
 				(pinfunction "GPIO1_26")
@@ -9483,7 +12944,7 @@
 			)
 		)
 		(net
-			(code "68")
+			(code "73")
 			(name "unconnected-(D16-DO-Pad2)")
 			(class "Default")
 			(node
@@ -9494,7 +12955,7 @@
 			)
 		)
 		(net
-			(code "69")
+			(code "74")
 			(name "unconnected-(J5-Pad4)")
 			(class "Isolated")
 			(node
@@ -9505,7 +12966,7 @@
 			)
 		)
 		(net
-			(code "70")
+			(code "75")
 			(name "unconnected-(J5-Pad5)")
 			(class "Isolated")
 			(node
@@ -9516,7 +12977,7 @@
 			)
 		)
 		(net
-			(code "71")
+			(code "76")
 			(name "unconnected-(J5-SHELL-PadSH)")
 			(class "Isolated")
 			(node
@@ -9527,7 +12988,7 @@
 			)
 		)
 		(net
-			(code "72")
+			(code "77")
 			(name "unconnected-(SW1-C-Pad3)")
 			(class "Default")
 			(node
@@ -9538,18 +12999,7 @@
 			)
 		)
 		(net
-			(code "73")
-			(name "unconnected-(U6-GPIO0-Pad36)")
-			(class "Default")
-			(node
-				(ref "U6")
-				(pin "36")
-				(pinfunction "GPIO0_36")
-				(pintype "bidirectional+no_connect")
-			)
-		)
-		(net
-			(code "74")
+			(code "78")
 			(name "unconnected-(U6-GPIO3-Pad13)")
 			(class "Default")
 			(node
@@ -9560,7 +13010,7 @@
 			)
 		)
 		(net
-			(code "75")
+			(code "79")
 			(name "unconnected-(U6-GPIO19-Pad42)")
 			(class "Default")
 			(node
@@ -9571,7 +13021,7 @@
 			)
 		)
 		(net
-			(code "76")
+			(code "80")
 			(name "unconnected-(U6-GPIO20-Pad41)")
 			(class "Default")
 			(node
@@ -9582,7 +13032,7 @@
 			)
 		)
 		(net
-			(code "77")
+			(code "81")
 			(name "unconnected-(U6-GPIO35-Pad35)")
 			(class "Default")
 			(node
@@ -9593,7 +13043,7 @@
 			)
 		)
 		(net
-			(code "78")
+			(code "82")
 			(name "unconnected-(U6-GPIO36-Pad34)")
 			(class "Default")
 			(node
@@ -9604,7 +13054,7 @@
 			)
 		)
 		(net
-			(code "79")
+			(code "83")
 			(name "unconnected-(U6-GPIO37-Pad33)")
 			(class "Default")
 			(node
@@ -9615,18 +13065,7 @@
 			)
 		)
 		(net
-			(code "80")
-			(name "unconnected-(U6-GPIO38-Pad32)")
-			(class "Default")
-			(node
-				(ref "U6")
-				(pin "32")
-				(pinfunction "GPIO38_32")
-				(pintype "bidirectional+no_connect")
-			)
-		)
-		(net
-			(code "81")
+			(code "84")
 			(name "unconnected-(U6-GPIO45-Pad37)")
 			(class "Default")
 			(node
@@ -9637,46 +13076,13 @@
 			)
 		)
 		(net
-			(code "82")
+			(code "85")
 			(name "unconnected-(U6-GPIO46-Pad14)")
 			(class "Default")
 			(node
 				(ref "U6")
 				(pin "14")
 				(pinfunction "GPIO46_14")
-				(pintype "bidirectional+no_connect")
-			)
-		)
-		(net
-			(code "83")
-			(name "unconnected-(U6-RST-Pad3)")
-			(class "Default")
-			(node
-				(ref "U6")
-				(pin "3")
-				(pinfunction "RST_3")
-				(pintype "passive+no_connect")
-			)
-		)
-		(net
-			(code "84")
-			(name "unconnected-(U6-RX{slash}44-Pad25)")
-			(class "Default")
-			(node
-				(ref "U6")
-				(pin "25")
-				(pinfunction "RX/44_25")
-				(pintype "bidirectional+no_connect")
-			)
-		)
-		(net
-			(code "85")
-			(name "unconnected-(U6-TX{slash}43-Pad24)")
-			(class "Default")
-			(node
-				(ref "U6")
-				(pin "24")
-				(pinfunction "TX/43_24")
 				(pintype "bidirectional+no_connect")
 			)
 		)

@@ -9,7 +9,7 @@ from shapely.ops import unary_union
 import modules3d as M
 
 SRC, HERE = sys.argv[1], os.path.dirname(os.path.abspath(__file__))
-W, H, PW, PH, ZT = 159.2, 119, 164.8, 50.9, 50.9 / 2 + 13.3
+W, H, PW, PH, ZT = 159.2, 159, 164.8, 50.9, 50.9 / 2 + 13.3
 CX, CZ = W / 2, 13.3                          # centre line of the box
 GAP = 2.3                                      # board edge to inside of the panel
 pv.OFF_SCREEN = True
@@ -93,7 +93,7 @@ def shell(dy_f=0, dy_b=0, cut=False, op=1):
     return q
 
 
-shot('enclosure_front', (CX + 230, 430, 230), shell() + screws() + front() + back() + panel_parts() + BOARD, focus=(CX, -40, 28), angle=19)
-shot('enclosure_back', (CX + 230, -H - 430, 230), shell() + screws() + front() + back() + panel_parts() + BOARD, focus=(CX, -H + 40, 24), angle=19)
-shot('enclosure_open', (CX + 200, 300, 460), shell(cut=True) + screws() + front() + back() + panel_parts() + BOARD, focus=(CX, -75, 8), angle=24)
-shot('enclosure_exploded', (CX - 520, 460, 420), [(ALU, extrude(profile, -H - .5, .5), .3)] + [(c, m.translate((0, 110, 0))) for c, m, *_ in BOARD] + [q for q in shell(165, 45)[1:]] + front(200) + back(80) + panel_parts(200) + screws(225, 105), focus=(CX, 10, 8), angle=25)
+shot('enclosure_front', (CX + 250, 460, 250), shell() + screws() + front() + back() + panel_parts() + BOARD, focus=(CX, -40, 28), angle=19)
+shot('enclosure_back', (CX + 250, -H - 460, 250), shell() + screws() + front() + back() + panel_parts() + BOARD, focus=(CX, -H + 40, 24), angle=19)
+shot('enclosure_open', (CX + 215, 320, 520), shell(cut=True) + screws() + front() + back() + panel_parts() + BOARD, focus=(CX, -88, 8), angle=24)
+shot('enclosure_exploded', (CX - 580, 510, 460), [(ALU, extrude(profile, -H - .5, .5), .3)] + [(c, m.translate((0, 130, 0))) for c, m, *_ in BOARD] + [q for q in shell(190, 45)[1:]] + front(230) + back(80) + panel_parts(230) + screws(255, 105), focus=(CX, 10, 8), angle=25)
