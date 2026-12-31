@@ -61,6 +61,9 @@ MODULES = {
     # The pin away from the lever is closed: pad 1 on when the lever points to -x. Bushing 7.1 mm, lever 5.1 mm
     'Toggle_100SP1-M6': module('Toggle_100SP1-M6', [(1, 4.7, 12.7, 2.7, 1.85, True), (2, 0, 12.7, 2.7, 1.85), (3, -4.7, 12.7, 2.7, 1.85), ('', -2.54, 0, 2.7, 1.85), ('', 2.54, 0, 2.7, 1.85)],
                                (-6.4, -1.8, 6.4, 14.5), descr='Right angle miniature toggle switch, E-Switch 100SP1T2B4M6QE'),
+    # 5 mm RGB LED lying on the board, leads bent down and spread to 2.54 mm. Pin 1 blue, 2 red, 3 cathode (longest lead), 4 green (flat side)
+    'LED5_RGB_Horizontal': module('LED5_RGB_Horizontal', [(i + 1, -3.81 + 2.54 * i, 0, 1.8, 1.0, i == 0) for i in range(4)], (-2.95, -12.15, 2.95, -3.5), [(-4.9, -1.1, 4.9, 1.1), (-3.2, -12.4, 3.2, -1.2)],
+                                  silk=(-2.95, -6, 2.95, -3.5), descr='5 mm RGB LED, 4 leads, horizontal, Luckylight LL-509RGBM2E-002'),
     'MicroSD_Module': module('MicroSD_Module', [(i + 1, 0, 2.54 * i, *HD, i == 0) for i in range(6)], (-1.3, -2.5, 16.3, 15.2), descr='Bare microSD module, card slot up, card leaves to the right'),
 }
 # Phoenix MSTBA 2,5/n-G-5,08: body from 2 mm behind to 10 mm in front of the pin row, closed ends 3.54 mm outside the outer pins
@@ -84,12 +87,12 @@ P = {
     # converter pair
     'U1': (33, 54, 90), 'U2': (W - 33, 54, 90),
     # front edge: battery, switch, buzzer, status LED | clock LED, SD card, antenna (panel only)
-    'J1': (17.5, 12, 0), 'SW1': (31, 2.5, 0), 'BZ1': (42.2, 10, 0), 'D16': (CX - 22, 1.4, 0), 'D15': (CX + 22 + 1.27, 4.1, 180), 'U8': (113.95, 14.8, 90),
-    'C25': (CX - 22, 5, 0), 'R33': (CX - 22, 7.8, 0), 'R32': (CX + 22, 7.8, 0),
+    'J1': (17.5, 12, 0), 'SW1': (31, 2.5, 0), 'BZ1': (42.2, 10, 0), 'D16': (CX - 22, 6.5, 0), 'D15': (CX + 22 + 1.27, 4.1, 180), 'U8': (113.95, 14.8, 90),
+    'R37': (CX - 25.81, 10.2, 90), 'R33': (CX - 23.27, 10.2, 90), 'R36': (CX - 18.19, 10.2, 90), 'R32': (CX + 22, 7.8, 0),
     # power entry
     'F1': (12.5, 20.2, 0), 'D2': (22, 20.1, 90), 'Q2': (29.5, 21.4, 90), 'D1': (35, 21.4, 90), 'R28': (29.5, 25.4, 0), 'C1': (17, 34, 0),
     'R1': (7.5, 24.4, 90), 'R2': (7.5, 28.9, 90), 'C2': (10.5, 28.9, 90), 'C3': (44, 34, 0), 'C4': (53, 34, 90),
-    'D13': (54.6, 15.4, 90), 'Q1': (58.8, 15.4, 180), 'R24': (62.9, 15.4, 90), 'R35': (60.6, 18.7, 0),
+    'D13': (54.6, 17.6, 90), 'Q1': (58.8, 17.6, 180), 'R24': (62.9, 17.6, 90), 'R35': (60.6, 20.9, 0),
     # 5 V for the ADC, with capacitors at the 5 V pin under the module
     'U4': (47, 83, 0), 'C6': (38.8, 83, 90), 'C7': (54.5, 84.4, 90), 'C29': (54.4, FILT - 7.6, 270), 'C28': (51.8, FILT - 7.6, 270),
     # clock
@@ -233,7 +236,7 @@ def silk(b):
 
 
 SILK = [('STATIC TEST STAND LOGGER', W - 42, 100, 1.6), ('2027  www.steeman.be', W - 40, 103, 1.2), ('REV. O', 105, 103, 1.0), ('Hammond 1455T1601, 160 mm', 154, 95, .9, 90), ('BATTERY 3S', 17.5, 15.7, 1.0), ('POWER', 31, 18, .9),
-        ('FRONT', 107.2, 2, .9), ('BACK', 32.9, H - 3, 1.0, 90), ('STATUS', 57.6, 10.4, .9), ('CLOCK', 101.6, 10.4, .9),
+        ('FRONT', 107.2, 2, .9), ('BACK', 32.9, H - 3, 1.0, 90), ('STATUS', 63.6, 7, .9, 90), ('K', CX - 20.73, 8.4, .8), ('R37', CX - 26.2, 13, .8), ('CLOCK', 101.6, 10.4, .9),
         ('LM2596HVS: SET TO 5.0 V', 33, 48, 1.4), ('IN', 14.3, 54, 1.2), ('5 V OUT', 51, 54, 1.2), ('BUCKBOOST02: SET TO 24 V', 126.2, 48, 1.4), ('IN', 107.5, 54, 1.2), ('24 V OUT', 144.2, 54, 1.2),
         ('ADS1256', 41, 122, 1.4), ('ANALOG FILTERS', 18, 125.5, .9), ('ESP32-S3', CX, 25, 1.4), ('USB', CX, 2.5, 1.2), ('SD CARD', 120.3, 6, 1.2), ('ISOLATED', RX - .2, H - 23, 1.0, 90),
         ('24 V LOOP, 27 mA', 82, 95.8, .9), ('LOAD CELL 5 V', 19, 78, .9), ('ADC 5 V', 47, 76.6, .9)]

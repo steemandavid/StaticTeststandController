@@ -96,7 +96,7 @@ This gives the exact moment voltage reaches the igniter. It is connected across 
 | SD card module, SPI | Existing, bare 3.3 V board without regulator; FAT32 |
 | DS3231MZ+ clock chip and CR2032 holder | On the carrier board, 3.3 V. Its 1 Hz output drives a red LED and GPIO 7; the firmware must enable that output |
 | Buzzer | From the old REMOTE |
-| Status LED | Side-looking RGB LED (XL-4020RGBC-2812B, WS2812 protocol) at the front edge of the carrier board, GPIO 48 |
+| Status LED | 5 mm RGB LED, common cathode (Luckylight LL-509RGBM2E-002, Gotron LED5RGB4), bent at the front edge of the carrier board. PWM on GPIO 3 (red), 46 (green), 45 (blue) |
 | 3x PC817 | TRIG, ARM, IGN |
 | Load cell | Existing 40 kg cell, connected directly to the ADC (§3.2.1) |
 | Pressure transducer | Existing 0-160 bar, 4-20 mA (§3.2.2) |
@@ -214,14 +214,15 @@ Four digital inputs, wire to ground, 10 kΩ pull-up to 3.3 V, 1 kΩ series resis
 | 6 | IGN in | 21 | ADC DRDY |
 | 7 | 1 Hz from the clock | 39-42 | Break wires 1-4 |
 | 8 | I2C SDA (RTC) | 47 | Buzzer |
-| 9 | I2C SCL (RTC) | 48 | Status LED at the front edge; also drives the built-in WS2812 on boards that have it on GPIO 48 |
+| 9 | I2C SCL (RTC) | 48 | Built-in WS2812 on boards that have it: same colour as the status LED |
 | 10 | SD CS | | |
 | 11 | SD MOSI | | |
 | 12 | SD CLK | | |
-| 13 | SD MISO | | |
+| 13 | SD MISO | 3, 46, 45 | Status LED red, green, blue |
 
 - The ADC and SD card use separate SPI buses, so a slow card cannot delay sampling. The thermocouple converter shares SCLK and MISO with the ADC; the firmware reads it between two ADC frames, with the ADC deselected.
-- Do not use: 3, 45, 46 (strapping), 19, 20 (USB), 26-37 (flash and PSRAM), 43, 44 (UART). GPIO 38 stays free because some boards have their RGB LED there; check which pin this board uses.
+- 3, 45 and 46 are strapping pins, read at reset. The status LED (to ground) can only pull them low, which is what a normal start needs. Do not connect anything that pulls 45 or 46 high.
+- Do not use: 19, 20 (USB), 26-37 (flash and PSRAM), 43, 44 (UART). GPIO 38 stays free because some boards have their RGB LED there; check which pin this board uses.
 
 ### 3.6 Carrier board and power
 
@@ -659,6 +660,7 @@ This adds to the RLC Operations Manual §5.9 and does not replace it.
 | D-32 | 3.3 V stays from the ESP32 module, no separate regulator; RST of the clock chip stays unconnected (2026-12-31) |
 | D-33 | Board revision O after a review: capacitors at the ADC and SD card, input filters under the ADC module, 100 kΩ pull-down on the buzzer transistor, 52 test points (2026-12-31) |
 | D-34 | Cooling slots in the front and back panel only, not in the extrusion (2026-12-31) |
+| D-35 | Status LED is a plain 5 mm RGB LED soldered on the board, on three GPIOs; replaces the side-looking addressable LED, which JLCPCB only fits with its dearer Standard assembly (2026-12-31) |
 
 ### 12.2 Still to decide
 

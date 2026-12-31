@@ -19,9 +19,9 @@ def conn(ref, n):                    # opening for a pluggable terminal block
 # openings: x centre on the carrier PCB, width, z from, z to (above the carrier PCB top); holes: x, z, diameter; texts: string, x, z, size
 FRONT = dict(
     cut=[(P['J1'][0] - 2.5, 15, -.5, 8), (P['U6'][0], 26, 9.2, 19.2), (P['U8'][0] + 6.35, 18, .5, 9)],
-    hole=[(P['SW1'][0], 3.4, 7.2), (144.2, 23, 6.5), (P['D16'][0], 1.3, 4), (D5, 2, 3.6)] + [(P['BZ1'][0] + 3.8 + dx, 6 + dz, 1.5) for dx, dz in ((0, 0), (3, 0), (-3, 0), (0, 3), (0, -3))],
+    hole=[(P['SW1'][0], 3.4, 7.2), (144.2, 23, 6.5), (P['D16'][0], 3, 5.6), (D5, 2, 3.6)] + [(P['BZ1'][0] + 3.8 + dx, 6 + dz, 1.5) for dx, dz in ((0, 0), (3, 0), (-3, 0), (0, 3), (0, -3))],
     text=[('BATTERY 3S', P['J1'][0] - 2.5, 10, 1.6), ('11.1 V  XT30', P['J1'][0] - 2.5, -3, 1.2), ('POWER', P['SW1'][0], 10.4, 1.6), ('ON', P['SW1'][0] - 6, 3.4, 1.2), ('OFF', P['SW1'][0] + 5.8, 3.4, 1.2), ('USB', P['U6'][0], 21.2, 1.6), ('SD CARD', P['U8'][0] + 6.35, 11, 1.6),
-          ('ANTENNA', 144.2, 29, 1.6), ('STATUS', P['D16'][0], 5, 1.3), ('CLOCK', D5, 5, 1.3), ('STATIC TEST STAND LOGGER', 79.6, -3.4, 2.2), ('2027  www.steeman.be', 79.6, -7.2, 1.6)])
+          ('ANTENNA', 144.2, 29, 1.6), ('STATUS', P['D16'][0], 7.3, 1.3), ('CLOCK', D5, 5, 1.3), ('STATIC TEST STAND LOGGER', 79.6, -3.4, 2.2), ('2027  www.steeman.be', 79.6, -7.2, 1.6)])
 BW = ((P['J7'][0] + P['J10'][0]) / 2 + 2.54, P['J10'][0] - P['J7'][0] + 5.08 + 8.3, -.5, 16)   # one opening for the four break wire terminals
 BACK = dict(
     cut=[conn('J3', 3), conn('J2', 5), BW, conn('J14', 2), conn('J13', 2)], hole=[(P['J5'][0], 10, 18)],

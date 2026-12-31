@@ -1,6 +1,7 @@
 #include "indicator.h"
 #include "config.h"
 #include "driver/gpio.h"
+#include "driver/ledc.h"
 #include "esp_log.h"
 #include "freertos/FreeRTOS.h"
 #include "freertos/queue.h"
@@ -14,6 +15,30 @@ static QueueHandle_t s_q;
 
 void indicator_sound(sound_t s) { if (s_q) xQueueSend(s_q, &s, 0); }
 
+/* Status LED on the front panel: 8 bit PWM per colour, 0x60 in the table below is full brightness */
+static const int LED_PINS[3] = {PIN_LED_R, PIN_LED_G, PIN_LED_B};
+
+static void panel_led_init(void)
+{
+    ledc_timer_config_t t = {.speed_mode = LEDC_LOW_SPEED_MODE, .duty_resolution = LEDC_TIMER_8_BIT, .timer_num = LEDC_TIMER_0,
+                             .freq_hz = 5000, .clk_cfg = LEDC_AUTO_CLK};
+    ESP_ERROR_CHECK_WITHOUT_ABORT(ledc_timer_config(&t));
+    for (int i = 0; i < 3; i++) {
+        ledc_channel_config_t c = {.gpio_num = LED_PINS[i], .speed_mode = LEDC_LOW_SPEED_MODE, .channel = LEDC_CHANNEL_0 + i,
+                                   .timer_sel = LEDC_TIMER_0};
+        ESP_ERROR_CHECK_WITHOUT_ABORT(ledc_channel_config(&c));
+    }
+}
+
+static void panel_led_set(uint32_t rgb)
+{
+    for (int i = 0; i < 3; i++) {
+        uint32_t v = (rgb >> (16 - 8 * i) & 0xFF) * 8 / 3;
+        ledc_set_duty(LEDC_LOW_SPEED_MODE, LEDC_CHANNEL_0 + i, v > 255 ? 255 : v);
+        ledc_update_duty(LEDC_LOW_SPEED_MODE, LEDC_CHANNEL_0 + i);
+    }
+}
+
 static void task(void *arg)
 {
     led_strip_handle_t led = NULL;
@@ -21,6 +46,7 @@ static void task(void *arg)
                              .color_component_format = LED_STRIP_COLOR_COMPONENT_FMT_GRB};
     led_strip_rmt_config_t rc = {.resolution_hz = 10 * 1000 * 1000};
     if (led_strip_new_rmt_device(&sc, &rc, &led) != ESP_OK) led = NULL;
+    panel_led_init();
 
     /* A sound is a row of bits of 100 ms, the lowest first */
     static const uint16_t SOUNDS[] = {[SOUND_READY] = 0x1, [SOUND_LOST] = 0x5, [SOUND_SAVED] = 0x3FF, [SOUND_SD] = 0x15};
@@ -49,9 +75,12 @@ static void task(void *arg)
         /* Blinking means "the firmware runs", so it stops when sampling or logic stops */
         if (!logic_alive()) { c = 0x600000; period = 0; }
         if (period && n * STEP_MS % period >= period / 2) c = 0;
-        if (led && (c != lastcol || n % 50 == 0)) {
-            led_strip_set_pixel(led, 0, c >> 16, c >> 8 & 0xFF, c & 0xFF);
-            led_strip_refresh(led);
+        if (c != lastcol || n % 50 == 0) {
+            panel_led_set(c);
+            if (led) {
+                led_strip_set_pixel(led, 0, c >> 16, c >> 8 & 0xFF, c & 0xFF);
+                led_strip_refresh(led);
+            }
             lastcol = c;
         }
 

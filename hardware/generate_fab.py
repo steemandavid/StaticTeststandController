@@ -6,7 +6,7 @@ import pcbnew
 HERE = os.path.dirname(os.path.abspath(__file__)); PCB = f'{HERE}/logger/logger.kicad_pcb'; OUT = f'{HERE}/fab'
 # JLCPCB places parts with its own footprints. Differences from KiCad, found by comparing the pads of each LCSC part
 # with this board: extra rotation, and origin offset in the footprint (mm)
-ROT = {'SOT-23': (180, 0, 0), 'SOT-89-3': (180, -.59, 0), 'TO-252-2': (0, -1.56, 0), 'LED_Xinglight_XL-4020RGBC-2812B_4x2mm_P0.85mm': (180, 0, .3), 'SOIC-8_3.9x4.9mm_P1.27mm': (270, 0, 0)}
+ROT = {'SOT-23': (180, 0, 0), 'SOT-89-3': (180, -.59, 0), 'TO-252-2': (0, -1.56, 0), 'SOIC-8_3.9x4.9mm_P1.27mm': (270, 0, 0)}
 
 run = lambda *a: subprocess.run(('kicad-cli', 'pcb') + a, check=True, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
 def gerbers(pcb, name):              # farnell_bom.csv in the same folder is written by hand
@@ -23,7 +23,7 @@ for n in ('front_panel', 'back_panel'): gerbers(f'{HERE}/panels/{n}.kicad_pcb', 
 lcsc = {}
 for r in csv.DictReader(open(f'{HERE}/logger/logger_parts_lcsc.csv')):
     for ref in r['References'].split(): lcsc[ref] = r
-farnell = {ref for r in csv.DictReader(open(f'{OUT}/farnell_bom.csv')) for ref in r['Reference'].split(', ')}
+farnell = {'D16'} | {ref for r in csv.DictReader(open(f'{OUT}/farnell_bom.csv')) for ref in r['Reference'].split(', ')}   # D16 comes from Gotron
 b = pcbnew.LoadBoard(PCB); smd, hand, cpl = collections.OrderedDict(), [], []
 key = lambda f: (f.GetReference().rstrip('0123456789'), int(f.GetReference().lstrip('ABCDEFGHIJKLMNOPQRSTUVWXYZ')))
 for f in sorted(b.GetFootprints(), key=key):

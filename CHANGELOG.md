@@ -27,7 +27,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
   - New R35 (100 k) keeps the buzzer silent during start-up
   - Regulator heat checked: no heat sink needed. More cooling copper and vias at the three linear regulators
   - 52 test points, listed in `hardware/testpoints.py`
-  - 86 SMD parts. Farnell BOM unchanged
+  - 86 SMD parts, 12 of 32 part numbers "extended" at JLCPCB (10 nF and MMBT3904 replaced by basic parts), so that the cheaper Economic assembly is possible
+  - Status LED D16: 5 mm RGB LED (common cathode, hand-soldered) on GPIO 3, 46 and 45 instead of a side-looking addressable LED. New R36 and R37, C25 removed. Panel hole 5.6 mm; firmware drives it with PWM
   - Paper print is now A4 portrait
 
 ### Hardware, revision N - 2026-12-31

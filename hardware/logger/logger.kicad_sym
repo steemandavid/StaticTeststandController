@@ -860,7 +860,7 @@
 			)
 		)
 	)
-	(symbol "RGB_LED_4020"
+	(symbol "RGB_LED_5mm"
 		(pin_names
 			(offset 0.762)
 		)
@@ -868,15 +868,15 @@
 		(in_bom yes)
 		(on_board yes)
 		(property "Reference" "D"
-			(at 0 6.35 0)
+			(at 0 11.43 0)
 			(effects
 				(font
 					(size 1.27 1.27)
 				)
 			)
 		)
-		(property "Value" "RGB_LED_4020"
-			(at 0 -3.81 0)
+		(property "Value" "RGB_LED_5mm"
+			(at 0 -11.43 0)
 			(effects
 				(font
 					(size 1.27 1.27)
@@ -901,7 +901,7 @@
 				)
 			)
 		)
-		(property "Description" "Addressable RGB LED, light leaves sideways, XL-4020RGBC-2812B"
+		(property "Description" "5 mm RGB LED, common cathode, Luckylight LL-509RGBM2E-002"
 			(at 0 0 0)
 			(hide yes)
 			(effects
@@ -910,10 +910,10 @@
 				)
 			)
 		)
-		(symbol "RGB_LED_4020_0_1"
+		(symbol "RGB_LED_5mm_0_1"
 			(rectangle
-				(start -7.62 5.08)
-				(end 7.62 -2.54)
+				(start -5.08 10.16)
+				(end 5.08 -10.16)
 				(stroke
 					(width 0.254)
 					(type default)
@@ -923,18 +923,18 @@
 				)
 			)
 		)
-		(symbol "RGB_LED_4020_1_1"
-			(pin input line
-				(at -10.16 2.54 0)
+		(symbol "RGB_LED_5mm_1_1"
+			(pin passive line
+				(at -7.62 7.62 0)
 				(length 2.54)
-				(name "DI"
+				(name "B"
 					(effects
 						(font
 							(size 1.27 1.27)
 						)
 					)
 				)
-				(number "4"
+				(number "1"
 					(effects
 						(font
 							(size 1.0 1.0)
@@ -942,10 +942,10 @@
 					)
 				)
 			)
-			(pin output line
-				(at -10.16 0 0)
+			(pin passive line
+				(at -7.62 0 0)
 				(length 2.54)
-				(name "DO"
+				(name "R"
 					(effects
 						(font
 							(size 1.27 1.27)
@@ -960,17 +960,17 @@
 					)
 				)
 			)
-			(pin power_in line
-				(at 10.16 2.54 180)
+			(pin passive line
+				(at -7.62 -7.62 0)
 				(length 2.54)
-				(name "VDD"
+				(name "G"
 					(effects
 						(font
 							(size 1.27 1.27)
 						)
 					)
 				)
-				(number "3"
+				(number "4"
 					(effects
 						(font
 							(size 1.0 1.0)
@@ -978,17 +978,17 @@
 					)
 				)
 			)
-			(pin power_in line
-				(at 10.16 0 180)
+			(pin passive line
+				(at 7.62 0 180)
 				(length 2.54)
-				(name "GND"
+				(name "K"
 					(effects
 						(font
 							(size 1.27 1.27)
 						)
 					)
 				)
-				(number "1"
+				(number "3"
 					(effects
 						(font
 							(size 1.0 1.0)

@@ -2,7 +2,7 @@
 /* BUILD_NUMBER is raised by scripts/increment_version.py */
 #define VERSION_MAJOR   3
 #define VERSION_MINOR   1
-#define BUILD_NUMBER    1
+#define BUILD_NUMBER    2
 
 #define STRINGIFY(x) #x
 #define TOSTRING(x) STRINGIFY(x)

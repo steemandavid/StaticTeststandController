@@ -121,8 +121,8 @@ text('4 mA = 0.48 V, 20 mA = 2.40 V\n(ADC limit with buffer: 3 V)', 62, 83)
 # ================================================================= ESP32
 frame('ESP32-S3 DEV BOARD', 82, 4, 123, 34)
 m = place('logger:ESP32-S3-DevKitC-1U_N16R8', 'U6', 'ESP32-S3 N16R8, external antenna', 103, 19, rpos=(-6, -12.7), vpos=(-6, 12.1), just='left', fp='logger:ESP32-S3_44pin', note='2x 22-pin female header; rows 25.4 mm apart')
-left = {4: 'TRIG', 5: 'ARM', 6: 'IGN', 7: 'RTC_1HZ', 8: 'ADC_MOSI', 9: 'ADC_SCLK', 10: 'ADC_MISO', 11: 'ADC_CS', 12: 'I2C_SDA', 15: 'I2C_SCL', 16: 'SD_CS', 17: 'SD_MOSI', 18: 'SD_CLK', 19: 'SD_MISO', 20: 'ADC_RST'}
-right = {26: 'VBAT_SENSE', 27: 'TC_CS', 28: 'BW4', 29: 'BW3', 30: 'BW2', 31: 'BW1', 38: 'RGB', 39: 'BUZZER', 40: 'ADC_DRDY', 24: 'ESP_TX', 25: 'ESP_RX', 32: 'ESP_IO38', 36: 'ESP_BOOT'}
+left = {4: 'TRIG', 5: 'ARM', 6: 'IGN', 7: 'RTC_1HZ', 8: 'ADC_MOSI', 9: 'ADC_SCLK', 10: 'ADC_MISO', 11: 'ADC_CS', 12: 'I2C_SDA', 13: 'LED_R', 14: 'LED_G', 15: 'I2C_SCL', 16: 'SD_CS', 17: 'SD_MOSI', 18: 'SD_CLK', 19: 'SD_MISO', 20: 'ADC_RST'}
+right = {26: 'VBAT_SENSE', 27: 'TC_CS', 28: 'BW4', 29: 'BW3', 30: 'BW2', 31: 'BW1', 37: 'LED_B', 38: 'ESP_IO48', 39: 'BUZZER', 40: 'ADC_DRDY', 24: 'ESP_TX', 25: 'ESP_RX', 32: 'ESP_IO38', 36: 'ESP_BOOT'}
 for n in range(1, 45):
     x, y = m.pins[str(n)]
     if n in left:
@@ -245,10 +245,10 @@ wire(co, (co[0], bm[1])); wire((co[0], bm[1]), bm); gnd_at(q1.pins['2'], .5)
 wire(bp, (co[0], bp[1])); wire((co[0], bp[1]), (16, bp[1])); pwr('+5V', co[0], bp[1]) ; dot(co[0], bp[1])
 d = place('Diode:1N4148W', 'D13', '1N4148W', 16, 99.5, rot=270, rpos=(-1, 0), vpos=(-1, .5), just='right', show_value=False, fp='Diode_SMD:D_SOD-123')
 wire((16, bp[1]), d.pins['1']); wire(d.pins['2'], (16, bm[1] + 1.5), (co[0], bm[1] + 1.5)) if d.pins['2'][1] != bm[1] + 1.5 else wire(d.pins['2'], (co[0], bm[1] + 1.5)); dot(co[0], bm[1] + 1.5)
-m = place('logger:RGB_LED_4020', 'D16', 'XL-4020RGBC-2812B', 40, 106.5, rpos=(-3, -2.4), vpos=(-9.5, 2.3), just='left', fp='LED_SMD:LED_Xinglight_XL-4020RGBC-2812B_4x2mm_P0.85mm', note='Status LED at the front edge, LCSC C3647024')
-p = m.pins; y = p['4'][1]
-r33 = place(R_, 'R33', '330R', 32, y, rot=90, fp=R08); lo, hi = sorted(r33.pins.values()); gl('RGB', 30, y, 'l'); wire((30, y), lo); wire(hi, p['4']); nc(p['2'])
-c25 = place(C_, 'C25', '100n', 46.5, p['3'][1] + 1.5, fp=C08, rpos=(-3.4, .6), vpos=(-3.4, 1.4)); wire(p['3'], c25.pins['1']); pwr('+5V', 45, p['3'][1]); dot(45, p['3'][1]); gnd_at(c25.pins['2'], .5); gnd_at(p['1'], .5)
+m = place('logger:RGB_LED_5mm', 'D16', 'RGB 5 mm', 41, 105, rpos=(-2, -4.6), vpos=(0, -4.6), just='left', fp='logger:LED5_RGB_Horizontal', note='Status LED, bent, looks through the front panel. Common cathode. Gotron LED5RGB4')
+p = m.pins; gnd_at(p['3'], .5)
+for r, v, n, k in (('R37', '47R 1%', 'LED_B', '1'), ('R33', '330R', 'LED_R', '2'), ('R36', '47R 1%', 'LED_G', '4')):
+    y = p[k][1]; r = place(R_, r, v, 34, y, rot=90, fp=R08); lo, hi = sorted(r.pins.values()); gl(n, 32, y, 'l'); wire((32, y), lo); wire(hi, p[k])
 
 # ================================================================= IGNITER TAP
 frame('IGNITER TAP', 49.5, 92, 91.5, 110.5)

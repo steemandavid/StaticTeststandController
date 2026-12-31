@@ -21,7 +21,10 @@
 #define PIN_ADC_DRDY  21
 #define PIN_BW1       39 /* 39-42: HIGH = broken */
 #define PIN_BUZZER    47 /* HIGH = sound (active buzzer behind a transistor) */
-#define PIN_RGB_LED   48
+#define PIN_LED_R     3   /* status LED, common cathode: HIGH = on. 3, 45 and 46 are read at reset; the LED can only pull them low, which is what a normal start needs */
+#define PIN_LED_G     46
+#define PIN_LED_B     45
+#define PIN_RGB_LED   48  /* built-in WS2812 of many boards, shows the same colour */
 
 #define VBAT_DIVIDER  4.3f /* 33k / 10k */
 

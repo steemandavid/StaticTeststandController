@@ -25,7 +25,6 @@ C21,10n,Capacitor_SMD:C_0805_2012Metric,,yes
 C22,10n,Capacitor_SMD:C_0805_2012Metric,,yes
 C23,100n,Capacitor_SMD:C_0805_2012Metric,,yes
 C24,100n,Capacitor_SMD:C_0805_2012Metric,,yes
-C25,100n,Capacitor_SMD:C_0805_2012Metric,,yes
 C26,100n,Capacitor_SMD:C_0805_2012Metric,,yes
 C27,10n,Capacitor_SMD:C_0805_2012Metric,,yes
 C28,10u 10V,Capacitor_SMD:C_0805_2012Metric,,yes
@@ -46,7 +45,7 @@ D12,BAV99,Package_TO_SOT_SMD:SOT-23,,yes
 D13,1N4148W,Diode_SMD:D_SOD-123,,yes
 D14,5.1V,Diode_SMD:D_SOD-123,BZT52C5V1,yes
 D15,RED 1 Hz,LED_THT:LED_D3.0mm_Horizontal_O1.27mm_Z2.0mm,"3 mm red LED, bent, looks through the front panel. Blinks with the clock",yes
-D16,XL-4020RGBC-2812B,LED_SMD:LED_Xinglight_XL-4020RGBC-2812B_4x2mm_P0.85mm,"Status LED at the front edge, LCSC C3647024",yes
+D16,RGB 5 mm,logger:LED5_RGB_Horizontal,"Status LED, bent, looks through the front panel. Common cathode. Gotron LED5RGB4",yes
 F1,2A 16V,Fuse:Fuse_1812_4532Metric,Resettable fuse,yes
 J1,BATTERY 3S,Connector_AMASS:AMASS_XT30PW-M_1x02_P2.50mm_Horizontal,"3S LiPo, XT30. Footprint pad 1 is MINUS, pad 2 is PLUS",yes
 J2,LOAD CELL,logger:MSTBA-5.08-5P,,yes
@@ -96,6 +95,8 @@ R32,1k,Resistor_SMD:R_0805_2012Metric,,yes
 R33,330R,Resistor_SMD:R_0805_2012Metric,,yes
 R34,10k,Resistor_SMD:R_0805_2012Metric,,yes
 R35,100k,Resistor_SMD:R_0805_2012Metric,Keeps the buzzer silent while the ESP32 starts,yes
+R36,47R 1%,Resistor_SMD:R_0805_2012Metric,,yes
+R37,47R 1%,Resistor_SMD:R_0805_2012Metric,,yes
 SW1,ON/OFF,logger:Toggle_100SP1-M6,"Toggle switch on the PCB, right angle, 5 A: E-Switch 100SP1T2B4M6QE, Farnell 4050978",yes
 U1,"LM2596HVS module, set 5.0 V",logger:LM2596HVS_HW732,"HW-732 step-down module with voltage and current potentiometers, ca. 48 x 24 mm",yes
 U2,"BUCKBOOST02, set 24 V",logger:BuckBoost02,"Joy-IT SBC-BuckBoost02 step-up/step-down module, 48 x 26 mm, EN jumper fitted",yes

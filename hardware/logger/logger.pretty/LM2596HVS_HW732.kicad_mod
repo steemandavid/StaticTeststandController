@@ -7,7 +7,7 @@
 	(property "Reference" ""
 		(at 0 0 0)
 		(layer "F.SilkS")
-		(uuid "634ff1a6-6108-4cf5-8db8-3b022b7520f6")
+		(uuid "95829bae-263a-4c39-88b7-c417c691ecca")
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -17,7 +17,7 @@
 	(property "Value" ""
 		(at 0 25 0)
 		(layer "F.Fab")
-		(uuid "5debb1fd-fd5e-44eb-b0fa-38179bb2789d")
+		(uuid "73112b53-e478-4ccf-b90e-ce2bd0fc8514")
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -28,7 +28,7 @@
 		(at 0 0 0)
 		(layer "F.Fab")
 		(hide yes)
-		(uuid "b2a3d200-6a52-49ac-abb2-6d83ce1e372b")
+		(uuid "d19cbe22-7177-46da-881e-60631a2c26d3")
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -39,7 +39,7 @@
 		(at 0 0 0)
 		(layer "F.Fab")
 		(hide yes)
-		(uuid "00747c4d-bb46-428a-b98b-dcbcec60233b")
+		(uuid "b6e1b47d-a086-4f61-84e1-f93067624017")
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -57,7 +57,7 @@
 		)
 		(fill no)
 		(layer "F.SilkS")
-		(uuid "99b22bd6-952a-443e-9910-8efa7c89e503")
+		(uuid "16e7c183-f6ee-402c-95fa-d39331ee35a2")
 	)
 	(fp_rect
 		(start -12 -24)
@@ -68,7 +68,7 @@
 		)
 		(fill no)
 		(layer "F.CrtYd")
-		(uuid "679e3b0e-a976-4716-8941-c3d436fb853e")
+		(uuid "94192ba5-484b-4c5b-a807-623e47d2a39e")
 	)
 	(fp_rect
 		(start -12 -24)
@@ -79,7 +79,7 @@
 		)
 		(fill no)
 		(layer "F.Fab")
-		(uuid "ec772b09-a9ce-496c-b780-f5d7c8d9a1fd")
+		(uuid "94c034c5-b068-4e8e-93d5-657afcdc7857")
 	)
 	(pad "1" thru_hole rect
 		(at 9.8 -21.75)
@@ -88,7 +88,7 @@
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
 		(thermal_bridge_angle 45)
-		(uuid "239d9782-3717-49d4-a4bf-a851f92989cd")
+		(uuid "fd2a921e-65b3-47b0-83d9-01d0612cc09f")
 	)
 	(pad "2" thru_hole circle
 		(at -10.32 -22.28)
@@ -96,7 +96,7 @@
 		(drill 1.6)
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
-		(uuid "d0a23691-cf00-416f-83e5-759117f42ec4")
+		(uuid "cd5d9f5e-1b8f-420c-bf18-f91550a728ae")
 	)
 	(pad "3" thru_hole circle
 		(at 9.95 21.9)
@@ -104,7 +104,7 @@
 		(drill 1.6)
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
-		(uuid "eb049d6d-4de4-4610-b9b5-21bdb5bb8d55")
+		(uuid "6c8175f1-1335-41aa-b51e-466dcde2af4b")
 	)
 	(pad "4" thru_hole circle
 		(at -9.9 21.9)
@@ -112,7 +112,7 @@
 		(drill 1.6)
 		(layers "*.Cu" "*.Mask")
 		(remove_unused_layers no)
-		(uuid "3b549494-f77c-4765-8d64-16ff4e0e7b6c")
+		(uuid "9300e10d-2e6c-4e18-b35e-ceb860d67edf")
 	)
 	(embedded_fonts no)
 	(model "${KIPRJMOD}/models/LM2596HVS_HW732.wrl"

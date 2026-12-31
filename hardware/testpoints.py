@@ -9,7 +9,7 @@ GROUPS = [
     ('ADC BUS', 66, 108.19, 'down', [('SCLK', 'ADC_SCLK'), ('MOSI', 'ADC_MOSI'), ('MISO', 'ADC_MISO'), ('DRDY', 'ADC_DRDY'), ('CS', 'ADC_CS'), ('RST', 'ADC_RST'), ('TC CS', 'TC_CS'), ('GND', 'GND')]),
     ('SD', 104, 13.5, 'down', [('CS', 'SD_CS'), ('MOSI', 'SD_MOSI'), ('CLK', 'SD_CLK'), ('MISO', 'SD_MISO'), ('GND', 'GND')]),
     ('CLOCK', 104, 28.5, 'down', [('SDA', 'I2C_SDA'), ('SCL', 'I2C_SCL'), ('1HZ', 'RTC_1HZ'), ('VBAT', 'VBAT_RTC'), ('GND', 'GND')]),
-    ('ESP32', 73, 68, 'right', [('RST', 'ESP_RST'), ('BOOT', 'ESP_BOOT'), ('TX', 'ESP_TX'), ('RX', 'ESP_RX'), ('IO38', 'ESP_IO38'), ('BUZZ', 'BUZZER'), ('RGB', 'RGB'), ('GND', 'GND')]),
+    ('ESP32', 73, 68, 'right', [('RST', 'ESP_RST'), ('BOOT', 'ESP_BOOT'), ('TX', 'ESP_TX'), ('RX', 'ESP_RX'), ('IO38', 'ESP_IO38'), ('BUZZ', 'BUZZER'), ('IO48', 'ESP_IO48'), ('GND', 'GND')]),
     ('RLC LOGIC', 109.5, 123, 'right', [('TRIG', 'TRIG'), ('ARM', 'ARM'), ('IGN', 'IGN'), ('GND', 'GND')]),
     ('BREAK WIRES', 74, 133, 'right', [('BW1', 'BW1'), ('BW2', 'BW2'), ('BW3', 'BW3'), ('BW4', 'BW4'), ('GND', 'GND')]),
 ]
