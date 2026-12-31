@@ -117,9 +117,10 @@ The logger ground must not be connected to the RLC ground.
 | AIN3 | Load cell excitation, via 1:2 divider | 1 | Slow slot |
 | AIN4-7 | Spare | - | - |
 
-- When it switches channels, the ADS1256 manages about 3800 readings/s at the 15 kSPS setting (4374/s maximum at 30 kSPS). Eight channels at 1000 Hz would need 8000/s.
+- When it switches channels, the ADS1256 manages about 3800 readings/s at the 15 kSPS setting (4374/s maximum at 30 kSPS). Eight channels at 1000 Hz would need 8000/s. The firmware uses **30 kSPS**: at 15 kSPS the commands between the readings would leave no time in the 1 ms frame. T-11 and T-12 must confirm this.
 - Each 1 ms frame has three slots: thrust, pressure and one slow channel, so 3000 readings/s.
 - Thrust and pressure in one frame are about 0.3 ms apart. This is accepted and noted in the file header.
+- The slow slot normally reads the excitation. One time in four it reads S+ or S- against ground: with a connected bridge both are at half the excitation, with a loose wire they drift away. This detects a missing load cell without disturbing the measurement.
 - Input buffer **on**, because at gain 64 the unbuffered input would load the bridge. This limits every input to 0-3 V, which all signals above respect.
 - Filters: load cell 2.2 kΩ per leg + 100 nF C0G across the pair; pressure 1 kΩ + 470 nF. Both are about 340 Hz.
 
@@ -231,7 +232,7 @@ The schematic is `hardware/logger/logger.kicad_sch` (revision N), the board `har
 - The 5 V supply for the ADC (LM78M05) and the load cell excitation (L78L05) are separate linear regulators fed from the battery. They lose about 0.2 W but add no switching noise.
 - The hand-soldered parts are ordered at Farnell (`hardware/fab/farnell_bom.csv`).
 - Every SMD part has an LCSC number: `hardware/logger/logger_parts_lcsc.csv`, made by `hardware/lcsc_parts.py`, which also checks stock and price.
-- Production files for JLCPCB: `hardware/fab/` (gerbers, BOM and placement of the 78 SMD parts), made by `hardware/generate_fab.py`. JLCPCB fits the SMD parts on the front only.
+- Production files for JLCPCB: `hardware/fab/` (gerbers, BOM and placement of the 82 SMD parts), made by `hardware/generate_fab.py`. JLCPCB fits the SMD parts on the front only.
 - Set both power modules with a multimeter **before** connecting anything else. The BuckBoost02 needs its EN jumper fitted.
 - The current limit of the LM2596HVS module probably does not work here, because IN- and OUT- are both connected to ground. The fuse and the limit in the chip itself protect the circuit.
 - The red 1 Hz LED shows that the clock runs. It does **not** show that the firmware runs; the RGB LED does that (§4.1).
@@ -291,7 +292,7 @@ NOT_READY cannot stop the RLC from firing, because the logger has no influence o
 
 ### 4.4 Time zero
 
-Time zero is, in order of preference: IGN rising edge, TRIG rising + 2.000 s, or the first event (thrust, pressure or break wire). The log states which one was used.
+Time zero is, in order of preference: IGN rising edge, TRIG rising + 2.000 s, or the first event (thrust, pressure or break wire). The log states which one was used. IGN must last at least 3 ms. If TRIG stays on for more than 2.5 s without IGN, the motor counts as fired: an aborted countdown drops TRIG before ignition.
 
 ### 4.5 Ending a recording
 
@@ -301,11 +302,11 @@ End detection is deliberately lenient: recording too long costs nothing, stoppin
 
 **Burnout** is detected when thrust **and** pressure have both fallen below `end_level_pct` (10%) of their peak above baseline, or below the start threshold if that is higher.
 
-**The recording ends only when all of these are true:**
+**The recording ends only when all of these are true** (and never while the RLC is armed or TRIG is on, except at the 15 min limit or with *Stop recording*):
 
 - at least `min_record_s` (60 s) since time zero
 - at least `post_burn_s` (**20 s**) since the last detected burnout
-- during those 20 s nothing happened: no rise above the burnout level, no break-wire change, and thrust and pressure each changed by less than `end_stable_pct` (3%) of their peak
+- during those 20 s nothing happened: no rise above the burnout level, no break-wire change, and thrust and pressure each changed by less than `end_stable_pct` (3%) of their peak (at least 2 N and 0.5 bar with the default thresholds)
 - with a thermocouple connected: the cooling curve has been recorded (see below)
 
 Any new activity, such as a second burn after a chuff, restarts the 20 s.
@@ -323,10 +324,14 @@ Any new activity, such as a second burn after a chuff, restarts the 20 s.
 | Fired, but no burn seen (misfire or slow ignition) | Keep recording for the full `max_record_s` |
 | Countdown aborted (TRIG seen, no IGN, no events) | Stop after `min_record_s`; mark `ABORTED` |
 | Disarmed before the countdown (no TRIG, no events) | Stop after 20 s; mark `ABORTED` |
+| RLC cable lost after arming, no events | Keep recording for `max_record_s`: the motor may still be fired |
+| Events (for example a break wire) but no burn and no TRIG | Stop `min_record_s` after time zero, and at least `post_burn_s` after the last event |
+| Memory full and no working SD card | Stop: nothing more can be stored |
+| RLC armed again while the previous test is being saved | A test with a good SD copy skips the rest of its saving; the new recording still contains the 5 s before arming |
 | `max_record_s` (300 s) reached, still activity or cooling curve not complete | Continue on SD card only until the end conditions are met, at most 15 min |
 | *Stop recording* on the page | Stops after confirmation |
 
-Returning to the baseline is not required: in the I400 test the thrust signal settled about 6% of its range above the starting value. The baseline is the average of the 5 s before the start.
+Returning to the baseline is not required: in the I400 test the thrust signal settled about 6% of its range above the starting value. The baseline is the average of the 5 s before the start. For thrust it is also the zero of that test, so a forgotten tare does not spoil the results; the log contains the value.
 
 ### 4.6 Load cell protection
 
@@ -458,7 +463,7 @@ time_s,thrust_N,pressure_bar,temp_C,thrust_raw,pressure_raw,bw,trig,ign,flags
 
 ### 6.4 Results
 
-Peak and average thrust, total impulse, motor class, specific impulse (if propellant mass is entered), peak and average pressure, ignition delay (time zero to 10% of peak thrust), burn time (10% to 10% of peak), break-wire times, highest case temperature and its time (if measured), lost samples, lowest battery voltage, and the reason the recording ended.
+Peak and average thrust, total impulse (from time zero to the end of the burn), motor class, specific impulse (if propellant mass is entered), peak and average pressure, ignition delay (time zero to 10% of peak thrust), burn time (10% to 10% of peak), break-wire times, highest case temperature and its time (if measured), lost samples, lowest battery voltage, and the reason the recording ended.
 
 - If thrust or pressure reached a limit, the results that depend on it are shown as "at least" values.
 - With the present pressure transducer, pressure results carry the note *sensor updates every 0.1 s; short peaks may be missing*.
@@ -493,7 +498,7 @@ Stored in internal flash as `settings.json`, with the previous version kept. The
 | `pressure_range_bar` | 160 |
 | `battery_min_v` | 10.5 |
 | `timezone` | Belgium |
-| Wi-Fi access point name and password, up to 3 known networks | - |
+| Wi-Fi access point name and password, up to 3 known networks | Name `TestStand-XXXX`, random password made at the first start. Kept apart from `settings.json`. Shown on the USB console with the command `wifi` |
 
 ## 7. Calibration
 
@@ -506,7 +511,7 @@ Guided on the *Calibration* tab. Each step shows the live raw value and whether 
 
 ## 8. Firmware
 
-ESP-IDF, single build target.
+ESP-IDF 5.4, single build target. Written on 2026-12-31 and tested on a PC and in an emulator, not yet on hardware: see `IMPLEMENTATION_STATUS.md`.
 
 | Task | Core | Priority | Work |
 |---|---|---|---|
@@ -522,8 +527,9 @@ Core 1 is reserved for sampling. Firmware is updated over USB only.
 
 | Source | Use |
 |---|---|
-| SkyBean `bean_webui`, `bean_context`, `tools/groundstation.html` | Basis for Wi-Fi, HTTP, WebSocket, login, settings and page layout |
-| This project: `rgb_led`, `buzzer`, `test_protocol`, version script | Keep and adapt |
+| SkyBean `bean_webui`, `bean_context`, `tools/groundstation.html` | Example for the page layout, login and connection; the code itself is new |
+| This project: version script | Kept |
+| This project: `rgb_led`, `buzzer`, `test_protocol` | Replaced by `indicator.c` and a small USB console |
 | This project: `state_machine`, `shared_queues`, `safety`, `config.h`, `battery_monitor` | Replace |
 | This project: `igniter`, `esp_now_protocol`, `ping_monitor`, `cmd_dispatch`, `button_led`, `input_handler`, `display_ssd1306`, `remote_main` | Remove |
 | This project: `adc_as1256`, `sd_logger`, `rtc_ds1307`, `settings` | Empty stubs; write from scratch |

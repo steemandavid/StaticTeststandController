@@ -1,0 +1,546 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Test stand logger</title>
+<!-- One file, no internet needed. Also works when opened from a disk. It shows and records; it cannot arm or fire. -->
+<style>
+:root { --bg:#14181f; --card:#1d232d; --text:#e6e9ee; --muted:#9aa3b2; --accent:#4da3ff; --onaccent:#0b1220; --bad:#ff7b7f; --badbg:#e5484d; --ok:#63c174; --warn:#e0ad22; --line:#2c3442; --thrust:#4da3ff; --press:#f0883e; --temp:#d2a8ff; --cmp:#8b949e; }
+[data-theme=sun] { --bg:#fff; --card:#fff; --text:#000; --muted:#333; --accent:#0040c0; --onaccent:#fff; --bad:#b00000; --badbg:#b00000; --ok:#006020; --warn:#7a4b00; --line:#555; --thrust:#0040c0; --press:#b03a00; --temp:#6a1b9a; --cmp:#777; }
+[data-theme=sun] body { font-weight:500; }
+* { box-sizing:border-box; }
+html { font-size:16px; }
+body { margin:0; background:var(--bg); color:var(--text); font:1rem/1.4 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif; }
+[hidden] { display:none !important; }
+header { position:sticky; top:0; z-index:5; background:var(--bg); border-bottom:1px solid var(--line); padding:.4rem .6rem 0; }
+#bar { display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:.35rem; }
+.cell { background:var(--card); border:1px solid var(--line); border-left:.3rem solid var(--line); border-radius:.4rem; padding:.15rem .5rem; min-width:0; }
+.cell .k { display:block; font-size:.7rem; color:var(--muted); text-transform:uppercase; letter-spacing:.04em; }
+.cell .v { display:block; font-weight:700; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; font-variant-numeric:tabular-nums; }
+.ok { border-left-color:var(--ok); } .cell.ok .v, .t-ok { color:var(--ok); }
+.warn { border-left-color:var(--warn); } .cell.warn .v, .t-warn { color:var(--warn); }
+.bad { border-left-color:var(--badbg); } .cell.bad .v, .t-bad { color:var(--bad); }
+.old .v { color:var(--muted) !important; }
+nav { display:flex; gap:.25rem; padding-top:.4rem; overflow-x:auto; align-items:end; }
+nav button { background:none; color:var(--muted); border:1px solid transparent; border-bottom:0; border-radius:.5rem .5rem 0 0; padding:.35rem .8rem; white-space:nowrap; }
+nav button.on { background:var(--card); border-color:var(--line); color:var(--text); }
+nav .sp { flex:1; }
+button { background:var(--accent); color:var(--onaccent); border:0; border-radius:.5rem; padding:.45rem .9rem; font:inherit; font-weight:600; cursor:pointer; }
+button:disabled { opacity:.45; cursor:default; }
+button.g { background:none; color:var(--text); border:1px solid var(--line); }
+button.d { background:none; color:var(--bad); border:1px solid var(--badbg); }
+button.s { padding:.2rem .6rem; font-size:.9rem; }
+input, select, textarea { background:var(--bg); color:var(--text); border:1px solid var(--line); border-radius:.4rem; padding:.35rem .5rem; font:inherit; width:100%; min-width:0; }
+input[type=checkbox] { width:auto; }
+:focus-visible { outline:2px solid var(--accent); outline-offset:1px; }
+main { padding:.6rem; max-width:1500px; margin:auto; }
+section { display:grid; gap:.6rem; }
+.two { grid-template-columns:minmax(0,1fr) minmax(0,1fr); align-items:start; }
+.card { background:var(--card); border:1px solid var(--line); border-radius:.6rem; padding:.6rem .8rem; min-width:0; }
+h2 { font-size:.8rem; text-transform:uppercase; letter-spacing:.06em; color:var(--muted); margin:0 0 .5rem; }
+label { display:block; margin:.4rem 0 .1rem; font-weight:600; }
+.row { display:flex; gap:.5rem; flex-wrap:wrap; align-items:center; margin-top:.5rem; }
+.row input, .row select { width:auto; flex:1; }
+.muted { color:var(--muted); } .small { font-size:.87rem; }
+a { color:var(--accent); }
+p { margin:.3rem 0; }
+#go { font-size:2.6rem; font-weight:800; line-height:1.1; }
+#checks { list-style:none; margin:.5rem 0 0; padding:0; }
+#checks li { display:grid; grid-template-columns:5.2rem 9rem minmax(0,1fr); gap:.4rem; border-top:1px solid var(--line); padding:.28rem 0; }
+#checks b { white-space:nowrap; }
+.nums { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:.6rem; }
+.big { font-size:clamp(1.8rem,4.5vw,3.4rem); font-weight:800; line-height:1.1; font-variant-numeric:tabular-nums; white-space:nowrap; }
+.big small { font-size:1rem; font-weight:600; color:var(--muted); }
+canvas { width:100%; display:block; touch-action:pan-y; }
+.pill { display:inline-block; border:1px solid var(--line); border-radius:9rem; padding:.05rem .7rem; font-weight:700; }
+.pill.on { background:var(--ok); color:var(--bg); } .pill.off { background:var(--badbg); color:#fff; }
+table { border-collapse:collapse; width:100%; }
+td, th { text-align:left; padding:.25rem .5rem .25rem 0; border-top:1px solid var(--line); vertical-align:top; }
+th { color:var(--muted); font-size:.85rem; }
+.scroll { overflow-x:auto; }
+#msg { position:fixed; bottom:1rem; left:50%; transform:translateX(-50%); max-width:92vw; background:var(--card); border:2px solid var(--accent); border-radius:.6rem; padding:.5rem 1rem; z-index:9; box-shadow:0 .5rem 2rem #0008; }
+#msg.bad { border-color:var(--badbg); }
+.fields { display:grid; grid-template-columns:repeat(auto-fill,minmax(13rem,1fr)); gap:.2rem .9rem; }
+.key { display:inline-block; width:.9rem; height:.25rem; vertical-align:middle; margin:0 .3rem 0 .8rem; }
+@media (max-width:760px) { #bar { grid-template-columns:repeat(3,minmax(0,1fr)); } .two { grid-template-columns:minmax(0,1fr); } .nums { grid-template-columns:repeat(2,minmax(0,1fr)); } #checks li { grid-template-columns:4.6rem minmax(0,1fr); } #checks li span:last-child { grid-column:2; } }
+</style>
+</head>
+<body>
+<header>
+  <div id="bar">
+    <div class="cell" id="c-state"><span class="k">State</span><span class="v">unknown</span></div>
+    <div class="cell" id="c-rlc"><span class="k">RLC</span><span class="v">–</span></div>
+    <div class="cell" id="c-age"><span class="k">Data age</span><span class="v">no connection</span></div>
+    <div class="cell" id="c-bat"><span class="k">Battery</span><span class="v">–</span></div>
+    <div class="cell" id="c-sto"><span class="k">Storage</span><span class="v">–</span></div>
+    <div class="cell" id="c-clk"><span class="k">Clock</span><span class="v">–</span></div>
+  </div>
+  <nav id="tabs">
+    <button data-tab="prepare" class="on">1 Prepare</button><button data-tab="live">2 Live</button><button data-tab="results">3 Results</button>
+    <button data-tab="cal">4 Calibration</button><button data-tab="logs">5 Logs</button><button data-tab="set">6 Settings</button>
+    <span class="sp"></span><button id="b-theme" title="Dark or sunlight screen">☀</button><button id="b-login">Log in</button>
+  </nav>
+</header>
+<main>
+  <section id="prepare" class="two">
+    <div class="card"><h2>Go / no-go</h2><div id="go" class="muted">unknown</div><ul id="checks"></ul></div>
+    <div class="card"><h2>This test</h2>
+      <form id="f-det">
+        <label for="d-name">Test name</label><input id="d-name" name="name" maxlength="47">
+        <label for="d-motor">Motor</label><input id="d-motor" name="motor" maxlength="31">
+        <div class="two" style="display:grid;gap:0 .8rem"><div><label for="d-prop">Propellant mass (g)</label><input id="d-prop" name="propellant_g" type="number" min="0" step="any"></div>
+        <div><label for="d-exp">Expected peak thrust (N)</label><input id="d-exp" name="expected_n" type="number" min="0" step="any"></div></div>
+        <label for="d-notes">Notes</label><textarea id="d-notes" name="notes" rows="3" maxlength="250"></textarea>
+        <div class="row"><button>Save</button><span id="det-state" class="muted small"></span></div>
+      </form>
+      <h2 style="margin-top:1rem">Tare</h2>
+      <p>On the load cell now: <b id="tare-now">–</b>. Motor weight at the last tare: <b id="tare-motor">–</b></p>
+      <div class="row"><button id="b-tare">Tare with the motor in place</button></div>
+      <h2 style="margin-top:1rem">Copy on this device</h2>
+      <label style="font-weight:400"><input type="checkbox" id="raw-on"> Store every sample in this browser during a test. One device at a time; keep its screen on.</label>
+      <p id="raw-state" class="muted small"></p>
+    </div>
+  </section>
+
+  <section id="live" hidden>
+    <div class="nums">
+      <div class="card"><h2>Thrust</h2><div class="big" id="l-t">–</div><div class="muted">peak <b id="l-tp">–</b></div></div>
+      <div class="card"><h2>Pressure</h2><div class="big" id="l-p">–</div><div class="muted">peak <b id="l-pp">–</b></div></div>
+      <div class="card"><h2 id="l-rel-h">Time</h2><div class="big" id="l-rel">–</div><div class="muted" id="l-step"></div></div>
+      <div class="card"><h2>Case temperature</h2><div class="big" id="l-temp">–</div><div class="muted" id="l-temp2"></div></div>
+    </div>
+    <div class="card"><div class="row" style="margin:0"><span id="l-dig"></span><span style="flex:1"></span>
+      <select id="l-span" style="flex:0 0 8rem"><option value="20">20 s</option><option value="60" selected>60 s</option><option value="300">5 min</option></select>
+      <button id="b-stop" class="d" disabled>Stop recording</button></div></div>
+    <div class="card"><canvas id="ch-live" height="380"></canvas></div>
+    <div class="card"><h2>Events</h2><div id="l-events" class="muted">none</div></div>
+  </section>
+
+  <section id="results" hidden>
+    <div class="card"><div class="row" style="margin:0"><select id="r-test"></select><select id="r-cmp"></select>
+      <button class="g s" id="r-burn">Burn</button><button class="g s" id="r-all">Everything</button><button class="g s" id="r-in">+</button><button class="g s" id="r-out">−</button></div>
+      <p id="r-state" class="muted small"></p></div>
+    <div class="card"><canvas id="ch-res" height="460"></canvas><p class="small" id="r-hover">&nbsp;</p></div>
+    <div class="two" style="display:grid;gap:.6rem"><div class="card"><h2>Results</h2><div class="scroll" id="r-table"></div></div>
+      <div class="card"><h2>Events</h2><div id="r-events"></div><h2 style="margin-top:1rem">Details</h2><div id="r-details"></div></div></div>
+  </section>
+
+  <section id="cal" class="two" hidden>
+    <div class="card"><h2>Live raw values, average of 1 s</h2>
+      <table><tr><th>Thrust</th><td id="k-t">–</td><td id="k-ts"></td></tr><tr><th>Pressure</th><td id="k-p">–</td><td id="k-ps"></td></tr></table>
+      <div class="row"><button id="k-mode">Start calibration</button><span class="muted small" id="k-info"></span></div>
+      <h2 style="margin-top:1rem">In use</h2><div id="k-use"></div>
+      <div class="row"><button class="g s" id="k-hist">Show history</button></div><pre id="k-hist-t" class="small scroll" hidden></pre>
+    </div>
+    <div class="card"><h2>Points</h2>
+      <div class="row" style="margin:0"><select id="k-kind"><option value="thrust">Thrust: weights in kg</option><option value="pressure">Pressure: bar</option></select></div>
+      <p class="small muted" id="k-help"></p>
+      <div class="row"><input id="k-val" type="number" step="any" min="0" value="0" aria-label="value"><button id="k-add">Record this point</button></div>
+      <div class="scroll"><table id="k-pts"></table></div>
+      <div class="row"><button id="k-save" disabled>Use this calibration</button><button class="g" id="k-clear">Clear</button><button class="g" id="k-nom">Use nominal pressure (4 mA = 0 bar)</button></div>
+    </div>
+  </section>
+
+  <section id="logs" hidden>
+    <div class="card"><div class="row" style="margin:0"><h2 style="flex:1;margin:0">Tests on the logger</h2><button class="g s" id="g-ref">Refresh</button></div><div class="scroll" id="g-list"></div></div>
+    <div class="card"><h2>Copies on this device</h2><div class="scroll" id="g-copies"></div></div>
+  </section>
+
+  <section id="set" class="two" hidden>
+    <div class="card"><h2>Settings</h2><form id="f-set"><div class="fields" id="s-fields"></div>
+      <div class="row"><button>Save</button><button type="button" class="g" id="s-exp">Export</button><button type="button" class="g" id="s-imp">Import</button><input type="file" id="s-file" accept=".json" hidden></div></form>
+      <p class="small muted">Passwords are never part of an export.</p></div>
+    <div class="card"><h2>Wi-Fi</h2><form id="f-wifi" autocomplete="off">
+      <label for="w-ap">Access point name</label><input id="w-ap" maxlength="32"><label for="w-pw">New password (empty = keep)</label><input id="w-pw" type="password" maxlength="63" autocomplete="new-password">
+      <label>Known networks, for the time (NTP) and the page</label><div id="w-nets"></div>
+      <div class="row"><button>Save</button><button type="button" class="g" id="w-search">Search now</button></div></form>
+      <p id="w-info" class="small muted"></p>
+      <h2 style="margin-top:1rem">Clock</h2><p id="s-clock"></p><div class="row"><button class="g" id="s-time">Set from this device</button></div>
+      <h2 style="margin-top:1rem">Logger</h2><p id="s-ver"></p><div class="row"><button class="d" id="s-boot">Restart</button></div>
+      <h2 style="margin-top:1rem">Address</h2><div class="row"><input id="s-host" aria-label="address of the logger"><button class="g" id="s-host-b">Connect</button></div>
+    </div>
+  </section>
+</main>
+<div id="msg" role="status" hidden></div>
+
+<script id="core">
+'use strict';
+/* No browser functions here: tests/host/test_page.js runs this part in Node */
+const BLOCK = 4096, HEAD = 16, FB = 255, FS = 16;
+const FULL = 8388607;
+const crcTable = (() => { const t = new Uint32Array(256); for (let i = 0; i < 256; i++) { let c = i; for (let k = 0; k < 8; k++) c = c & 1 ? 0xEDB88320 ^ (c >>> 1) : c >>> 1; t[i] = c >>> 0; } return t; })();
+function crc32(u8, crc = 0) { crc = ~crc >>> 0; for (let i = 0; i < u8.length; i++) crc = (crcTable[(crc ^ u8[i]) & 255] ^ (crc >>> 8)) >>> 0; return ~crc >>> 0; }
+function s24(u, o) { return (u[o] | u[o + 1] << 8 | u[o + 2] << 16) << 8 >> 8; }
+/* data.bin -> the frames without the block headers. Stops at the first damaged block */
+function blocksToFrames(u8) {
+  const dv = new DataView(u8.buffer, u8.byteOffset, u8.byteLength), out = [];
+  let n = 0, ok = true, head = '';
+  for (let b = 0; (b + 1) * BLOCK <= u8.length; b++) {
+    const o = b * BLOCK, cnt = dv.getUint16(o + 8, true), blk = u8.subarray(o, o + BLOCK);
+    const c = crc32(blk.subarray(HEAD), crc32(blk.subarray(0, 12)));
+    if (dv.getUint32(o, true) !== 0x424C5453 || dv.getUint32(o + 4, true) !== b || c !== dv.getUint32(o + 12, true)) { ok = false; break; }
+    if (b === 0) head = new TextDecoder().decode(blk.subarray(HEAD, HEAD + cnt)); else { out.push(blk.subarray(HEAD, HEAD + cnt * FS)); n += cnt; }
+  }
+  const f = new Uint8Array(n * FS); let p = 0;
+  for (const x of out) { f.set(x, p); p += x.length; }
+  return { frames: f, count: n, ok: ok && u8.length % BLOCK === 0, head };
+}
+function framesToBlocks(f, head) {
+  const n = f.length / FS, blocks = 1 + Math.ceil(n / FB), u = new Uint8Array(blocks * BLOCK), dv = new DataView(u.buffer);
+  const h = new TextEncoder().encode(head);
+  for (let b = 0; b < blocks; b++) {
+    const o = b * BLOCK, part = b ? f.subarray((b - 1) * FB * FS, Math.min(b * FB * FS, f.length)) : h.length <= BLOCK - HEAD ? h : new Uint8Array(0);
+    u.set(part, o + HEAD);
+    dv.setUint32(o, 0x424C5453, true); dv.setUint32(o + 4, b, true); dv.setUint16(o + 8, b ? part.length / FS : part.length, true); dv.setUint16(o + 10, 1, true);
+    dv.setUint32(o + 12, crc32(u.subarray(o + HEAD, o + BLOCK), crc32(u.subarray(o, o + 12))), true);
+  }
+  return u;
+}
+/* Frames -> columns in units. cal as in test.json */
+function decode(f, cal, t0) {
+  const n = f.length / FS, dv = new DataView(f.buffer, f.byteOffset, f.byteLength);
+  const d = { n, x: new Float64Array(n), t: new Float64Array(n), p: new Float64Array(n), temp: new Float32Array(n), dig: new Uint8Array(n), flags: new Uint8Array(n), hasTemp: false };
+  const s0 = n ? dv.getUint32(0, true) : 0;
+  for (let i = 0; i < n; i++) {
+    const o = i * FS, q = dv.getInt16(o + 12, true);
+    d.x[i] = (dv.getUint32(o, true) - s0 - t0) / 1000;
+    d.t[i] = (s24(f, o + 4) - cal.thrust_zero) * cal.thrust_scale;
+    d.p[i] = (s24(f, o + 7) - cal.pressure_zero) * cal.pressure_scale;
+    d.temp[i] = q === -32768 ? NaN : q / 4; if (q !== -32768) d.hasTemp = true;
+    d.dig[i] = f[o + 14]; d.flags[i] = f[o + 15];
+  }
+  return d;
+}
+function toCsv(f, j) {
+  const d = decode(f, j.calibration, j.time_zero ? j.time_zero.ms : 0), k = j.clock || {}, fx = (v, n) => { const s = v.toFixed(n); return Number(s) === 0 ? s.replace('-', '') : s; };
+  const out = [`# start: ${j.start || 'unknown'}\n# clock: ${k.source || '?'}, last set by ${k.last_set_by || '?'} ${k.last_set || ''}\n# time_zero: ${j.time_zero ? j.time_zero.source : 'none'}\ntime_s,thrust_N,pressure_bar,temp_C,thrust_raw,pressure_raw,bw,trig,ign,flags\n`];
+  for (let i = 0; i < d.n; i++) {
+    const g = d.dig[i], o = i * FS;
+    out.push(`${fx(d.x[i], 3)},${fx(d.t[i], 2)},${fx(d.p[i], 2)},${isNaN(d.temp[i]) ? '' : fx(d.temp[i], 2)},${s24(f, o + 4)},${s24(f, o + 7)},${g & 1}${g >> 1 & 1}${g >> 2 & 1}${g >> 3 & 1},${g >> 4 & 1},${g >> 5 & 1},${d.flags[i]}\n`);
+  }
+  return out.join('');
+}
+/* Pieces {from, count}: sorted list of what is missing up to total */
+function gaps(pieces, total) {
+  const g = []; let at = 0;
+  for (const p of [...pieces].sort((a, b) => a.from - b.from)) { if (p.from > at) g.push([at, Math.min(p.from, total)]); at = Math.max(at, p.from + p.count); if (at >= total) break; }
+  if (at < total) g.push([at, total]);
+  return g.filter(x => x[1] > x[0]);
+}
+function joinPieces(pieces, total) {
+  const f = new Uint8Array(total * FS);
+  for (const p of pieces) { const n = Math.min(p.count, total - p.from); if (n > 0) f.set(p.data.subarray(0, n * FS), p.from * FS); }
+  return f;
+}
+function fit(pts) {
+  const n = pts.length; if (n < 2) return null;
+  const mx = pts.reduce((a, p) => a + p[0], 0) / n, my = pts.reduce((a, p) => a + p[1], 0) / n;
+  let xx = 0, xy = 0; for (const p of pts) { xx += (p[0] - mx) ** 2; xy += (p[0] - mx) * (p[1] - my); }
+  if (!xx || !xy) return null; const scale = xy / xx; return { scale, zero: mx - my / scale };
+}
+function ticks(lo, hi, n) {
+  const raw = (hi - lo) / n || 1, m = 10 ** Math.floor(Math.log10(raw)), s = [1, 2, 5, 10].find(k => k * m >= raw) * m, out = [];
+  for (let v = Math.ceil(lo / s) * s; v <= hi + s * 1e-6; v += s) out.push(Math.abs(v) < s * 1e-6 ? 0 : v); return { step: s, at: out };
+}
+function esc(s) { return String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]); }
+if (typeof module !== 'undefined') module.exports = { crc32, blocksToFrames, framesToBlocks, decode, toCsv, gaps, joinPieces, fit, ticks, esc };
+</script>
+<script>
+'use strict';
+const $ = id => document.getElementById(id), store = { get: k => { try { return localStorage.getItem(k); } catch { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch { } } };
+let host = location.protocol === 'file:' ? (store.get('host') || 'http://192.168.4.1') : '', token = store.get('token') || '';
+let ws, lastMsg = 0, st = null, live = null, tab = 'prepare', wasRec = false;
+const color = n => getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+
+/* ---- messages, requests ---- */
+let msgT; function say(t, bad) { const m = $('msg'); m.textContent = t; m.className = bad ? 'bad' : ''; m.hidden = false; clearTimeout(msgT); msgT = setTimeout(() => m.hidden = true, bad ? 7000 : 3000); }
+async function get(p) { const r = await fetch(host + p); if (!r.ok) throw Error((await r.json().catch(() => ({}))).error || 'error ' + r.status); return r; }
+async function post(p, body = {}, retry = true) {
+  const r = await fetch(host + p, { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Session': token }, body: JSON.stringify(body) });
+  const j = await r.json().catch(() => ({}));
+  if (r.status === 401 && p !== '/api/login') { setToken(''); if (retry && await login()) return post(p, body, false); throw Error('not logged in'); }
+  if (!r.ok) throw Error(j.error || 'error ' + r.status);
+  return j;
+}
+const run = (f, ok) => async e => { e?.preventDefault?.(); const b = e?.submitter || e?.currentTarget; if (b?.tagName === 'BUTTON') b.disabled = true; try { const r = await f(e); if (ok && r !== false) say(ok); } catch (x) { say(x.message === 'Failed to fetch' ? 'No connection with the logger' : x.message, true); } finally { if (b?.tagName === 'BUTTON') b.disabled = false; } };
+function setToken(t) { token = t; store.set('token', t); $('b-login').textContent = t ? 'Log out' : 'Log in'; }
+async function login() {
+  const p = prompt('Password of the logger (the same as its Wi-Fi password):'); if (!p) return false;
+  setToken((await post('/api/login', { password: p })).token); syncTime(); return true;
+}
+const syncTime = () => token && fetch(host + '/api/time', { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Session': token }, body: JSON.stringify({ ms: Date.now() }) }).then(r => { if (r.status === 401) setToken(''); }).catch(() => { });
+$('b-login').onclick = run(async () => { if (token) { setToken(''); return; } if (await login()) say('Logged in'); });
+
+/* ---- tabs, screen ---- */
+function show(t) {
+  tab = t; for (const b of $('tabs').querySelectorAll('[data-tab]')) b.classList.toggle('on', b.dataset.tab === t);
+  for (const s of document.querySelectorAll('main > section')) s.hidden = s.id !== t;
+  if (t === 'logs' || t === 'results') refresh(); if (t === 'set' || t === 'cal') loadSettings(); drawLive(); drawRes();
+}
+$('tabs').onclick = e => { const t = e.target.dataset?.tab; if (t) show(t); };
+function theme(t) { document.documentElement.dataset.theme = t; store.set('theme', t); $('b-theme').textContent = t === 'sun' ? '🌙' : '☀'; drawLive(); drawRes(); }
+$('b-theme').onclick = () => theme(document.documentElement.dataset.theme === 'sun' ? 'dark' : 'sun');
+
+/* ---- connection ---- */
+function connect() {
+  try { ws?.close(); } catch { }
+  const u = (host || location.origin).replace(/^http/, 'ws') + '/ws', w = new WebSocket(u); ws = w; w.binaryType = 'arraybuffer';
+  w.onopen = () => { syncTime(); raw.ask(); };
+  w.onmessage = e => { if (w !== ws) return; if (typeof e.data === 'string') { let m; try { m = JSON.parse(e.data); } catch { return; } lastMsg = Date.now(); m.type === 'live' ? onLive(m) : onStatus(m); } else raw.data(e.data); };
+  w.onclose = () => { if (w === ws) { ws = null; setTimeout(() => { if (!ws) connect(); }, 1500); } };
+}
+let openedAt = Date.now();
+setInterval(() => {
+  const age = lastMsg ? (Date.now() - lastMsg) / 1000 : Infinity, stale = age > 3;
+  cell('c-age', lastMsg ? (stale ? Math.round(age) + ' s old' : age.toFixed(1) + ' s') : 'no connection', stale ? 'bad' : 'ok');
+  for (const c of ['c-rlc', 'c-bat', 'c-sto', 'c-clk']) $(c).classList.toggle('old', stale);
+  if (stale) { cell('c-state', 'unknown', 'bad'); const g = $('go'); g.textContent = 'unknown'; g.className = 't-bad'; $('live').style.opacity = .5; } else $('live').style.opacity = 1;
+  if (ws && Date.now() - Math.max(lastMsg, openedAt) > 5000) { openedAt = Date.now(); connect(); }
+}, 250);
+function cell(id, text, cls) { const c = $(id); c.className = 'cell ' + (cls || ''); c.lastElementChild.textContent = text; c.title = text; }
+
+const STATE = { BOOT: ['starting', 'warn'], NOT_READY: ['NOT READY', 'bad'], READY: ['READY', 'ok'], RECORDING: ['RECORDING', 'ok'], FINALIZING: ['saving', 'warn'], CALIBRATE: ['calibrating', 'warn'] };
+function onStatus(s) {
+  const first = !st; st = s; const [t, c] = STATE[s.state] || [s.state, 'warn'], warn = s.checks.some(k => k.level === 'warn'), sd = s.storage;
+  cell('c-state', t + (s.state === 'READY' && warn ? ', warnings' : ''), s.state === 'READY' && warn ? 'warn' : c);
+  cell('c-rlc', { none: 'not connected', connected: 'connected', armed: 'ARMED' }[s.rlc], { none: 'bad', connected: 'ok', armed: 'warn' }[s.rlc]);
+  const batBad = s.checks.find(k => k.name === 'Battery')?.level === 'fail';
+  cell('c-bat', s.battery.toFixed(1) + ' V', batBad ? 'bad' : 'ok');
+  cell('c-sto', { none: 'NO SD CARD', fault: 'SD CARD FAULT', full: 'SD CARD FULL', ok: 'SD ' + (sd.sd_free_mb / 1024).toFixed(1) + ' GB' }[sd.sd] + (sd.int_ok ? '' : ', no flash'), sd.sd === 'ok' ? sd.int_ok ? 'ok' : 'warn' : 'bad');
+  cell('c-clk', s.clock.valid ? s.clock.now.slice(11, 19) : 'not set', s.clock.valid ? 'ok' : 'warn');
+  const go = $('go'), busy = s.state === 'RECORDING' || s.state === 'FINALIZING';
+  go.textContent = busy ? t : s.state === 'READY' ? (warn ? 'GO, with warnings' : 'GO') : 'NO-GO'; go.className = busy ? '' : s.state === 'READY' ? warn ? 't-warn' : 't-ok' : 't-bad';
+  $('checks').innerHTML = [...s.checks].sort((a, b) => 'fwo'.indexOf(a.level[0]) - 'fwo'.indexOf(b.level[0])).map(k => `<li><b class="${{ ok: 't-ok', warn: 't-warn', fail: 't-bad' }[k.level]}">${{ ok: '✓ OK', warn: '! Check', fail: '✗ NO' }[k.level]}</b><span>${esc(k.name)}</span><span class="muted">${esc(k.text)}</span></li>`).join('');
+  const f = $('f-det'); if (!f.contains(document.activeElement) && !f.dataset.dirty) for (const k in s.details) if (f.elements[k]) f.elements[k].value = s.details[k] || '';
+  $('tare-motor').textContent = s.motor_n.toFixed(1) + ' N (' + (s.motor_n / 9.81).toFixed(2) + ' kg)';
+  $('l-events').innerHTML = s.rec.events?.length ? s.rec.events.map(e => `<div>${e.t.toFixed(3)} s &nbsp; ${esc(e.text)}</div>`).join('') : 'none';
+  $('l-step').textContent = s.storage.step || (s.state === 'RECORDING' ? (sd.sd_writing ? 'on SD card' : 'NOT ON SD CARD, in memory only') : '');
+  $('l-step').className = s.state === 'RECORDING' && !sd.sd_writing ? 't-bad' : 'muted';
+  $('l-temp2').textContent = s.state === 'RECORDING' && s.rec.tc ? 'records until it has cooled as long as it rose' : '';
+  const r = s.raw, num = v => v === undefined ? '–' : v.toLocaleString('en');
+  $('k-t').textContent = num(r.thrust); $('k-p').textContent = num(r.pressure);
+  for (const [k, v] of [['k-ts', r.thrust_sd], ['k-ps', r.pressure_sd]]) { $(k).textContent = v === undefined ? '' : v < 2500 ? 'stable' : 'not stable'; $(k).className = v < 2500 ? 't-ok' : 't-warn'; }
+  $('k-mode').textContent = s.state === 'CALIBRATE' ? 'End calibration' : 'Start calibration';
+  $('k-add').disabled = s.state !== 'CALIBRATE'; if (tab === 'cal') calPts();
+  $('s-clock').textContent = (s.clock.valid ? s.clock.now.replace('T', ' ') : 'Not set') + '. Last set by ' + s.clock.source + (s.clock.last_set ? ' on ' + s.clock.last_set.slice(0, 16).replace('T', ' ') : '');
+  $('s-ver').textContent = 'Firmware ' + s.version + ', on for ' + Math.floor(s.uptime / 60) + ' min. Updates over USB only.';
+  $('w-info').textContent = `Access point ${s.wifi.ap}, channel ${s.wifi.channel}` + (s.wifi.ip ? `. Joined a network, address ${s.wifi.ip}` : '. No network joined');
+  raw.status(s);
+  if (first && busy) show('live');
+}
+$('f-det').oninput = () => { $('f-det').dataset.dirty = 1; $('det-state').textContent = 'not saved'; };
+
+/* ---- live ---- */
+const hist = []; let prevState = '';
+function onLive(l) {
+  live = l; const rec = l.state === 'RECORDING';
+  if (rec && !wasRec && prevState) { show('live'); hist.length = 0; }
+  if (prevState === 'FINALIZING' && l.state !== 'FINALIZING') { resSel = st?.rec?.name || ''; show('results'); }
+  wasRec = rec; prevState = l.state;
+  hist.push({ at: Date.now() / 1000, t: l.t, p: l.p }); while (hist.length && hist[0].at < Date.now() / 1000 - 301) hist.shift();
+  $('l-t').innerHTML = l.t[0].toFixed(1) + ' <small>N</small>'; $('l-p').innerHTML = l.p[0].toFixed(1) + ' <small>bar</small>';
+  $('l-tp').textContent = l.peak[0].toFixed(1) + ' N'; $('l-pp').textContent = l.peak[1].toFixed(1) + ' bar';
+  $('l-temp').innerHTML = l.temp === null ? '<small>no thermocouple</small>' : l.temp.toFixed(1) + ' <small>°C</small>';
+  $('l-rel-h').textContent = l.t0 ? 'Since ignition' : rec ? 'Recording' : 'Time'; $('l-rel').innerHTML = l.rel === null ? '–' : l.rel.toFixed(1) + ' <small>s</small>';
+  const p = (n, on, c) => `<span class="pill ${on ? c : ''}">${n}</span> `;
+  $('l-dig').innerHTML = p('ARM', l.dig & 64, 'on') + p('TRIG', l.dig & 16, 'on') + p('IGN', l.dig & 32, 'on') + [0, 1, 2, 3].map(i => p('BW' + (i + 1) + (l.dig >> i & 1 ? ' broken' : ''), l.dig >> i & 1, 'off')).join('') + (l.flags & 2 ? p('OVER RANGE', 1, 'off') : '') + (l.flags & 4 ? p('PRESSURE LIMIT', 1, 'off') : '');
+  $('b-stop').disabled = !rec; $('tare-now').textContent = l.t[0].toFixed(1) + ' N';
+  if (tab === 'live') drawLive();
+}
+$('l-span').onchange = drawLive;
+$('b-stop').onclick = run(async () => { if (!confirm('Stop this recording now?')) return false; await post('/api/stop'); }, 'Recording stopped');
+
+/* ---- charts: panels above each other with one time axis ---- */
+function chart(cv, x0, x1, panels) {
+  const w = cv.clientWidth, h = +cv.getAttribute('height'), r = devicePixelRatio || 1; if (!w) return null;
+  cv.style.height = h + 'px'; if (cv.width !== Math.round(w * r) || cv._h !== Math.round(h * r)) { cv.width = Math.round(w * r); cv._h = Math.round(h * r); }
+  const g = cv.getContext('2d'); if (g.canvas.height !== cv._h) { const k = cv.getAttribute('height'); cv.height = cv._h; cv.setAttribute('data-h', k); }
+  g.setTransform(r, 0, 0, r, 0, 0); g.clearRect(0, 0, w, h); g.font = '12px system-ui'; const L = 52, R = 10, B = 22, ph = (h - B) / panels.length, X = v => L + (v - x0) / (x1 - x0) * (w - L - R);
+  const muted = color('--muted'), line = color('--line');
+  const tx = ticks(x0, x1, w / 90); g.textAlign = 'center'; g.fillStyle = muted; for (const v of tx.at) g.fillText(+v.toFixed(3) + (v === tx.at[tx.at.length - 1] ? ' s' : ''), X(v), h - 6);
+  panels.forEach((p, i) => {
+    const top = i * ph + 18, bot = (i + 1) * ph - 4; let lo = p.min ?? 0, hi = p.max ?? 1;
+    for (const s of p.series) { const e = s.ext(x0, x1); if (e) { lo = Math.min(lo, e[0]); hi = Math.max(hi, e[1]); } }
+    const pad = (hi - lo) * .05; hi += pad; if (lo < 0) lo -= pad; const Y = v => bot - (v - lo) / (hi - lo) * (bot - top), ty = ticks(lo, hi, 4);
+    g.strokeStyle = line; g.lineWidth = 1; g.textAlign = 'right'; g.fillStyle = muted; g.beginPath();
+    for (const v of ty.at) { const y = Math.round(Y(v)) + .5; g.moveTo(L, y); g.lineTo(w - R, y); g.fillText(+v.toFixed(3), L - 6, y + 4); } g.stroke();
+    if (x0 < 0 && x1 > 0 && p.zero) { g.strokeStyle = muted; g.setLineDash([4, 4]); g.beginPath(); g.moveTo(X(0), top); g.lineTo(X(0), bot); g.stroke(); g.setLineDash([]); }
+    g.textAlign = 'left'; g.fillStyle = color('--text'); g.fillText(p.title, L + 4, top - 5);
+    g.save(); g.beginPath(); g.rect(L, top - 2, w - L - R, bot - top + 4); g.clip();
+    for (const s of p.series) { g.strokeStyle = g.fillStyle = color(s.color); g.lineWidth = 1.7; s.draw(g, X, Y, L, w - R); } g.restore();
+  });
+  return { x0, x1, L, R, w };
+}
+const heights = {}; for (const c of ['ch-live', 'ch-res']) heights[c] = +$(c).getAttribute('height');
+function plot(id, x0, x1, panels) { const cv = $(id); cv.setAttribute('height', heights[id]); return chart(cv, x0, x1, panels); }
+function drawLive() {
+  if (tab !== 'live') return; const now = hist.length ? hist[hist.length - 1].at : 0, span = +$('l-span').value;
+  const ser = (k, c) => ({ color: c, ext: () => { let a = Infinity, b = -Infinity; for (const h of hist) if (h.at > now - span) { a = Math.min(a, h[k][1]); b = Math.max(b, h[k][2]); } return a < b ? [a, b] : null; },
+    draw(g, X, Y) { let last = null; g.beginPath(); for (const h of hist) { const x = X(h.at - now); if (h.at < now - span - 1) continue; if (last !== null && h.at - last < 1) g.lineTo(x, Y(h[k][0])); else g.moveTo(x, Y(h[k][0])); last = h.at; } g.stroke(); g.lineWidth = 1; g.beginPath(); for (const h of hist) if (h.at > now - span) { const x = X(h.at - now); g.moveTo(x, Y(h[k][1])); g.lineTo(x, Y(h[k][2])); } g.stroke(); } });
+  plot('ch-live', -span, 0, [{ title: 'Thrust (N)', max: 20, series: [ser('t', '--thrust')] }, { title: 'Pressure (bar)', max: 5, series: [ser('p', '--press')] }]);
+}
+
+/* ---- copy on this device ---- */
+const db = new Promise(res => { try { const q = indexedDB.open('teststand', 1); q.onupgradeneeded = () => { q.result.createObjectStore('tests', { keyPath: 'name' }); q.result.createObjectStore('pieces', { keyPath: ['name', 'from'] }); }; q.onsuccess = () => res(q.result); q.onerror = () => res(null); } catch { res(null); } });
+const idb = async (s, mode, f) => { const d = await db; if (!d) return null; return new Promise((ok, no) => { const t = d.transaction(s, mode), r = f(t.objectStore(s)); t.oncomplete = () => ok(r?.result); t.onerror = t.onabort = () => no(t.error); }); };
+const raw = {
+  on: false, id: 0, name: '', pieces: [], pending: [], done: '',
+  ask() { if (ws?.readyState !== 1) return; ws.send(this.on ? `raw 1 ${this.id} ${this.next()}` : 'raw 0'); },
+  next() { let n = 0; for (const p of [...this.pieces, ...this.pending].sort((a, b) => a.from - b.from)) { if (p.from > n) break; n = Math.max(n, p.from + p.count); } return n; },
+  data(buf) {
+    const v = new DataView(buf); if (v.getUint32(0, true) !== 0x31574152) return; const id = v.getUint32(4, true), from = v.getUint32(8, true), count = v.getUint32(12, true);
+    if (id !== this.id) { this.id = id; this.name = ''; this.pieces = []; this.pending = []; }
+    const p = { from, count, data: new Uint8Array(buf.slice(16)) }; this.name ? this.save(p) : this.pending.push(p);
+    $('raw-state').textContent = `Received ${this.next().toLocaleString('en')} samples of this test`;
+  },
+  save(p) { this.pieces.push({ from: p.from, count: p.count }); idb('pieces', 'readwrite', s => s.put({ name: this.name, ...p })).catch(() => { $('raw-state').textContent = 'This browser cannot store the copy (no space?)'; }); },
+  async status(s) {
+    const r = s.rec; if (!r.id || !r.name) return; const end = s.state !== 'RECORDING' && s.state !== 'FINALIZING';
+    if (r.id === this.id && !this.name && (this.pending.length || this.pieces.length)) { this.name = r.name; idb('tests', 'readwrite', o => o.put({ name: r.name, complete: false, frames: 0 })).catch(() => { }); const q = this.pending; this.pending = []; q.forEach(p => this.save(p)); }
+    if (end && this.name && this.name === r.name && this.done !== r.name && !this.filling) { this.filling = true; try { await fillCopy(this.name); this.done = r.name; } catch (e) { $('raw-state').textContent = 'Copy not complete yet: ' + e.message; } finally { this.filling = false; } }
+  }
+};
+$('raw-on').onchange = e => { raw.on = e.target.checked; store.set('raw', raw.on ? '1' : '0'); raw.ask(); };
+async function pieces(name) { const all = await idb('pieces', 'readonly', s => s.getAll(IDBKeyRange.bound([name, 0], [name, Infinity]))); return all || []; }
+async function testJson(name) { let e; for (const s of ['int', 'sd']) try { return [await (await get(`/api/file?store=${s}&name=${name}&file=test.json`)).json(), s]; } catch (x) { e = x; } throw e; }
+/* Ask again for what is missing, then compare the checksum with that of the logger */
+async function fillCopy(name) {
+  const [j, s0] = await testJson(name); let have = await pieces(name); const src = j.copies.internal_frames >= j.frames ? s0 : 'sd';
+  for (const [a, b] of gaps(have, j.frames)) {
+    const b0 = Math.floor(a / FB), b1 = Math.ceil(b / FB), u = new Uint8Array(await (await get(`/api/file?store=${src}&name=${name}&file=data.bin&from=${(1 + b0) * BLOCK}&size=${(b1 - b0) * BLOCK}`)).arrayBuffer());
+    const parts = []; for (let k = 0; k < b1 - b0; k++) { const n = new DataView(u.buffer).getUint16(k * BLOCK + 8, true); parts.push(u.subarray(k * BLOCK + HEAD, k * BLOCK + HEAD + n * FS)); }
+    const f = new Uint8Array(parts.reduce((x, p) => x + p.length, 0)); let o = 0; for (const p of parts) { f.set(p, o); o += p.length; }
+    await idb('pieces', 'readwrite', s => s.put({ name, from: b0 * FB, count: f.length / FS, data: f }));
+  }
+  have = await pieces(name); const ok = !gaps(have, j.frames).length && crc32(joinPieces(have, j.frames)) === j.crc32;
+  await idb('tests', 'readwrite', s => s.put({ name, complete: ok, frames: j.frames, json: j }));
+  $('raw-state').textContent = ok ? `Copy of ${name} complete, checksum correct` : `Copy of ${name} is NOT complete`; if (tab === 'logs') copies();
+}
+function save(name, data, type = 'application/octet-stream') { const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([data], { type })); a.download = name; a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 30000); }
+async function copies() {
+  const l = await idb('tests', 'readonly', s => s.getAll()).catch(() => null) || [];
+  $('g-copies').innerHTML = l.length ? '<table>' + l.reverse().map(t => `<tr><td>${esc(t.name)}</td><td class="${t.complete ? 't-ok' : 't-warn'}">${t.complete ? 'complete' : 'not complete'}</td><td><button class="g s" data-c="bin" data-n="${esc(t.name)}">data.bin</button> <button class="g s" data-c="csv" data-n="${esc(t.name)}">CSV</button> ${t.complete ? '' : `<button class="g s" data-c="fill" data-n="${esc(t.name)}">Complete it</button>`} <button class="d s" data-c="del" data-n="${esc(t.name)}">Delete</button></td></tr>`).join('') + '</table>' : '<p class="muted">None</p>';
+}
+$('g-copies').onclick = e => { const { c, n } = e.target.dataset; if (!c) return; run(async () => {
+  if (c === 'fill') return fillCopy(n); if (c === 'del') { if (!confirm(`Delete the copy of ${n} on this device?`)) return; await idb('pieces', 'readwrite', s => s.delete(IDBKeyRange.bound([n, 0], [n, Infinity]))); await idb('tests', 'readwrite', s => s.delete(n)); return copies(); }
+  const t = await idb('tests', 'readonly', s => s.get(n)), p = await pieces(n), total = t.frames || Math.max(0, ...p.map(x => x.from + x.count)), miss = gaps(p, total), end = miss.length ? miss[0][0] : total, f = joinPieces(p, end);
+  if (miss.length) say(`Not complete: only the first ${end} samples`, true); if (c === 'bin') return save(n + '_data.bin', framesToBlocks(f, JSON.stringify(t.json || { name: n })));
+  if (!t.json) throw Error('First complete the copy: the calibration is missing'); save(n + '_data.csv', toCsv(f, t.json), 'text/csv'); })({}); };
+
+/* ---- tests ---- */
+let tests = {}, resSel = '', cache = {};
+async function refresh() {
+  copies(); try { tests = await (await get('/api/tests')).json(); } catch (e) { $('g-list').innerHTML = `<p class="muted">${esc(e.message)}</p>`; return; }
+  const names = Object.keys(tests).sort().reverse(), lab = n => `${n}${tests[n].title ? ', ' + tests[n].title : ''}${tests[n].motor_class ? ', ' + tests[n].motor_class : ''}`;
+  $('g-list').innerHTML = names.length ? '<table><tr><th>Test</th><th>Result</th><th>Copies</th><th></th></tr>' + names.map(n => { const t = tests[n], N = esc(n), s = t.int ? 'int' : 'sd', u = f => `${host}/api/file?store=${t.sd ? 'sd' : s}&name=${N}&file=${f}`;
+    return `<tr><td><b>${N}</b><br>${esc(t.title)} ${esc(t.motor)}</td><td>${esc(t.motor_class || t.status || 'unknown')}<br><span class="small muted">${esc(t.reason || '')}, ${((t.frames || 0) / 1000).toFixed(0)} s</span></td>
+    <td class="small"><span class="${t.sd ? t.verified ? 't-ok' : 't-warn' : 't-bad'}">SD ${t.sd ? t.verified ? '✓' : 'not checked' : '✗'}</span><br><span class="${t.int ? 't-ok' : 'muted'}">Internal ${t.int ? '✓' : '–'}</span></td>
+    <td><button class="s" data-a="open" data-n="${N}">Show</button> <a href="${u('data.bin')}">data.bin</a> <a href="${u('test.json')}">test.json</a> ${t.sd ? `<a href="${u('data.csv')}">CSV</a>` : ''}
+    ${t.int && !t.sd ? `<button class="g s" data-a="restore" data-n="${N}">Copy to SD</button>` : ''} ${n.startsWith('TEST_') ? `<button class="g s" data-a="date" data-n="${N}">Set date</button>` : ''}
+    ${t.sd ? `<button class="d s" data-a="sd" data-n="${N}">Delete SD</button>` : ''} ${t.int ? `<button class="d s" data-a="int" data-n="${N}">Delete internal</button>` : ''}</td></tr>`; }).join('') + '</table>' : '<p class="muted">No tests yet</p>';
+  if (!tests[resSel]) resSel = names[0] || ''; const cmp = $('r-cmp').value;
+  $('r-test').innerHTML = names.map(n => `<option value="${esc(n)}">${esc(lab(n))}</option>`).join(''); $('r-test').value = resSel;
+  $('r-cmp').innerHTML = '<option value="">Compare with…</option>' + names.map(n => `<option value="${esc(n)}">${esc(lab(n))}</option>`).join(''); $('r-cmp').value = tests[cmp] ? cmp : '';
+  if (tab === 'results') openTest();
+}
+$('g-ref').onclick = refresh;
+$('g-list').onclick = e => { const { a, n } = e.target.dataset; if (!a) return; if (a === 'open') { resSel = n; return show('results'); } run(async () => {
+  if (a === 'restore') { say('Copying…'); await post('/api/tests', { action: 'restore', name: n }); say('Copied to the SD card'); }
+  else if (a === 'date') { const d = prompt('Start of this test, local time (YYYY-MM-DD HH:MM:SS):'); if (!d) return; const ms = Date.parse(d.trim().replace(' ', 'T')); if (!ms) throw Error('Wrong date'); await post('/api/tests', { action: 'date', name: n, ms }); }
+  else { const other = a === 'sd' ? 'int' : 'sd'; if (!confirm(`Delete ${n} from ${a === 'sd' ? 'the SD card' : 'internal flash'}?` + (tests[n][other] ? '' : '\nThis is the ONLY copy on the logger.'))) return; await post('/api/tests', { action: 'delete', name: n, store: a }); }
+  await refresh(); })({}); };
+
+async function loadTest(n) {
+  if (cache[n]) return cache[n]; const t = tests[n], s = t.int ? 'int' : 'sd', j = await (await get(`/api/file?store=${s}&name=${n}&file=test.json`)).json();
+  const full = !t.sd || !j.copies || j.copies.internal_frames >= j.frames, r = await get(`/api/file?store=${t.int && full ? 'int' : 'sd'}&name=${n}&file=data.bin`), size = +r.headers.get('X-Size'), rd = r.body.getReader(), parts = []; let got = 0;
+  for (; ;) { const { done, value } = await rd.read(); if (done) break; parts.push(value); got += value.length; $('r-state').textContent = `Loading ${size ? Math.round(got / size * 100) + ' %' : ''}`; }
+  const u = new Uint8Array(got); let o = 0; for (const p of parts) { u.set(p, o); o += p.length; } const b = blocksToFrames(u);
+  const keys = Object.keys(cache); if (keys.length > 3) delete cache[keys[0]];
+  return cache[n] = { j, frames: b.frames, ok: b.ok && b.count === (j.frames ?? b.count), d: decode(b.frames, j.calibration, j.time_zero?.ms ?? 5000) };
+}
+let cur = null, cmpT = null, view = [-1, 10], openNo = 0;
+async function openTest() {
+  const n = resSel, c = $('r-cmp').value, no = ++openNo; if (!n) { $('r-state').textContent = 'No tests yet'; cur = null; return; }
+  try { const a = await loadTest(n), b = c && c !== n ? await loadTest(c) : null; if (no !== openNo) return; cur = a; cmpT = b; $('r-state').textContent = (a.ok ? '' : 'WARNING: this file is not complete or damaged. ') + (a.j.reason || ''); burnView(); details(); drawRes(); }
+  catch (e) { if (no === openNo) $('r-state').textContent = e.message; }
+}
+function burnView() { const r = cur.j.results || {}; view = r.burn ? [Math.min(-.5, r.ignition_delay_s - .5), r.burn_end_s + 1.5] : [cur.d.x[0], cur.d.x[cur.d.n - 1]]; }
+$('r-test').onchange = e => { resSel = e.target.value; openTest(); }; $('r-cmp').onchange = openTest;
+$('r-burn').onclick = () => { if (cur) { burnView(); drawRes(); } }; $('r-all').onclick = () => { if (cur) { view = [cur.d.x[0], cur.d.x[cur.d.n - 1]]; drawRes(); } };
+const zoom = (k, c = (view[0] + view[1]) / 2) => { view = [c - (c - view[0]) * k, c + (view[1] - c) * k]; if (view[1] - view[0] < .02) view[1] = view[0] + .02; drawRes(); }; $('r-in').onclick = () => zoom(.5); $('r-out').onclick = () => zoom(2);
+let geo = null, drag = null; const cr = $('ch-res'), atX = e => { const b = cr.getBoundingClientRect(); return geo.x0 + (e.clientX - b.left - geo.L) / (geo.w - geo.L - geo.R) * (geo.x1 - geo.x0); };
+cr.onwheel = e => { if (!geo || !e.ctrlKey) return; e.preventDefault(); zoom(e.deltaY > 0 ? 1.25 : .8, atX(e)); };
+cr.onpointerdown = e => { if (geo) { drag = { x: e.clientX, v: [...view] }; cr.setPointerCapture(e.pointerId); } }; cr.onpointerup = cr.onpointercancel = () => drag = null;
+const idx = (x, v) => { let a = 0, b = x.length; while (a < b) { const m = a + b >> 1; x[m] < v ? a = m + 1 : b = m; } return a; };
+cr.onpointermove = e => { if (!geo || !cur) return; if (drag) { const k = (e.clientX - drag.x) / (geo.w - geo.L - geo.R) * (drag.v[1] - drag.v[0]); view = [drag.v[0] - k, drag.v[1] - k]; return drawRes(); }
+  const d = cur.d, i = Math.min(d.n - 1, idx(d.x, atX(e))); if (i >= 0) $('r-hover').textContent = `${d.x[i].toFixed(3)} s: ${d.t[i].toFixed(1)} N, ${d.p[i].toFixed(1)} bar${isNaN(d.temp[i]) ? '' : ', ' + d.temp[i].toFixed(1) + ' °C'}`; };
+/* Draws the lowest and highest value per pixel, so a peak of one sample stays visible */
+function series(d, k, c) { const y = d[k], x = d.x; return { color: c, ext(a, b) { let lo = Infinity, hi = -Infinity; for (let i = idx(x, a), e = idx(x, b); i < e; i++) { const v = y[i]; if (v < lo) lo = v; if (v > hi) hi = v; } return lo <= hi ? [lo, hi] : null; },
+  draw(g, X, Y, L, R) { const a = Math.max(0, idx(x, geoV[0]) - 1), e = Math.min(d.n, idx(x, geoV[1]) + 1); g.beginPath(); let px = -1, lo, hi, last, start = true; const flush = () => { if (px < 0) return; g[start ? 'moveTo' : 'lineTo'](px, Y(lo)); g.lineTo(px, Y(hi)); g.lineTo(px, Y(last)); start = false; };
+    for (let i = a; i < e; i++) { const v = y[i]; if (isNaN(v)) continue; const q = e - a < R - L ? X(x[i]) : Math.round(X(x[i])); if (q !== px) { flush(); px = q; lo = hi = v; } else { if (v < lo) lo = v; if (v > hi) hi = v; } last = v; } flush(); g.stroke(); } }; }
+let geoV = view;
+function drawRes() {
+  if (tab !== 'results' || !cur) return; geoV = view; const s = (k, c) => [...(cmpT ? [series(cmpT.d, k, '--cmp')] : []), series(cur.d, k, c)];
+  const P = [{ title: 'Thrust (N)' + (cmpT ? ', grey: comparison' : ''), zero: 1, max: 1, series: s('t', '--thrust') }, { title: 'Pressure (bar)', zero: 1, max: 1, series: s('p', '--press') }];
+  if (cur.d.hasTemp) { let lo = Infinity; for (const v of cur.d.temp) if (v < lo) lo = v; P.push({ title: 'Case temperature (°C)', zero: 1, min: lo, max: lo + 1, series: s('temp', '--temp') }); }
+  geo = plot('ch-res', view[0], view[1], P);
+}
+function details() {
+  const j = cur.j, r = j.results || {}, c = cmpT?.j.results, ge = f => f ? 'at least ' : '', F = (v, n, u) => v === undefined ? '–' : v.toFixed(n) + ' ' + u;
+  const rows = [['Motor class', r => esc(r.motor_class || '–')], ['Peak thrust', r => ge(r.thrust_at_least) + F(r.peak_thrust_n, 1, 'N')], ['Average thrust', r => ge(r.thrust_at_least) + F(r.avg_thrust_n, 1, 'N')], ['Total impulse', r => ge(r.thrust_at_least) + F(r.impulse_ns, 1, 'N·s')], ['Specific impulse', r => F(r.isp_s, 1, 's')], ['Peak pressure', r => ge(r.pressure_at_least) + F(r.peak_pressure_bar, 1, 'bar')], ['Average pressure', r => ge(r.pressure_at_least) + F(r.avg_pressure_bar, 1, 'bar')], ['Ignition delay', r => F(r.ignition_delay_s, 3, 's')], ['Burn time (10% to 10%)', r => F(r.burn_time_s, 3, 's')], ['Highest case temperature', r => r.max_temp_c === undefined ? '–' : F(r.max_temp_c, 1, '°C') + ' at ' + F(r.max_temp_s, 0, 's')],
+    ['Break wires', r => (r.break_wires || []).map(b => b.t === undefined ? b.wire + ': –' : `${b.wire}: ${b.t.toFixed(4)} s${b.changes > 1 ? ` (${b.changes} changes)` : ''}`).join('<br>')], ['Lost samples', r => r.lost_samples ?? '–'], ['Lowest battery voltage', r => F(r.battery_min_v, 1, 'V')]];
+  $('r-table').innerHTML = '<table>' + (c ? `<tr><th></th><th>${esc(j.name)}</th><th>${esc(cmpT.j.name)}</th></tr>` : '') + rows.map(([k, f]) => `<tr><th>${k}</th><td>${f(r)}</td>${c ? `<td>${f(c)}</td>` : ''}</tr>`).join('') + '</table><p class="small muted">Pressure: the sensor updates every 0.1 s; short peaks may be missing.</p>';
+  $('r-events').innerHTML = (j.events || []).map(e => `<div>${e.t.toFixed(3)} s &nbsp; ${esc(e.text)}</div>`).join('') || 'none';
+  const d = j.details || {}, cal = j.calibration;
+  $('r-details').innerHTML = `<form id="f-r"><label>Test name</label><input name="name" maxlength="47" value="${esc(d.name)}"><label>Motor</label><input name="motor" maxlength="31" value="${esc(d.motor)}"><label>Propellant mass (g)</label><input name="propellant_g" type="number" step="any" min="0" value="${d.propellant_g || ''}"><label>Notes</label><textarea name="notes" rows="3" maxlength="250">${esc(d.notes)}</textarea><div class="row"><button>Save details</button><button type="button" class="g" id="r-csv">CSV</button></div></form>
+    <p class="small muted">Start ${esc(j.start || 'unknown')}. Time zero: ${esc(j.time_zero?.source)}. End: ${esc(j.reason)}.<br>Thrust ${esc(cal.thrust)}, pressure ${esc(cal.pressure)}. Firmware ${esc(j.version)}.${(j.warnings || []).map(w => '<br>Warning at the start: ' + esc(w)).join('')}</p>`;
+  $('f-r').onsubmit = run(async e => { const q = e.target.elements; await post('/api/tests', { action: 'details', name: j.name, details: { name: q.name.value, motor: q.motor.value, notes: q.notes.value, propellant_g: +q.propellant_g.value || 0 } }); delete cache[j.name]; await refresh(); }, 'Saved');
+  $('r-csv').onclick = () => save(j.name + '_data.csv', toCsv(cur.frames, j), 'text/csv');
+}
+
+/* ---- prepare ---- */
+$('f-det').onsubmit = run(async () => { const e = $('f-det').elements; await post('/api/details', { name: e.name.value, motor: e.motor.value, notes: e.notes.value, propellant_g: +e.propellant_g.value || 0, expected_n: +e.expected_n.value || 0 }); delete $('f-det').dataset.dirty; $('det-state').textContent = ''; document.activeElement?.blur(); }, 'Saved');
+$('b-tare').onclick = run(() => post('/api/tare'), 'Thrust set to zero');
+
+/* ---- calibration ---- */
+let pts = [], settings = {};
+const kind = () => $('k-kind').value;
+function calPts() {
+  const k = kind(), f = fit(pts.map(p => [p[0], p[1]])), u = k === 'thrust' ? 'N' : 'bar', min = k === 'thrust' ? 4 : 3;
+  $('k-help').textContent = k === 'thrust' ? 'First nothing on the stand (0 kg), then at least three known weights, up to 40 kg in total.' : 'First at atmospheric pressure (0 bar), then at least two known pressures over as much of the range as possible.';
+  $('k-pts').innerHTML = pts.length ? '<tr><th>Raw</th><th>Value</th><th>Error of the line</th><th></th></tr>' + pts.map((p, i) => `<tr><td>${p[0].toLocaleString('en')}</td><td>${p[2]} ${k === 'thrust' ? 'kg' : 'bar'}</td><td>${f ? ((p[0] - f.zero) * f.scale - p[1]).toFixed(2) + ' ' + u : '–'}</td><td><button class="g s" data-i="${i}">Remove</button></td></tr>`).join('') : '';
+  $('k-save').disabled = !(pts.length >= min && f && pts.some(p => p[1] === 0)); $('k-nom').hidden = k === 'thrust';
+}
+$('k-kind').onchange = () => { pts = []; calPts(); }; $('k-clear').onclick = () => { pts = []; calPts(); };
+$('k-pts').onclick = e => { if (e.target.dataset.i) { pts.splice(+e.target.dataset.i, 1); calPts(); } };
+$('k-mode').onclick = run(() => post('/api/cal/mode', { on: st?.state !== 'CALIBRATE' }));
+$('k-add').onclick = () => { const k = kind(), r = st?.raw?.[k], v = +$('k-val').value; if (r === undefined || $('k-val').value === '' || !(v >= 0)) return say('No value', true); if (st.raw[k + '_sd'] >= 2500 && !confirm('The value is not stable. Record it anyway?')) return; pts.push([r, k === 'thrust' ? v * 9.81 : v, v]); calPts(); };
+$('k-save').onclick = run(async () => { await post('/api/cal', { kind: kind(), points: pts.map(p => [p[0], p[1]]) }); pts = []; await loadSettings(); calPts(); }, 'Calibration in use');
+$('k-nom').onclick = run(async () => { await post('/api/cal', { kind: 'pressure', nominal: true }); await loadSettings(); }, 'Nominal values in use');
+$('k-hist').onclick = run(async () => { const p = $('k-hist-t'); p.hidden = false; p.textContent = await (await get('/api/cal/history')).text() || 'none'; });
+
+/* ---- settings ---- */
+const FIELDS = [['thrust_start_n', 'Thrust start (N)'], ['pressure_start_bar', 'Pressure start (bar)'], ['min_record_s', 'Shortest recording (s)'], ['max_record_s', 'Longest recording (s)'], ['end_level_pct', 'Burnout level (% of peak)'], ['end_stable_pct', 'Stable within (% of peak)'], ['post_burn_s', 'After burnout (s)'], ['load_cell_rated_n', 'Load cell rated (N)'], ['load_cell_safe_n', 'Load cell safe limit (N)'], ['pressure_range_bar', 'Pressure sensor range (bar)'], ['battery_min_v', 'Lowest battery voltage (V)'], ['timezone', 'Time zone (POSIX)']];
+$('s-fields').innerHTML = FIELDS.map(([k, l]) => `<div><label for="s-${k}">${l}</label><input id="s-${k}" name="${k}" ${k === 'timezone' ? 'maxlength="47"' : 'type="number" step="any"'}></div>`).join('');
+$('w-nets').innerHTML = [0, 1, 2].map(i => `<div class="row" style="margin:.2rem 0"><input id="w-s${i}" placeholder="name" aria-label="network ${i + 1}" maxlength="32"><input id="w-p${i}" type="password" placeholder="password (empty = keep)" aria-label="password ${i + 1}" maxlength="63" autocomplete="new-password"></div>`).join('');
+async function loadSettings() {
+  try { settings = await (await get('/api/settings')).json(); } catch { return; } for (const [k] of FIELDS) $('s-' + k).value = settings[k];
+  if (st) { $('w-ap').value = st.wifi.ap; st.wifi.nets.forEach((n, i) => $('w-s' + i).value = n); }
+  const L = (n, s, d) => `<p>${n}: <b class="${s === 'calibrated' ? 't-ok' : 't-warn'}">${s === 'none' ? 'not calibrated' : esc(s)}</b> ${esc((d || '').slice(0, 10))}</p>`; $('k-use').innerHTML = L('Thrust', settings.thrust_state, settings.thrust_date) + L('Pressure', settings.pressure_state, settings.pressure_date) + (settings.cell_check ? '<p class="t-bad">The load cell was overloaded: calibrate it again with weights.</p>' : ''); calPts();
+}
+$('f-set').onsubmit = run(async () => { const o = {}; for (const [k] of FIELDS) o[k] = k === 'timezone' ? $('s-' + k).value : +$('s-' + k).value; await post('/api/settings', o); await loadSettings(); }, 'Saved');
+$('s-exp').onclick = run(async () => save('teststand_settings.json', JSON.stringify(await (await get('/api/settings')).json(), null, 2), 'application/json'));
+$('s-imp').onclick = () => $('s-file').click();
+$('s-file').onchange = run(async e => { const f = e.target.files[0]; e.target.value = ''; if (!f) return false; let j; try { j = JSON.parse(await f.text()); } catch { throw Error('Not a settings file'); } if (!confirm('Replace all settings, including the calibration?')) return false; await post('/api/settings', j); await loadSettings(); }, 'Imported');
+$('f-wifi').onsubmit = run(async () => { await post('/api/wifi', { ap: $('w-ap').value, ap_pass: $('w-pw').value, nets: [0, 1, 2].map(i => ({ ssid: $('w-s' + i).value, pass: $('w-p' + i).value })) }); for (const i of ['w-pw', 'w-p0', 'w-p1', 'w-p2']) $(i).value = ''; }, 'Saved. Used after a restart');
+$('w-search').onclick = run(() => post('/api/wifi/search'), 'Searching; the connection can drop for a moment');
+$('s-time').onclick = run(() => post('/api/time', { ms: Date.now() }), 'Done');
+$('s-boot').onclick = run(async () => { if (!confirm('Restart the logger?')) return false; await post('/api/reboot'); }, 'Restarting');
+$('s-host').value = host || location.origin; $('s-host-b').onclick = () => { let h = $('s-host').value.trim().replace(/\/+$/, ''); if (!/^https?:\/\//.test(h)) h = 'http://' + h; host = h; store.set('host', h); lastMsg = 0; connect(); };
+
+raw.on = (store.get('raw') ?? (matchMedia('(pointer:fine)').matches ? '1' : '0')) === '1'; $('raw-on').checked = raw.on;
+setToken(token); theme(store.get('theme') || 'dark'); addEventListener('resize', () => { drawLive(); drawRes(); }); calPts(); connect();
+</script>
+</body>
+</html>

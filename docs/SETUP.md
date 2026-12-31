@@ -1,3 +1,5 @@
+> **Superseded:** this belongs to the old v2.0 design. See `StaticTeststandController_FSD_v3.1.md` and `README.md`.
+
 # Setup Guide
 
 ## Prerequisites

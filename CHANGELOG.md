@@ -7,13 +7,22 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Firmware 3.1 - 2026-12-31
+- **New firmware for the data logger**, following FSD v3.1; replaces the v2.0 BASE and REMOTE firmware and their test scripts. Not yet run on hardware
+  - 1000 frames/s from the ADS1256 (30 kSPS setting), thermocouple, break wires, RLC decoding, exact ignition and break times by interrupt
+  - Recording to PSRAM, SD card and internal flash, with checksums, repair of a damaged SD copy, and recovery after power loss
+  - Case temperature: recording continues until the cooling curve is in it
+  - Web page with *Prepare*, *Live*, *Results*, *Calibration*, *Logs* and *Settings*, and a copy of every sample in the browser
+  - Every logger makes its own random Wi-Fi password at the first start
+- **Tests**: `scripts/test_host.sh` runs the logic, the page's calculations and 12 simulated test days on the PC
+- FSD: rules added that turned up while programming (30 kSPS, RLC cable lost, armed again while saving, thrust zero per test)
+
 ### Hardware - 2026-12-31
 - **Logger carrier board, revision N**. ERC and DRC clean; not built
   - New: one type K thermocouple input (J14, MAX31855K on the ADC's SPI bus, chip select on GPIO 2)
   - Back panel order: load cell, pressure, break wires 1-4, temperature, igniter tap, RLC. The four break wire terminals share one opening
   - LM317L and L78L05 circuits moved to the middle of the board, RLC optocouplers to the back right corner
   - 82 SMD parts; one extra 2-way Phoenix header and plug in the Farnell BOM
-  - Firmware does not read the thermocouple yet
   - FSD: with a thermocouple connected, recording continues until the case temperature peaks and then for the same time again
 
 ### Hardware - 2026-12-30

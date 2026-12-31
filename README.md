@@ -2,7 +2,7 @@
 
 ESP32-S3 data logger for static rocket motor tests. It records thrust, chamber pressure and break wires to SD card. The motor is fired by the separate ESP32 Rocket Launch Controller.
 
-The current specification is [FSD v3.1](StaticTeststandController_FSD_v3.1.md). The firmware in `main/` still follows the older v2.0 design.
+The current specification is [FSD v3.1](StaticTeststandController_FSD_v3.1.md).
 
 ## Hardware
 
@@ -17,55 +17,26 @@ Carrier board revision N (159.2 x 119 mm) for ready-made modules, in a Hammond 1
 
 Do not edit the KiCad files by hand: change `circuit.py`, `generate_pcb.py` or `generate_panels.py` and run, in `hardware/`: `export.sh`, `generate_pcb.py place`, freerouting on the `.dsn`, `generate_pcb.py finish`, `export_pcb.sh`, `export_previews.sh`, `generate_fab.py`. The router gives a different result each run; repeat until the design rule check is clean.
 
-## Requirements
+## Firmware
 
-- Python 3.11 or higher
+ESP-IDF 5.4, ESP32-S3 N16R8. Not yet tested on hardware, see [status](IMPLEMENTATION_STATUS.md).
 
-## Installation
-
-1. Create and activate a virtual environment:
-   ```bash
-   python3 -m venv .venv
-   source .venv/bin/activate
-   ```
-
-2. Install the package:
-   ```bash
-   pip install -e .
-   ```
-
-   For development:
-   ```bash
-   pip install -e ".[dev]"
-   ```
-
-## Project Structure
-
-```
-StaticTeststandController/
-├── src/
-│   └── static_teststand_controller/   # Main package
-│       └── __init__.py
-├── tests/                             # Test suite
-├── config/                            # Configuration files
-├── docs/                              # Documentation
-├── pyproject.toml                     # Project configuration
-└── README.md
-```
-
-## Development
-
-Run tests:
 ```bash
-pytest
+scripts/test_host.sh                              # tests on the PC (gcc, node, ESP-IDF sources)
+scripts/flash.sh                                  # build, and list the connected boards
+scripts/flash.sh /dev/serial/by-id/<board>        # build, flash and show the console
 ```
 
-Type checking:
-```bash
-mypy src/
-```
+At the first start the logger makes its own access point `TestStand-XXXX` with a random password. Type `wifi` in the USB console to see it. The page is at `http://192.168.4.1` or `http://teststand.local`; the login uses the same password. Holding BOOT for 10 s makes a new password and forgets the known networks.
 
-Linting:
-```bash
-ruff check src/
-```
+| Path | Content |
+|---|---|
+| `main/core/` | Logic without hardware: file format, RLC decoder, end of a recording, results |
+| `main/sampler.c` | ADS1256, thermocouple and digital inputs, 1000 frames/s on core 1 |
+| `main/logic.c` | States, checks, start and end of a recording |
+| `main/store.c` | SD card and internal flash |
+| `main/web.c`, `main/web/index.html` | Web server and page |
+| `main/wifi.c`, `clock.c`, `settings.c`, `inputs.c`, `indicator.c` | The rest |
+| `tests/host/` | Tests on the PC, with simulated hardware in `sim/` |
+
+The folders `docs/`, `ExampleProject/` and `remote_hw_test/`, `TODO.md` and `MANUAL_TEST_PLAN.md` belong to the old v2.0 design.
